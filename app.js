@@ -1020,31 +1020,32 @@
       }
     } else if (kind === 'matchday') {
       dayList(); const list = weekMatches(S.wk).filter(m => m.fecha === S.fday), n = list.length;
-      const fase2 = list.length && list.every(m => m.grupo === 'A' || m.grupo === 'B') ? 'FASE DE GRUPOS' : 'ELIMINATORIA';
-      const o = 190, fz = 150; c.font = `700 ${fz}px ${F}`; sp(4); const w1 = c.measureText('MATCH ').width, w2 = c.measureText('DAY').width; sp(0);
-      txt('DIOSES DEL OLIMPO · FÚTBOL 7', W / 2, 290 + o, `600 30px ${B}`, GOLD, 'center', 6);
-      txt('MATCH ', W / 2 - (w1 + w2) / 2, 430 + o, `700 ${fz}px ${F}`, '#ffffff', 'left', 4); txt('DAY', W / 2 - (w1 + w2) / 2 + w1, 430 + o, `700 ${fz}px ${F}`, GOLD, 'left', 4);
-      txt(S.fday ? flong(S.fday) : 'SIN PARTIDOS', W / 2, 492 + o, fit(S.fday ? flong(S.fday) : 'SIN PARTIDOS', 900, `500 40px ${F}`), '#c9d6e4', 'center', 5);
-      c.fillStyle = GOLD; c.fillRect(W / 2 - 150, 522 + o, 300, 4); c.save(); c.translate(W / 2, 524 + o); c.rotate(Math.PI / 4); c.fillRect(-9, -9, 18, 18); c.restore();
-      if (n) txt(fase2, W / 2, 574 + o, `600 28px ${B}`, '#9fb3c8', 'center', 3);
-      const panel = (y, h) => { rr(c, 60, y, 960, h, 34); c.fillStyle = 'rgba(7,18,32,.80)'; c.fill(); c.strokeStyle = 'rgba(229,185,74,.5)'; c.lineWidth = 2; c.stroke(); };
-      if (!n) txt('No hay partidos ese día', W / 2, 1100, `600 44px ${B}`, '#9fb3c8');
-      const top = 860, gap = 28, avail = H - top - 150, h = Math.min(640, Math.floor((avail - gap * (Math.max(n, 1) - 1)) / Math.max(n, 1))), s = Math.min(1.5, h / 330);
-      let y = top + (n * (h + gap) - gap < avail ? Math.floor((avail - (n * (h + gap) - gap)) / 2) : 0);
+      const fase2 = n && list.every(m => m.grupo === 'A' || m.grupo === 'B') ? 'FASE DE GRUPOS' : 'ELIMINATORIA';
+      /* título grande a la izquierda, texto a la derecha de "DAY" */
+      const px = f => +f.match(/(\d+)px/)[1], fm = fit('MATCH', 640, `700 250px ${F}`), fz = px(fm), x0 = 64;
+      txt('MATCH', x0, 640, `700 ${fz}px ${F}`, '#ffffff', 'left', 2); txt('DAY', x0, 640 + Math.round(fz * .86), `700 ${fz}px ${F}`, GOLD, 'left', 2);
+      c.font = `700 ${fz}px ${F}`; const wDay = c.measureText('DAY').width, tx = x0 + wDay + 50, base = 640 + Math.round(fz * .86);
+      [['FÚTBOL 7', 34, '#ffffff'], ['DIOSES', 34, GOLD], ['DEL OLIMPO', 34, GOLD], ['2026', 34, '#c9d6e4']].forEach(([s, z, col], i) => txt(s, tx, Math.max(base - 3 * 46, 640 + 70) + i * 46, `600 ${z}px ${F}`, col, 'left', 7));
+      c.fillStyle = GOLD; c.fillRect(tx - 24, Math.max(base - 3 * 46, 640 + 70) - 30, 4, 4 * 46 - 2);
+      txt(fase2, x0 + 4, base + 64, `600 28px ${B}`, '#9fb3c8', 'left', 5);
+      if (!n) txt('No hay partidos ese día', W / 2, 1200, `600 44px ${B}`, '#9fb3c8');
+      const top = 1000, gap = 34, avail = H - top - 230, bh = Math.min(n === 1 ? 400 : n === 2 ? 340 : 300, Math.floor((avail - gap * (Math.max(n, 1) - 1)) / Math.max(n, 1)));
+      let y = top + Math.max(0, Math.floor((avail - (n * (bh + gap) - gap)) / 2));
+      const d = S.fday ? new Date(S.fday + 'T12:00:00') : null, dn = d ? DIAS_L[d.getDay()].toUpperCase() : '', dd = d ? `${d.getDate()} DE ${MESES_L[d.getMonth()].toUpperCase()}` : '';
       list.forEach(m => {
-        panel(y, h);
-        const ls = Math.min(250, h * .52), lcy = y + h * .36;
-        logo(m.local, 215, lcy, ls); logo(m.visita, 865, lcy, ls);
-        const nf = Math.min(52, Math.round(42 * s)), px = f => +f.match(/(\d+)px/)[1], f1 = fit(m.local, 280, `600 ${nf}px ${F}`), f2 = fit(m.visita, 280, `600 ${nf}px ${F}`), fn = `600 ${Math.min(px(f1), px(f2))}px ${F}`;
-        txt(m.local, 215, y + h * .84, fn, '#fff'); txt(m.visita, 865, y + h * .84, fn, '#fff');
-        const r = Math.min(90, 66 * s), cx = 540, cy = y + h * .30; c.beginPath(); for (let i = 0; i < 6; i++) { const an = Math.PI / 3 * i + Math.PI / 6; c.lineTo(cx + r * Math.cos(an), cy + r * Math.sin(an)); } c.closePath();
-        const hg = c.createLinearGradient(cx, cy - r, cx, cy + r); hg.addColorStop(0, '#2f7be0'); hg.addColorStop(1, '#0b3a8f'); c.fillStyle = hg; c.fill(); c.strokeStyle = GOLD; c.lineWidth = 3; c.stroke();
-        txt('VS', cx, cy + r * .3, `700 ${Math.round(r * .85)}px ${F}`, '#fff', 'center', 2);
-        if (hora(m)) txt(hora(m) + ' H', 540, y + h * .66, fit(hora(m) + ' H', 330, `700 ${Math.min(96, Math.round(60 * s))}px ${F}`), GOLD, 'center', 2);
-        const foot = `${m.arbitro ? 'ÁRBITRA ' + m.arbitro + '  ·  ' : ''}${D.cancha}`;
-        txt(foot, 540, y + h * .95, fit(foot, 860, `500 ${Math.min(30, Math.round(24 * s))}px ${B}`), '#b9c8d8', 'center', 2);
-        y += h + gap;
+        const cap = (m.grupo === 'A' || m.grupo === 'B') ? 'GRUPO ' + m.grupo : String(m.grupo || '').toUpperCase();
+        if (cap) txt(cap, W - 50, y - 12, `600 22px ${B}`, GOLD, 'right', 5);
+        c.fillStyle = 'rgba(7,18,32,.84)'; c.fillRect(0, y, W, bh); c.fillStyle = 'rgba(229,185,74,.65)'; c.fillRect(0, y, W, 2); c.fillRect(0, y + bh - 2, W, 2); c.fillRect(0, y, 10, bh);
+        const cy = y + bh * .46, ls = Math.min(180, bh * .58);
+        txt(dn, 50, cy - 8, fit(dn, 190, `600 40px ${F}`), '#ffffff', 'left', 1); txt(dd, 50, cy + 36, fit(dd, 190, `500 30px ${F}`), '#c9d6e4', 'left', 1);
+        logo(m.local, 385, cy, ls); logo(m.visita, 675, cy, ls);
+        const vf = Math.min(70, Math.round(bh * .22)); txt('VS', 530, cy + vf * .35, `700 ${vf}px ${F}`, GOLD, 'center', 2);
+        const nf = fit(m.local, 270, `600 26px ${F}`), nf2 = fit(m.visita, 270, `600 26px ${F}`), fnn = `600 ${Math.min(px(nf), px(nf2))}px ${F}`;
+        txt(m.local, 385, Math.min(y + bh - 18, cy + ls / 2 + 42), fnn, '#e8eef5', 'center', 1); txt(m.visita, 675, Math.min(y + bh - 18, cy + ls / 2 + 42), fnn, '#e8eef5', 'center', 1);
+        if (hora(m)) txt(hora(m), 935, cy + 30, fit(hora(m), 190, `700 ${Math.min(110, Math.round(bh * .34))}px ${F}`), '#ffffff', 'center', 1);
+        y += bh + gap;
       });
+      const foot = `CANCHA ${D.cancha}`; c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(60, H - 200, 960, 1); txt(foot, W / 2, H - 150, fit(foot, 860, `600 26px ${B}`), '#d5e0ec', 'center', 8);
     } else if (kind === 'tablaA' || kind === 'tablaB') {
       const g2 = kind === 'tablaA' ? 'A' : 'B', rows = E.standings(S.matches, D.teams, g2);
       title('TABLA', `GRUPO ${g2} · ${fase}`, wlabel(S.wk).toUpperCase());
