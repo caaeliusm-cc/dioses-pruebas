@@ -91,7 +91,7 @@ td.pts{font-weight:700}
 .champs li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .champs li:last-child{border:0}
 .champs b{font-family:var(--font-d);font-size:17px;letter-spacing:.03em}
-.champs.camp{display:grid;grid-template-columns:1fr 64px auto}.champs.camp li{display:contents}.champs.camp li>*{display:flex;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.champs.camp li:last-child>*{border:0}.champs.camp .clg{justify-content:center}.champs.camp .lg.m{width:40px;height:40px}.champs.camp b{justify-content:flex-end;text-align:right}.lgph{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--gold);background:linear-gradient(160deg,var(--goldbg),transparent);font-family:var(--font-d);font-size:15px;letter-spacing:.03em}
+.champs.camp{display:grid;grid-template-columns:auto 56px 1fr}.champs.camp li{display:contents}.champs.camp li>*{display:flex;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.champs.camp li:last-child>*{border:0}.champs.camp li>span:first-child{padding-right:12px}.champs.camp .clg{justify-content:center}.champs.camp .clg img,.champs.camp .clg .lgph{width:40px;height:40px;max-width:40px;object-fit:contain}.champs.camp b{justify-content:flex-start;text-align:left;padding-left:10px}.lgph{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--gold);background:linear-gradient(160deg,var(--goldbg),transparent);font-family:var(--font-d);font-size:15px;letter-spacing:.03em}
 .teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .tcard{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
 .tcard:hover{border-color:var(--accent)}
@@ -574,9 +574,9 @@ table.ft td{font-size:16px;padding:8px 4px}table.ft td.pts{font-size:22px}table.
 </style>
 <main id="view" aria-live="polite"></main>
 <footer class="credits"><b>Dioses del Olimpo · Edición 2026</b><br>Creado por <b>Pedro Valenzuela</b> · Parte de la propiedad intelectual del Centro de Alumnos de Ingeniería Eléctrica (CAA ELI), UTFSM · 2026</footer>
-<script src="data.js"></script>
-<script src="assets.js"></script>
-<script src="engine.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=20261207b"></script>
+<script src="assets.js?v=20261207b"></script>
+<script src="engine.js?v=20261207b"></script>
+<script src="app.js?v=20261207b"></script>
 </body>
 </html>
