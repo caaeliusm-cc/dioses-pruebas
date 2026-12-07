@@ -884,12 +884,13 @@
   const pagesOf = list => { const n = Math.max(1, Math.ceil(list.length / PER)), sz = Math.ceil(list.length / n) || 1; return Array.from({ length: n }, (_, i) => list.slice(i * sz, (i + 1) * sz)); };
   const flyerList = () => S.fk === 'resultados' ? weekMatches(S.wk).filter(E.isPlayed) : weekMatches(S.wk);
   const scorerLists = m => { const l = {}, v = {}; (m.eventos || []).forEach(e => { if (e.tipo === 'gol') { const t = e.equipo === m.local ? l : v, k = e.jugador || 'Sin identificar'; t[k] = (t[k] || 0) + 1; } else if (e.tipo === 'autogol') { const t = e.equipo === m.local ? v : l, k = (e.jugador || 'Sin identificar') + ' (a.g.)'; t[k] = (t[k] || 0) + 1; } }); return [Object.entries(l), Object.entries(v)]; };
+  const FY0 = 780; /* inicio del contenido del flyer: deja libre arriba la zona que tapa Instagram (cuenta y barra de progreso) */
   const rowsOf = m => Math.min(4, Math.max(...scorerLists(m).map(x => x.length)));
   const rectH = m => rowsOf(m) ? rowsOf(m) * 44 + 46 : 72;
   const hRes = m => S.fsc ? 252 + rectH(m) + 24 : 270;
   function flyerPages() {
     const list = flyerList(); if (S.fk === 'partidos') return pagesOf(list); if (S.fk !== 'resultados') return [[]];
-    const avail = 1920 - 590 - 150, gap = 26, pages = []; let cur = [], used = 0;
+    const avail = 1920 - FY0 - 150, gap = 26, pages = []; let cur = [], used = 0;
     list.forEach(m => { const h = hRes(m); if (cur.length && used + h + gap > avail) { pages.push(cur); cur = []; used = 0; } cur.push(m); used += h + gap; });
     if (cur.length) pages.push(cur); return pages.length ? pages : [[]];
   }
@@ -952,25 +953,27 @@
     c.fillStyle = '#04101b'; c.fillRect(0, 0, W, H);
     const st = IMGS[ASSETS.stadium]; if (st) { const k = Math.max(W / st.width, H / st.height); const w = st.width * k, h = st.height * k; c.globalAlpha = .9; c.drawImage(st, (W - w) / 2, (H - h) / 2, w, h); c.globalAlpha = 1; }
     let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(4,14,26,.80)'); g.addColorStop(.4, 'rgba(5,18,32,.66)'); g.addColorStop(1, 'rgba(2,8,14,.92)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    g = c.createRadialGradient(W / 2, 330, 40, W / 2, 330, 760); g.addColorStop(0, 'rgba(46,120,210,.30)'); g.addColorStop(1, 'rgba(46,120,210,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    g = c.createRadialGradient(W / 2, 480, 40, W / 2, 480, 760); g.addColorStop(0, 'rgba(46,120,210,.30)'); g.addColorStop(1, 'rgba(46,120,210,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     c.fillStyle = 'rgba(255,255,255,.03)'; for (let i = -2; i < 9; i++) { c.beginPath(); c.moveTo(i * 180, 0); c.lineTo(i * 180 + 90, 0); c.lineTo(i * 180 + 90 - 520, H); c.lineTo(i * 180 - 520, H); c.fill(); }
 
     /* cabecera: pestaña blanca con escudo del CAA */
-    rr(c, W / 2 - 340, -50, 680, 230, 44); c.fillStyle = '#ffffff'; c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 30; c.shadowOffsetY = 10; c.fill(); c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
-    const caa = IMGS[ASSETS.caa]; if (caa) c.drawImage(caa, W / 2 - 310, 14, 130, 130);
-    txt('CENTRO DE ALUMNOS', W / 2 - 150, 64, `600 34px ${F}`, '#0b2a47', 'left'); txt('DEPARTAMENTO DE', W / 2 - 150, 104, `600 34px ${F}`, '#0b2a47', 'left'); txt('ELECTRICIDAD', W / 2 - 150, 144, `600 34px ${F}`, '#0b2a47', 'left');
-    txt(D.insta, W / 2 - 150, 172, `600 24px ${B}`, '#5b6b7d', 'left');
+    const HY = 196; /* la pestaña baja para no chocar con la cabecera de Instagram */
+    rr(c, W / 2 - 340, HY, 680, 212, 44); c.fillStyle = '#ffffff'; c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 30; c.shadowOffsetY = 10; c.fill(); c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
+    const caa = IMGS[ASSETS.caa]; if (caa) c.drawImage(caa, W / 2 - 310, HY + 36, 130, 130);
+    txt('CENTRO DE ALUMNOS', W / 2 - 150, HY + 86, `600 34px ${F}`, '#0b2a47', 'left'); txt('DEPARTAMENTO DE', W / 2 - 150, HY + 126, `600 34px ${F}`, '#0b2a47', 'left'); txt('ELECTRICIDAD', W / 2 - 150, HY + 166, `600 34px ${F}`, '#0b2a47', 'left');
+    txt(D.insta, W / 2 - 150, HY + 194, `600 24px ${B}`, '#5b6b7d', 'left');
 
     const ws = weeksOf(), semana = ws.indexOf(S.wk) + 1, fase = weekMatches(S.wk).every(m => m.grupo === 'A' || m.grupo === 'B') ? 'FASE DE GRUPOS' : 'ELIMINATORIA';
     const title = (t1, t2, t3) => {
-      txt('DIOSES DEL OLIMPO · FÚTBOL 7', W / 2, 290, `600 30px ${B}`, GOLD, 'center', 6);
-      txt(t1, W / 2, 392, fit(t1, 900, `700 112px ${F}`), '#ffffff', 'center', 3);
-      txt(t2, W / 2, 452, fit(t2, 900, `500 38px ${F}`), '#c9d6e4', 'center', 5);
-      c.fillStyle = GOLD; c.fillRect(W / 2 - 150, 482, 300, 4); c.save(); c.translate(W / 2, 484); c.rotate(Math.PI / 4); c.fillRect(-9, -9, 18, 18); c.restore();
-      if (t3) txt(t3, W / 2, 536, `600 28px ${B}`, '#9fb3c8', 'center', 3);
+      const o = 190;
+      txt('DIOSES DEL OLIMPO · FÚTBOL 7', W / 2, 290 + o, `600 30px ${B}`, GOLD, 'center', 6);
+      txt(t1, W / 2, 392 + o, fit(t1, 900, `700 112px ${F}`), '#ffffff', 'center', 3);
+      txt(t2, W / 2, 452 + o, fit(t2, 900, `500 38px ${F}`), '#c9d6e4', 'center', 5);
+      c.fillStyle = GOLD; c.fillRect(W / 2 - 150, 482 + o, 300, 4); c.save(); c.translate(W / 2, 484 + o); c.rotate(Math.PI / 4); c.fillRect(-9, -9, 18, 18); c.restore();
+      if (t3) txt(t3, W / 2, 536 + o, `600 28px ${B}`, '#9fb3c8', 'center', 3);
     };
     const kind = S.fk;
-    let y0 = 590;
+    let y0 = FY0;
     if (kind === 'partidos' || kind === 'resultados') {
       const res = kind === 'resultados', pages = flyerPages(), list = pages[Math.min(S.fpage, pages.length - 1)] || [];
       title(res ? 'RESULTADOS' : `SEMANA ${semana || 1}`, res ? `SEMANA ${semana || 1} · ${fase}` : fase, wlabel(S.wk).toUpperCase());
@@ -1027,7 +1030,7 @@
       const sc = E.scorers(S.matches, D.teams).slice(0, 6);
       title('GOLEADORES', fase, 'TABLA GENERAL');
       if (!sc.length) txt('Aún no hay goles registrados', W / 2, 1000, `600 44px ${B}`, '#9fb3c8');
-      const rh = 170; sc.forEach((r, i) => { const yy = y0 + 20 + i * (rh + 14); rr(c, 60, yy, 960, rh, 30); c.fillStyle = i === 0 ? 'rgba(229,185,74,.20)' : 'rgba(7,18,32,.80)'; c.fill(); c.strokeStyle = 'rgba(229,185,74,.5)'; c.lineWidth = 2; c.stroke();
+      const rh = Math.min(170, Math.floor((H - 150 - y0 - 20) / 6) - 14); sc.forEach((r, i) => { const yy = y0 + 20 + i * (rh + 14); rr(c, 60, yy, 960, rh, 30); c.fillStyle = i === 0 ? 'rgba(229,185,74,.20)' : 'rgba(7,18,32,.80)'; c.fill(); c.strokeStyle = 'rgba(229,185,74,.5)'; c.lineWidth = 2; c.stroke();
         txt(String(r.pos), 120, yy + rh / 2 + 18, `700 60px ${F}`, i === 0 ? GOLD : '#fff'); logo(r.equipo, 255, yy + rh / 2, 120);
         txt(r.jugador.toUpperCase(), 350, yy + rh / 2 - 2, fit(r.jugador.toUpperCase(), 450, `600 44px ${F}`), '#fff', 'left'); txt(r.equipo, 350, yy + rh / 2 + 40, `500 28px ${B}`, '#b9c8d8', 'left', 1);
         txt(String(r.goles), 950, yy + rh / 2 + 22, `700 80px ${F}`, GOLD); });
