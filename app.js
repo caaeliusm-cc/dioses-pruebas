@@ -948,6 +948,10 @@
     const sp = v => { if ('letterSpacing' in c) c.letterSpacing = v + 'px'; };
     const txt = (t, x, y, font, color, al, ls) => { c.font = font; c.fillStyle = color; c.textAlign = al || 'center'; c.textBaseline = 'alphabetic'; sp(ls || 0); c.fillText(t, x, y); sp(0); };
     const fit = (t, max, font) => { let k = 1; c.font = font; const n0 = +font.match(/(\d+)px/)[1]; while (c.measureText(t).width > max && k > .4) { k -= .04; c.font = font.replace(/\d+px/, Math.round(n0 * k) + 'px'); } return c.font; };
+    const BB = {};
+    const bbox = im => { if (BB[im.src || im]) return BB[im.src || im]; const w = im.width, h = im.height, k = document.createElement('canvas'); k.width = w; k.height = h; const g = k.getContext('2d'); g.drawImage(im, 0, 0); let x0 = w, y0 = h, x1 = 0, y1 = 0; try { const d = g.getImageData(0, 0, w, h).data; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } } catch (e) { } if (x1 <= x0 || y1 <= y0) { x0 = 0; y0 = 0; x1 = w - 1; y1 = h - 1; } return BB[im.src || im] = { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 }; };
+    const logoV = (name, cx, cy, size) => { const im = IMGS[ASSETS.logos[name]]; if (!im) { c.fillStyle = '#26415c'; c.beginPath(); c.arc(cx, cy, size / 2, 0, 7); c.fill(); return; } const b = bbox(im), k = Math.min(size / b.w, size / b.h); c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 22; c.shadowOffsetY = 8; c.drawImage(im, b.x, b.y, b.w, b.h, cx - b.w * k / 2, cy - b.h * k / 2, b.w * k, b.h * k); c.restore(); };
+    const tctr = (s, cx, y, font, color, ls) => { c.font = font; sp(0); const w = c.measureText(s).width + (ls || 0) * Math.max(0, s.length - 1); txt(s, cx - w / 2, y, font, color, 'left', ls); };
     const logo = (name, cx, cy, size) => { const im = IMGS[ASSETS.logos[name]]; if (!im) { c.fillStyle = '#26415c'; c.beginPath(); c.arc(cx, cy, size / 2, 0, 7); c.fill(); return; } const k = Math.min(size / im.width, size / im.height); c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 22; c.shadowOffsetY = 8; c.drawImage(im, cx - im.width * k / 2, cy - im.height * k / 2, im.width * k, im.height * k); c.restore(); };
 
     /* fondo: foto de estadio con capas oscuras */
@@ -1038,10 +1042,10 @@
         c.fillStyle = 'rgba(7,18,32,.84)'; c.fillRect(0, y, W, bh); c.fillStyle = 'rgba(229,185,74,.65)'; c.fillRect(0, y, W, 2); c.fillRect(0, y + bh - 2, W, 2); c.fillRect(0, y, 10, bh);
         const cy = y + bh * .46, ls = Math.min(180, bh * .58);
         txt(dn, 50, cy - 8, fit(dn, 190, `600 40px ${F}`), '#ffffff', 'left', 1); txt(dd, 50, cy + 36, fit(dd, 190, `500 30px ${F}`), '#c9d6e4', 'left', 1);
-        logo(m.local, 385, cy, ls); logo(m.visita, 675, cy, ls);
-        const vf = Math.min(70, Math.round(bh * .22)); txt('VS', 530, cy + vf * .35, `700 ${vf}px ${F}`, GOLD, 'center', 2);
+        logoV(m.local, 385, cy, ls); logoV(m.visita, 675, cy, ls);
+        const vf = Math.min(70, Math.round(bh * .22)); tctr('VS', 530, cy + vf * .35, `700 ${vf}px ${F}`, GOLD, 2);
         const nf = fit(m.local, 270, `600 26px ${F}`), nf2 = fit(m.visita, 270, `600 26px ${F}`), fnn = `600 ${Math.min(px(nf), px(nf2))}px ${F}`;
-        txt(m.local, 385, Math.min(y + bh - 18, cy + ls / 2 + 42), fnn, '#e8eef5', 'center', 1); txt(m.visita, 675, Math.min(y + bh - 18, cy + ls / 2 + 42), fnn, '#e8eef5', 'center', 1);
+        { const ny = Math.min(y + bh - 18, cy + ls / 2 + 46); tctr(m.local, 385, ny, fnn, '#e8eef5', 1); tctr(m.visita, 675, ny, fnn, '#e8eef5', 1); }
         if (hora(m)) txt(hora(m), 935, cy + 30, fit(hora(m), 190, `700 ${Math.min(110, Math.round(bh * .34))}px ${F}`), '#ffffff', 'center', 1);
         y += bh + gap;
       });
