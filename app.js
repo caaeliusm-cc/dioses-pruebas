@@ -875,7 +875,7 @@
   const wlabel = w => { const a = new Date(w + 'T12:00:00'), b = new Date(a); b.setDate(a.getDate() + 6); return `${a.getDate()} ${MESES[a.getMonth()]} al ${b.getDate()} ${MESES[b.getMonth()]}`; };
   const weekMatches = w => S.matches.filter(m => m.fecha && monday(m.fecha) === w).sort((a, b) => a.fecha.localeCompare(b.fecha) || (a.bloque || '').localeCompare(b.bloque || ''));
   function defaultWeek() { const ws = weeksOf(); return ws.find(w => weekMatches(w).some(m => !E.isPlayed(m))) || ws[ws.length - 1]; }
-  S.wk = null; S.sel = []; S.fk = 'partidos'; S.fpage = 0; S.fsc = true; S.cg = 'A'; S.hedit = false;
+  S.wk = null; S.fday = null; S.sel = []; S.fk = 'partidos'; S.fpage = 0; S.fsc = true; S.cg = 'A'; S.hedit = false;
   const MESES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const DIAS_L = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   const flong = f => { const d = new Date(f + 'T12:00:00'); return `${DIAS_L[d.getDay()]} ${String(d.getDate()).padStart(2, '0')} de ${MESES_L[d.getMonth()]}`.toUpperCase(); };
@@ -884,6 +884,7 @@
   const pagesOf = list => { const n = Math.max(1, Math.ceil(list.length / PER)), sz = Math.ceil(list.length / n) || 1; return Array.from({ length: n }, (_, i) => list.slice(i * sz, (i + 1) * sz)); };
   const flyerList = () => S.fk === 'resultados' ? weekMatches(S.wk).filter(E.isPlayed) : weekMatches(S.wk);
   const scorerLists = m => { const l = {}, v = {}; (m.eventos || []).forEach(e => { if (e.tipo === 'gol') { const t = e.equipo === m.local ? l : v, k = e.jugador || 'Sin identificar'; t[k] = (t[k] || 0) + 1; } else if (e.tipo === 'autogol') { const t = e.equipo === m.local ? v : l, k = (e.jugador || 'Sin identificar') + ' (a.g.)'; t[k] = (t[k] || 0) + 1; } }); return [Object.entries(l), Object.entries(v)]; };
+  const dayList = () => { const l = [...new Set(weekMatches(S.wk).map(m => m.fecha))]; if (!l.includes(S.fday)) { const hoy = new Date().toLocaleDateString('sv'); S.fday = l.includes(hoy) ? hoy : (l[0] || null); } return l; };
   const FY0 = 780; /* inicio del contenido del flyer: deja libre arriba la zona que tapa Instagram (cuenta y barra de progreso) */
   const rowsOf = m => Math.min(4, Math.max(...scorerLists(m).map(x => x.length)));
   const rectH = m => rowsOf(m) ? rowsOf(m) * 44 + 46 : 72;
@@ -905,9 +906,9 @@
       ${wm.length ? wm.map(m => `<label class="chk"><input type="checkbox" class="selm" value="${m.id}" checked> <span>${esc(m.local)} vs ${esc(m.visita)} <small class="note">· ${fdate(m.fecha)}${m.bloque ? ' ' + m.bloque + ' h' : ''}</small></span></label>`).join('') : '<div class="empty">No hay partidos esa semana.</div>'}
       <button class="btn pri" id="topl" type="button" style="margin-top:12px">Ver planillas para imprimir</button></section>
     <section class="card"><h2>Flyers para historias</h2>
-      <div class="row2"><div class="field"><label for="fk">Tipo de flyer</label><select id="fk"><option value="partidos" ${S.fk === 'partidos' ? 'selected' : ''}>Partidos de la semana</option><option value="resultados" ${S.fk === 'resultados' ? 'selected' : ''}>Resultados de la semana</option><option value="tablaA" ${S.fk === 'tablaA' ? 'selected' : ''}>Tabla Grupo A</option><option value="tablaB" ${S.fk === 'tablaB' ? 'selected' : ''}>Tabla Grupo B</option><option value="goleadores" ${S.fk === 'goleadores' ? 'selected' : ''}>Goleadores</option></select></div>
+      <div class="row2"><div class="field"><label for="fk">Tipo de flyer</label><select id="fk"><option value="partidos" ${S.fk === 'partidos' ? 'selected' : ''}>Partidos de la semana</option><option value="resultados" ${S.fk === 'resultados' ? 'selected' : ''}>Resultados de la semana</option><option value="tablaA" ${S.fk === 'tablaA' ? 'selected' : ''}>Tabla Grupo A</option><option value="tablaB" ${S.fk === 'tablaB' ? 'selected' : ''}>Tabla Grupo B</option><option value="goleadores" ${S.fk === 'goleadores' ? 'selected' : ''}>Goleadores</option><option value="matchday" ${S.fk === 'matchday' ? 'selected' : ''}>Match Day (partidos de un día)</option></select></div>
       <div class="field"><label for="fwk">Semana</label><select id="fwk">${ws.map(w => `<option value="${w}" ${w === S.wk ? 'selected' : ''}>${wlabel(w)}</option>`).join('')}</select></div>
-      ${pg > 1 ? `<div class="field"><label for="fpage">Imagen</label><select id="fpage">${Array.from({ length: pg }, (_, i) => `<option value="${i}" ${i === S.fpage ? 'selected' : ''}>${i + 1} de ${pg}</option>`).join('')}</select></div>` : ''}${S.fk === 'resultados' ? `<div class="field"><label for="fsc">Goleadores</label><select id="fsc"><option value="1" ${S.fsc ? 'selected' : ''}>Mostrar bajo cada equipo</option><option value="0" ${S.fsc ? '' : 'selected'}>Ocultar e invitar a la página</option></select></div>` : ''}</div>
+      ${S.fk === 'matchday' ? (() => { const dl = dayList(); return `<div class="field"><label for="fday">Día</label><select id="fday">${dl.map(d => `<option value="${d}" ${d === S.fday ? 'selected' : ''}>${esc(flong(d))}</option>`).join('')}</select></div>`; })() : ''}${pg > 1 ? `<div class="field"><label for="fpage">Imagen</label><select id="fpage">${Array.from({ length: pg }, (_, i) => `<option value="${i}" ${i === S.fpage ? 'selected' : ''}>${i + 1} de ${pg}</option>`).join('')}</select></div>` : ''}${S.fk === 'resultados' ? `<div class="field"><label for="fsc">Goleadores</label><select id="fsc"><option value="1" ${S.fsc ? 'selected' : ''}>Mostrar bajo cada equipo</option><option value="0" ${S.fsc ? '' : 'selected'}>Ocultar e invitar a la página</option></select></div>` : ''}</div>
       <canvas class="flyer" id="flyer" width="1080" height="1920" aria-label="Vista previa del flyer"></canvas>
       <div class="tb" style="margin-top:12px"><button class="btn pri" id="dlf" type="button">Descargar imagen</button></div>
       <p class="note">Formato 1080 × 1920 para historias. Se usan los logos y la foto de estadio de tu Excel.</p></section></div>`;
@@ -1017,6 +1018,33 @@
           y += h + gap;
         });
       }
+    } else if (kind === 'matchday') {
+      dayList(); const list = weekMatches(S.wk).filter(m => m.fecha === S.fday), n = list.length;
+      const fase2 = list.length && list.every(m => m.grupo === 'A' || m.grupo === 'B') ? 'FASE DE GRUPOS' : 'ELIMINATORIA';
+      const o = 190, fz = 150; c.font = `700 ${fz}px ${F}`; sp(4); const w1 = c.measureText('MATCH ').width, w2 = c.measureText('DAY').width; sp(0);
+      txt('DIOSES DEL OLIMPO · FÚTBOL 7', W / 2, 290 + o, `600 30px ${B}`, GOLD, 'center', 6);
+      txt('MATCH ', W / 2 - (w1 + w2) / 2, 430 + o, `700 ${fz}px ${F}`, '#ffffff', 'left', 4); txt('DAY', W / 2 - (w1 + w2) / 2 + w1, 430 + o, `700 ${fz}px ${F}`, GOLD, 'left', 4);
+      txt(S.fday ? flong(S.fday) : 'SIN PARTIDOS', W / 2, 492 + o, fit(S.fday ? flong(S.fday) : 'SIN PARTIDOS', 900, `500 40px ${F}`), '#c9d6e4', 'center', 5);
+      c.fillStyle = GOLD; c.fillRect(W / 2 - 150, 522 + o, 300, 4); c.save(); c.translate(W / 2, 524 + o); c.rotate(Math.PI / 4); c.fillRect(-9, -9, 18, 18); c.restore();
+      if (n) txt(fase2, W / 2, 574 + o, `600 28px ${B}`, '#9fb3c8', 'center', 3);
+      const panel = (y, h) => { rr(c, 60, y, 960, h, 34); c.fillStyle = 'rgba(7,18,32,.80)'; c.fill(); c.strokeStyle = 'rgba(229,185,74,.5)'; c.lineWidth = 2; c.stroke(); };
+      if (!n) txt('No hay partidos ese día', W / 2, 1100, `600 44px ${B}`, '#9fb3c8');
+      const top = 860, gap = 28, avail = H - top - 150, h = Math.min(640, Math.floor((avail - gap * (Math.max(n, 1) - 1)) / Math.max(n, 1))), s = Math.min(1.5, h / 330);
+      let y = top + (n * (h + gap) - gap < avail ? Math.floor((avail - (n * (h + gap) - gap)) / 2) : 0);
+      list.forEach(m => {
+        panel(y, h);
+        const ls = Math.min(250, h * .52), lcy = y + h * .36;
+        logo(m.local, 215, lcy, ls); logo(m.visita, 865, lcy, ls);
+        const nf = Math.min(52, Math.round(42 * s)), px = f => +f.match(/(\d+)px/)[1], f1 = fit(m.local, 280, `600 ${nf}px ${F}`), f2 = fit(m.visita, 280, `600 ${nf}px ${F}`), fn = `600 ${Math.min(px(f1), px(f2))}px ${F}`;
+        txt(m.local, 215, y + h * .84, fn, '#fff'); txt(m.visita, 865, y + h * .84, fn, '#fff');
+        const r = Math.min(90, 66 * s), cx = 540, cy = y + h * .30; c.beginPath(); for (let i = 0; i < 6; i++) { const an = Math.PI / 3 * i + Math.PI / 6; c.lineTo(cx + r * Math.cos(an), cy + r * Math.sin(an)); } c.closePath();
+        const hg = c.createLinearGradient(cx, cy - r, cx, cy + r); hg.addColorStop(0, '#2f7be0'); hg.addColorStop(1, '#0b3a8f'); c.fillStyle = hg; c.fill(); c.strokeStyle = GOLD; c.lineWidth = 3; c.stroke();
+        txt('VS', cx, cy + r * .3, `700 ${Math.round(r * .85)}px ${F}`, '#fff', 'center', 2);
+        if (hora(m)) txt(hora(m) + ' H', 540, y + h * .66, fit(hora(m) + ' H', 330, `700 ${Math.min(96, Math.round(60 * s))}px ${F}`), GOLD, 'center', 2);
+        const foot = `${m.arbitro ? 'ÁRBITRA ' + m.arbitro + '  ·  ' : ''}${D.cancha}`;
+        txt(foot, 540, y + h * .95, fit(foot, 860, `500 ${Math.min(30, Math.round(24 * s))}px ${B}`), '#b9c8d8', 'center', 2);
+        y += h + gap;
+      });
     } else if (kind === 'tablaA' || kind === 'tablaB') {
       const g2 = kind === 'tablaA' ? 'A' : 'B', rows = E.standings(S.matches, D.teams, g2);
       title('TABLA', `GRUPO ${g2} · ${fase}`, wlabel(S.wk).toUpperCase());
@@ -1043,6 +1071,7 @@
     const syncWk = v => { S.wk = v; S.fpage = 0; render(); };
     $('#wk').onchange = e => syncWk(e.target.value); $('#fwk').onchange = e => syncWk(e.target.value);
     $('#fk').onchange = e => { S.fk = e.target.value; S.fpage = 0; if (S.fk === 'resultados' && !weekMatches(S.wk).some(E.isPlayed)) { const w = weeksOf().filter(x => weekMatches(x).some(E.isPlayed)).pop(); if (w) S.wk = w; } render(); };
+    const fd = $('#fday'); if (fd) fd.onchange = e => { S.fday = e.target.value; drawFlyer(); };
     const fsc = $('#fsc'); if (fsc) fsc.onchange = e => { S.fsc = e.target.value === '1'; S.fpage = 0; render(); };
     const fp = $('#fpage'); if (fp) fp.onchange = e => { S.fpage = +e.target.value; drawFlyer(); };
     const tp = $('#topl'); if (tp) tp.onclick = () => { S.sel = [...document.querySelectorAll('.selm:checked')].map(x => +x.value); location.hash = '#planillas'; };
