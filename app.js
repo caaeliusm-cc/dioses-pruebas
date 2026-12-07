@@ -4,6 +4,8 @@
   const ENV = 'test'; /* 'prod' = sitio oficial · 'test' = entorno de pruebas */
   const SHARED = ['sched', 'groupsApplied', 'extraTeams', 'ko', 'prog', 'sorteo', 'look', 'cerrados'];
   const PRIVK = ['regPriv'];
+  /* distribuciones de pestañas (inicio y demás): compartidas vía Sheet; la de Mesa queda por dispositivo */
+  const isLay = k => k === 'layout' || /^layout_[^#]*$/.test(k);
   const rawGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const rawSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { } };
   const TOK = { v: rawGet('tok') };
@@ -15,6 +17,7 @@
     if (!r.ok) { if (r.error === 'sin_sesion') { TOK.v = null; rawSet('tok', null); } return false; }
     SRV.ok = true; SRV.rol = r.rol; SRV.email = r.email; SRV.pron = r.pron || [];
     SHARED.forEach(k => rawSet(k, unchunk(r.datos, k)));
+    try { const have = Object.keys(r.datos).filter(isLay); have.forEach(k => rawSet(k, unchunk(r.datos, k))); for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (isLay(k) && !have.includes(k)) rawSet(k, null); } } catch (e) { }
     PRIVK.forEach(k => rawSet(k, unchunk(r.datos, 'priv_' + k)));
     return true;
   }
@@ -93,7 +96,7 @@
     await put(sk, JSON.stringify({ __chunks: n }));
   }
   function flush() { PT = null; Object.keys(PEND).forEach(k => pushKey(k)); }
-  const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } if ((SHARED.includes(k) || PRIVK.includes(k)) && canPush(k)) { PEND[k] = v; clearTimeout(PT); PT = setTimeout(flush, 1200); } } };
+  const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } if ((SHARED.includes(k) || PRIVK.includes(k) || isLay(k)) && canPush(k)) { PEND[k] = v; clearTimeout(PT); PT = setTimeout(flush, 1200); } } };
   const syncCerrados = () => { if (canPush('cerrados')) store.set('cerrados', S.matches.filter(m => E.isLive(m) || E.isPlayed(m)).map(m => m.id)); };
   S.access = []; S.role = SRV.rol;
   S.registry = {}; S.pronAll = {};
@@ -173,7 +176,7 @@
     oraculo: { t: 'El Oráculo', span: 4 }, campeones: { t: 'Campeones', span: 4 }, equipos: { t: 'Equipos', span: 12 }, resultados: { t: 'Resultados recientes', span: 12, hidden: true }
   };
   const MB = { marcador: { t: 'Marcador en vivo', span: 6 }, cronometro: { t: 'Cronómetro', span: 6 }, registro: { t: 'Registrar evento', span: 6 }, voz: { t: 'Voz o texto', span: 6 } };
-  const PAGES = { inicio: { key: 'layout', defs: HB, perm: 'encuentros', note: 'La distribución del inicio se guarda en este navegador; con el Google Sheet será la misma para todos.' }, mesa: { key: 'layoutMesa', defs: MB, perm: 'mesa', note: 'Esta distribución se guarda en este dispositivo, así cada persona de la mesa arma la suya.' } };
+  const PAGES = { inicio: { key: 'layout', defs: HB, perm: 'encuentros', note: 'La distribución del inicio se guarda en el Google Sheet y la ven todos.' }, mesa: { key: 'layoutMesa', defs: MB, perm: 'mesa', note: 'Esta distribución se guarda en este dispositivo, así cada persona de la mesa arma la suya.' } };
   function getLayout(page) {
     const P = PAGES[page], sv = store.get(P.key, null) || {}, order = (sv.order || []).filter(k => P.defs[k]);
     Object.keys(P.defs).forEach(k => { if (!order.includes(k)) order.push(k); });
@@ -1381,7 +1384,7 @@
       let id = E.slug(name) || 'b' + i; if (seen[id]) id += '-' + (++seen[id]); else seen[id] = 1;
       defs[id] = { t: name, span: +el.dataset.span || (n === 2 ? 6 : 12) }; R[id] = () => el.outerHTML;
     });
-    PAGES[page] = { key: 'layout_' + page, defs, perm: 'encuentros', note: 'La distribución de esta pestaña se guarda en este navegador; con el Google Sheet será la misma para todos.' };
+    PAGES[page] = { key: 'layout_' + page, defs, perm: 'encuentros', note: 'La distribución de esta pestaña se guarda en el Google Sheet y la ven todos.' };
     const L = getLayout(page), hid = L.order.filter(k => L.b[k].hidden);
     return blocksView(page, null, R) + (hid.length ? `<div hidden aria-hidden="true">${hid.map(k => R[k]()).join('')}</div>` : '');
   }
@@ -1585,7 +1588,8 @@
   $('#themebtn').onclick = () => { theme = theme === 'light' ? 'dark' : 'light'; store.set('theme', theme); applyTheme(theme); if ($('#lookdrawer')) lookDrawer(true); };
   if (ENV === 'test') { $('#demobar').style.display = ''; $('#demobtn').style.display = 'none'; $('#demox').style.display = 'none'; document.title = 'PRUEBAS · ' + document.title; } else $('#demobar').style.display = 'none';
   function hydrate() { S.extra = store.get('extraTeams', []); S.priv = store.get('regPriv', {}); S.sort = store.get('sorteo', null) || SD0(); S.prog = Object.assign(PROG0(), store.get('prog', {})); S.ko = store.get('ko', {}); look = store.get('look', {}); loadReal(); applyLook(); }
-  const sig = () => SHARED.concat(PRIVK).map(k => rawGet(k)).join('|') + JSON.stringify(SRV.pron);
+  const layKeys = () => { const a = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (isLay(k)) a.push(k); } } catch (e) { } return a.sort(); };
+  const sig = () => SHARED.concat(PRIVK).map(k => rawGet(k)).join('|') + layKeys().map(k => k + rawGet(k)).join('|') + JSON.stringify(SRV.pron);
   setInterval(async () => {
     if (document.hidden || PT || Object.keys(PEND).length) return;
     const a = document.activeElement; if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return; if (EDITING()) return;
