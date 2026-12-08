@@ -6,8 +6,11 @@
   const PRIVK = ['regPriv'];
   /* distribuciones de pestañas (inicio y demás): compartidas vía Sheet; la de Mesa queda por dispositivo */
   const isLay = k => k === 'layout' || /^layout_[^#]*$/.test(k);
-  const rawGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  const rawSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { } };
+  /* el sitio oficial y el de pruebas comparten dominio (y por tanto localStorage): el de pruebas usa su propio prefijo para no pisarse entre pestañas */
+  const LP = ENV === 'test' ? 't_' : '', lk = k => (k === 'tok' ? k : LP + k);
+  const lkeys = () => { const a = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (LP) { if (k.indexOf(LP) === 0) a.push(k.slice(LP.length)); } else if (k.indexOf('t_') !== 0) a.push(k); } } catch (e) { } return a; };
+  const rawGet = k => { try { return localStorage.getItem(lk(k)); } catch (e) { return null; } };
+  const rawSet = (k, v) => { try { v == null ? localStorage.removeItem(lk(k)) : localStorage.setItem(lk(k), v); } catch (e) { } };
   const TOK = { v: rawGet('tok') };
   const api = async b => { try { const r = await fetch(API_URL, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(Object.assign({ token: TOK.v, env: ENV }, b)) }); return await r.json(); } catch (e) { return { ok: false, error: 'red' }; } };
   const SRV = { rol: null, email: null, pron: [], ok: false };
@@ -17,7 +20,7 @@
     if (!r.ok) { if (r.error === 'sin_sesion') { TOK.v = null; rawSet('tok', null); } return false; }
     SRV.ok = true; SRV.rol = r.rol; SRV.email = r.email; SRV.pron = r.pron || [];
     SHARED.forEach(k => rawSet(k, unchunk(r.datos, k)));
-    try { const have = Object.keys(r.datos).filter(isLay); have.forEach(k => rawSet(k, unchunk(r.datos, k))); for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (isLay(k) && !have.includes(k)) rawSet(k, null); } } catch (e) { }
+    try { const have = Object.keys(r.datos).filter(isLay); have.forEach(k => rawSet(k, unchunk(r.datos, k))); lkeys().forEach(k => { if (isLay(k) && !have.includes(k)) rawSet(k, null); }); } catch (e) { }
     PRIVK.forEach(k => rawSet(k, unchunk(r.datos, 'priv_' + k)));
     return true;
   }
@@ -96,7 +99,7 @@
     await put(sk, JSON.stringify({ __chunks: n }));
   }
   function flush() { PT = null; Object.keys(PEND).forEach(k => pushKey(k)); }
-  const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } if ((SHARED.includes(k) || PRIVK.includes(k) || isLay(k)) && canPush(k)) { PEND[k] = v; clearTimeout(PT); PT = setTimeout(flush, 1200); } } };
+  const store = { get(k, d) { try { const v = localStorage.getItem(lk(k)); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(lk(k), JSON.stringify(v)); } catch (e) { } if ((SHARED.includes(k) || PRIVK.includes(k) || isLay(k)) && canPush(k)) { PEND[k] = v; clearTimeout(PT); PT = setTimeout(flush, 1200); } } };
   const syncCerrados = () => { if (canPush('cerrados')) store.set('cerrados', S.matches.filter(m => E.isLive(m) || E.isPlayed(m)).map(m => m.id)); };
   S.access = []; S.role = SRV.rol;
   S.registry = {}; S.pronAll = {};
@@ -1575,7 +1578,7 @@
     d.querySelectorAll('[data-tn]').forEach(i => i.oninput = () => { setP(['tabs', i.dataset.tn], i.value.trim() || null); renderChrome(route()); });
     d.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { const arr = tabsAll().map(x => x[0]), i = arr.indexOf(b.dataset.mv), j = i + +b.dataset.d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; setP(['order'], arr); renderChrome(route()); lookDrawer(true); });
     d.querySelectorAll('[data-th]').forEach(i => i.onchange = () => { setP(['hide', i.dataset.th], i.checked ? null : true); renderChrome(route()); });
-    const img = (inp, key, max, png) => { $(inp).onchange = async e => { const f = e.target.files[0]; if (!f) return; const u = await fileData(f, max, png); if (!u) { toast('No pude leer esa imagen.'); return; } lookImg[key] = u; try { localStorage.setItem('lookImg', JSON.stringify(lookImg)); } catch (x) { delete lookImg[key]; toast('La imagen es muy pesada para guardarla en este navegador.'); } applyLook(); lookDrawer(true); }; };
+    const img = (inp, key, max, png) => { $(inp).onchange = async e => { const f = e.target.files[0]; if (!f) return; const u = await fileData(f, max, png); if (!u) { toast('No pude leer esa imagen.'); return; } lookImg[key] = u; try { localStorage.setItem(lk('lookImg'), JSON.stringify(lookImg)); } catch (x) { delete lookImg[key]; toast('La imagen es muy pesada para guardarla en este navegador.'); } applyLook(); lookDrawer(true); }; };
     img('#ldbg', 'bg', 1600, false); img('#ldlg', 'logo', 256, true);
     const rm = (id, key) => { $(id).onclick = () => { delete lookImg[key]; store.set('lookImg', lookImg); applyLook(); lookDrawer(true); }; };
     rm('#ldbgz', 'bg'); rm('#ldlgz', 'logo');
@@ -1588,7 +1591,7 @@
   $('#themebtn').onclick = () => { theme = theme === 'light' ? 'dark' : 'light'; store.set('theme', theme); applyTheme(theme); if ($('#lookdrawer')) lookDrawer(true); };
   if (ENV === 'test') { $('#demobar').style.display = ''; $('#demobtn').style.display = 'none'; $('#demox').style.display = 'none'; document.title = 'PRUEBAS · ' + document.title; } else $('#demobar').style.display = 'none';
   function hydrate() { S.extra = store.get('extraTeams', []); S.priv = store.get('regPriv', {}); S.sort = store.get('sorteo', null) || SD0(); S.prog = Object.assign(PROG0(), store.get('prog', {})); S.ko = store.get('ko', {}); look = store.get('look', {}); loadReal(); applyLook(); }
-  const layKeys = () => { const a = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (isLay(k)) a.push(k); } } catch (e) { } return a.sort(); };
+  const layKeys = () => lkeys().filter(isLay).sort();
   const sig = () => SHARED.concat(PRIVK).map(k => rawGet(k)).join('|') + layKeys().map(k => k + rawGet(k)).join('|') + JSON.stringify(SRV.pron);
   setInterval(async () => {
     if (document.hidden || PT || Object.keys(PEND).length) return;
