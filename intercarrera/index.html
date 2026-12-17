@@ -203,6 +203,13 @@ html[data-theme=light] .hero .emblem{filter:drop-shadow(0 8px 14px rgba(20,35,59
 @media(max-width:820px){.hero .emblem{width:118px;height:118px;background-size:auto 278px;background-position:-60px -80px}}
 .hero .emblem{width:246px;height:246px;background-size:auto 548px;background-position:-112px -150px}
 @media(max-width:820px){.hero{flex-direction:column-reverse;align-items:flex-start}.hero .emblem{width:126px;height:126px;background-size:auto 278px;background-position:-56px -76px}}
+
+.wrap{max-width:1280px}
+.gfull .card{padding:14px 12px}.gfull .gh{font-size:16px;margin-bottom:6px}
+.gfull .tbl{font-size:13px}.gfull .tbl th{font-size:11px;padding:6px 1px}.gfull .tbl td{padding:7px 1px}
+.gfull .tbl th:nth-child(2),.gfull .tbl td:nth-child(2){min-width:104px;padding-left:4px}
+.gfull .tbl td:last-child{font-size:15px}
+.tbl td:first-child,.tbl th:first-child{padding-left:8px}
 </style></head><body>
 <div class="wrap"><header class="top"><img src="../portada/logo-caa.png" alt="CAA ELI"><div><h1>Intercarreras <em>USM 2026</em></h1><small>Ingeniería Eléctrica · Centro de Alumnos</small></div><a class="back" href="../portada/">← Deportes CAA ELI</a><button class="back" id="theme" type="button" aria-label="Cambiar tema"></button></header>
 <nav class="tabs" id="tabs"></nav><main id="view"></main><div class="foot" id="foot"></div></div>
@@ -500,7 +507,7 @@ function vSport(id) {
   const all = sp.matches.filter(m => info(m).played).sort((a, b) => cmpM(b, a));
   const hero = `<section class="hero sm"><div><div class="kick">Deportes colectivos · ${D.name}</div><h2>${D.name} <em>${esc(eli.text)}</em></h2></div></section>`;
   const B = {};
-  B.grupos = `<h3>${BOLT}Grupos</h3>${groupsOf(sp, groupTable).map(b => `<div class="phl">${b.k === 'oro' ? 'Segunda fase · Grupos Oro' : 'Fase de grupos'}</div><div class="grid g2 stk">${b.html}</div>`).join('')}
+  B.grupos = `<h3>${BOLT}Grupos</h3>${groupsOf(sp, groupTable).map(b => `<div class="phl">${b.k === 'oro' ? 'Segunda fase · Grupos Oro' : 'Fase de grupos'}</div><div class="grid g3 stk gfull">${b.html}</div>`).join('')}
   <p class="mut sm" style="margin-top:6px">La fila dorada es ELI. El borde marcado a la izquierda indica a quiénes avanzaron de fase.</p>`;
   B.sigue = `<h3>${BOLT}¿Cómo sigue?</h3><div class="card txt">${nextRound(sp)}</div>`;
   B.jugados = `<h3>${BOLT}Partidos de ELI jugados</h3>${played.length ? played.slice().reverse().map(m => matchRow(m, id)).join('') : '<div class="card mut">ELI aún no juega en este deporte.</div>'}
