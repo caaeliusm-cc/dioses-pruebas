@@ -14,6 +14,8 @@
   const TOK = { v: rawGet('tok') };
   const api = async b => { try { const r = await fetch(API_URL, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(Object.assign({ token: TOK.v, env: ENV }, b)) }); return await r.json(); } catch (e) { return { ok: false, error: 'red' }; } };
   const SRV = { rol: null, email: null, pron: [], ok: false };
+  /* identidad recordada: al volver a entrar se muestra al tiro como conectado, sin esperar al servidor */
+  try { const W = JSON.parse(rawGet('who') || 'null'); if (TOK.v && W && W.email) { SRV.rol = W.rol; SRV.email = W.email; } } catch (e) { }
   const unchunk = (d, k) => { const raw = d[k]; if (raw == null) return null; try { const j = JSON.parse(raw); if (j && j.__chunks) { let t = ''; for (let i = 0; i < j.__chunks; i++) t += d[k + '#' + i] || ''; return t; } } catch (e) { } return raw; };
   let PULLING = false;
   async function pull() {
@@ -21,6 +23,8 @@
     let r; try { r = await api({ action: 'leer' }); } finally { PULLING = false; }
     if (!r.ok) { if (r.error === 'sin_sesion') { TOK.v = null; rawSet('tok', null); } return false; }
     SRV.ok = true; SRV.rol = r.rol; SRV.email = r.email; SRV.pron = r.pron || [];
+    if (TOK.v && !r.email) { TOK.v = null; rawSet('tok', null); rawSet('who', null); } /* el servidor confirma que la sesión ya no existe */
+    else if (r.email) rawSet('who', JSON.stringify({ email: r.email, rol: r.rol }));
     SHARED.forEach(k => rawSet(k, unchunk(r.datos, k)));
     try { const have = Object.keys(r.datos).filter(isLay); have.forEach(k => rawSet(k, unchunk(r.datos, k))); lkeys().forEach(k => { if (isLay(k) && !have.includes(k)) rawSet(k, null); }); } catch (e) { }
     PRIVK.forEach(k => rawSet(k, unchunk(r.datos, 'priv_' + k)));
@@ -439,8 +443,8 @@
   const ERRS = {"dominio_no_permitido": "Solo se permiten correos de la USM (usm.cl).", "espera_un_minuto": "Espera un minuto antes de pedir otro código.", "limite_diario": "Se alcanzó el límite diario de códigos. Intenta mañana.", "codigo_incorrecto": "Código incorrecto.", "codigo_vencido": "El código venció. Pide uno nuevo.", "demasiados_intentos": "Demasiados intentos. Pide un código nuevo.", "correo_invalido": "Escribe un correo válido.", "red": "Sin conexión con el servidor. Intenta de nuevo."};
   const errMsg = e => ERRS[e] || 'Algo salió mal. Intenta de nuevo.';
   function bindAcceso() {
-    const lo = $('#logout'); if (lo) lo.onclick = () => { api({ action: 'salir' }); rawSet('tok', null); location.reload(); };
-    const sc = $('#sendcode'); if (sc) { const go = () => { const v = $('#mail').value.trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { toast('Escribe un correo válido.'); return; } sc.disabled = true; api({ action: 'pedir_codigo', email: v }).then(r => { sc.disabled = false; if (!r.ok) { toast(errMsg(r.error)); return; } step = v; render(); toast('Código enviado.'); }); }; sc.onclick = go; $('#mail').onkeydown = e => { if (e.key === 'Enter') go(); }; }
+    const lo = $('#logout'); if (lo) lo.onclick = () => { api({ action: 'salir' }); rawSet('tok', null); rawSet('who', null); location.reload(); };
+    const sc = $('#sendcode'); if (sc) { const go = () => { const v = $('#mail').value.trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { toast('Escribe un correo válido.'); return; } sc.disabled = true; api({ action: 'pedir_codigo', email: v }).then(r => { sc.disabled = false; if (!r.ok) { toast(errMsg(r.error)); return; } step = v; render(); toast('Código enviado. Si no lo ves, revisa Spam o Correo no deseado.'); }); }; sc.onclick = go; $('#mail').onkeydown = e => { if (e.key === 'Enter') go(); }; }
     const vf = $('#verify'); if (vf) {
       const go = () => { vf.disabled = true; api({ action: 'verificar_codigo', email: step, codigo: $('#code').value.trim() }).then(async r => { vf.disabled = false; if (!r.ok) { toast(errMsg(r.error)); return; } TOK.v = r.token; rawSet('tok', r.token); step = null; await pull(); S.user = SRV.email; S.role = SRV.rol; applyPron(); hydrate(); await loadRoles(); if (route() === 'acceso') location.hash = '#inicio'; render(); toast('Sesión iniciada.'); }); };
       vf.onclick = go; $('#code').onkeydown = e => { if (e.key === 'Enter') go(); }; $('#back2').onclick = () => { step = null; render(); };
@@ -456,7 +460,8 @@
       <p class="note" style="margin-top:12px">La lista vive en la hoja de Google y solo el dueño puede cambiarla. Solo correos de la USM pueden iniciar sesión.</p></section>`;
   }
   async function loadRoles() { if (S.role !== 'owner') { S.access = []; return; } const r = await api({ action: 'roles_leer' }); S.access = r.ok ? r.roles : []; }
-  async function saveRoles(msg) { const r = await api({ action: 'roles_guardar', roles: S.access }); toast(r.ok ? msg : 'No se pudo guardar los accesos.'); render(); }
+  let RSAVE = Promise.resolve();
+  function saveRoles(msg) { toast(msg); render(); const snap = JSON.stringify(S.access); RSAVE = RSAVE.then(() => api({ action: 'roles_guardar', roles: JSON.parse(snap) })).then(r => { if (!r.ok) { toast('No se pudo guardar los accesos. Revisa tu conexión e inténtalo de nuevo.'); loadRoles().then(render); } }); }
   function bindAccesos() {
     const pr = $('#promo'); if (pr) pr.onclick = async () => { if (!confirm('¿Pasar los datos de este entorno de pruebas al sitio oficial? Reemplaza lo que haya allí.')) return; pr.disabled = true; const r = await api({ action: 'promover' }); pr.disabled = false; toast(r.ok ? 'Listo: ' + r.n + ' elementos pasaron al sitio oficial.' : 'No se pudo: ' + (r.error || 'error')); };
     const rt = $('#rtest'); if (rt) rt.onclick = async () => { if (!confirm('¿Borrar todos los datos de prueba? El sitio oficial no se toca.')) return; const r = await api({ action: 'reset_test' }); toast(r.ok ? 'Datos de prueba borrados.' : 'No se pudo borrar.'); if (r.ok) setTimeout(() => location.reload(), 800); };
@@ -1605,5 +1610,5 @@
     if (sig() !== before) { applyPron(); hydrate(); render(); }
   }, 25000);
   loadReal(); applyLook(); render(); initChat();
-  { const s0 = sig() + '|' + SRV.rol + '|' + SRV.email; PULLP.then(ok => { const ae = document.activeElement; if (ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return; if (ok && sig() + '|' + SRV.rol + '|' + SRV.email !== s0) { applyPron(); hydrate(); render(); } }); }
+  { const s0 = sig() + '|' + SRV.rol + '|' + SRV.email; PULLP.then(async ok => { if (!ok) return; S.user = SRV.email || null; S.role = SRV.rol; if (S.role === 'owner') await loadRoles(); const ae = document.activeElement; if (ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return; if (sig() + '|' + SRV.rol + '|' + SRV.email !== s0) { applyPron(); hydrate(); render(); } }); }
 })();
