@@ -15,8 +15,10 @@
   const api = async b => { try { const r = await fetch(API_URL, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(Object.assign({ token: TOK.v, env: ENV }, b)) }); return await r.json(); } catch (e) { return { ok: false, error: 'red' }; } };
   const SRV = { rol: null, email: null, pron: [], ok: false };
   const unchunk = (d, k) => { const raw = d[k]; if (raw == null) return null; try { const j = JSON.parse(raw); if (j && j.__chunks) { let t = ''; for (let i = 0; i < j.__chunks; i++) t += d[k + '#' + i] || ''; return t; } } catch (e) { } return raw; };
+  let PULLING = false;
   async function pull() {
-    const r = await Promise.race([api({ action: 'leer' }), new Promise(res => setTimeout(() => res({ ok: false, error: 'tiempo' }), 6000))]);
+    if (PULLING) return false; PULLING = true;
+    let r; try { r = await api({ action: 'leer' }); } finally { PULLING = false; }
     if (!r.ok) { if (r.error === 'sin_sesion') { TOK.v = null; rawSet('tok', null); } return false; }
     SRV.ok = true; SRV.rol = r.rol; SRV.email = r.email; SRV.pron = r.pron || [];
     SHARED.forEach(k => rawSet(k, unchunk(r.datos, k)));
@@ -27,7 +29,7 @@
   /* carga rápida: si ya visitó antes, muestra al tiro lo guardado y actualiza en segundo plano */
   const HAD = !!rawGet('lastpull');
   const PULLP = pull().then(ok => { if (ok) rawSet('lastpull', String(Date.now())); return ok; });
-  if (!HAD) await PULLP;
+  if (!HAD) await Promise.race([PULLP, new Promise(res => setTimeout(res, 3500))]);
   const E = Engine, D = DATA;
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1603,5 +1605,5 @@
     if (sig() !== before) { applyPron(); hydrate(); render(); }
   }, 25000);
   loadReal(); applyLook(); render(); initChat();
-  if (HAD) { const s0 = sig() + '|' + SRV.rol + '|' + SRV.email; PULLP.then(ok => { if (ok && sig() + '|' + SRV.rol + '|' + SRV.email !== s0) { applyPron(); hydrate(); render(); } }); }
+  { const s0 = sig() + '|' + SRV.rol + '|' + SRV.email; PULLP.then(ok => { const ae = document.activeElement; if (ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)) return; if (ok && sig() + '|' + SRV.rol + '|' + SRV.email !== s0) { applyPron(); hydrate(); render(); } }); }
 })();
