@@ -1,0 +1,1 @@
+Portada Deportes CAA ELI (prueba). Para cambiar la mascota de Intercarrera, reemplaza el archivo intercarrera.png.
