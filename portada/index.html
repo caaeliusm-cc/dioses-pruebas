@@ -1,0 +1,75 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deportes CAA ELI</title><link rel="icon" href="logo-caa.png"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><style>html,body{margin:0;background:#071220}
+body{margin:0;background:#071220}
+a{color:inherit;text-decoration:none}
+.page{position:relative;width:100%;margin:0;overflow:hidden;color:#f2f6fb;font-family:'Source Sans 3',sans-serif;background:#071220;isolation:isolate;display:flex;flex-direction:column;height:100vh;min-height:640px}
+.bg{position:absolute;inset:0;z-index:-2;background:url(fondo.jpg) center top/cover;opacity:.95;filter:saturate(1.15) brightness(1.05)}
+.bg2{position:absolute;inset:0;z-index:-1;background:radial-gradient(520px 420px at 8% 18%,rgba(229,185,74,.38),transparent 70%),radial-gradient(560px 460px at 92% 34%,rgba(47,123,224,.5),transparent 70%),radial-gradient(520px 460px at 22% 74%,rgba(47,123,224,.38),transparent 70%),radial-gradient(520px 440px at 86% 90%,rgba(47,123,224,.30),transparent 70%),linear-gradient(180deg,rgba(7,18,32,.55),rgba(7,18,32,.5) 40%,rgba(7,18,32,.85))}
+.top{display:flex;align-items:center;gap:14px;padding:10px 40px 0}
+.top,.hero,.grid,.foot{padding-left:max(40px,calc(50% - 600px))!important;padding-right:max(40px,calc(50% - 600px))!important}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.brand b{font-family:Oswald,sans-serif;letter-spacing:.06em;font-size:17px}
+.nav{margin-left:auto;display:flex;gap:6px;font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+.nav a{padding:8px 15px;border-radius:99px;color:#e6eef7;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.nav a.on{background:rgba(229,185,74,.2);color:#e5b94a;border:1px solid rgba(229,185,74,.5)}
+.hero{padding:10px 40px 8px}
+.kick{font-family:Oswald,sans-serif;letter-spacing:.3em;font-size:13px;color:#e5b94a}
+h1{margin:4px 0 8px;font-family:Oswald,sans-serif;font-weight:700;font-size:52px;line-height:1;white-space:nowrap}
+h1 span{color:#e5b94a}
+.desc{max-width:1000px;font-size:16px;line-height:1.45;color:#d3deea;margin:0}
+.desc b{color:#fff}
+.grid{flex:1;min-height:0;padding:6px 40px 10px}
+.g{position:relative;overflow:hidden;border-radius:28px;border:1px solid rgba(255,255,255,.3);background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.04));backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 20px 40px rgba(0,0,0,.42);transition:transform .2s;display:block;min-width:0}
+.g:hover{transform:translateY(-3px)}
+.g::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 32%);pointer-events:none}
+.in{position:relative;z-index:1;padding:22px 20px 20px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:7px}
+.row1{display:flex;gap:9px;align-items:center}
+.num{font-family:Oswald,sans-serif;font-weight:700;font-size:19px;letter-spacing:.14em;opacity:.85}
+.tag{display:inline-block;font-weight:700;font-size:11px;letter-spacing:.12em;padding:5px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);white-space:nowrap}
+.tag.gold{background:#e5b94a;color:#0f2748;border-color:#e5b94a}
+.ttl{font-family:Oswald,sans-serif;font-weight:700;line-height:.98;letter-spacing:.01em;margin:4px 0 0}
+.ttl span{color:#e5b94a}
+.ttl{font-size:clamp(19px,1.62vw,27px)!important;min-height:2em;line-height:1!important;white-space:nowrap;display:flex;flex-direction:column;justify-content:flex-start;margin:4px 0 0!important}
+.ttl span{display:block}
+.sub{min-height:2.8em;font-size:15.5px}
+.t-ajed .art img{height:auto;top:50%;transform:translateY(-50%);object-fit:fill}
+.zs img{object-fit:cover!important;object-position:50% 20%!important}
+.hero h1{font-size:clamp(32px,5.4vh,50px)!important;line-height:1.02!important;margin:2px 0 4px!important}
+.desc{max-width:none!important;font-size:15.5px!important;line-height:1.35!important}
+.in{padding-top:18px!important}
+.desc{text-wrap:balance}
+.page:has(#meli:checked) .ttl{font-size:clamp(17px,1.38vw,23px)!important}
+.sub{font-size:15.5px;line-height:1.38;color:#dbe5f0;margin:0}
+.cta{display:inline-block;white-space:nowrap;font-family:Oswald,sans-serif;letter-spacing:.1em;font-size:12.5px;padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5)}
+.cta.gold{background:linear-gradient(180deg,#f0c95a,#d9a92c);color:#0f2748;border-color:#f0c95a;font-weight:700}
+.foot{padding:8px 40px 14px;display:flex;gap:26px;flex-wrap:wrap;align-items:center;color:#c3d1e0;font-size:14.5px}
+.foot b{font-family:Oswald,sans-serif;color:#e5b94a;letter-spacing:.16em}
+.t-dioses{background:linear-gradient(135deg,rgba(229,185,74,.34),rgba(229,185,74,.05) 60%,rgba(255,255,255,.03));border-color:rgba(229,185,74,.7)}
+.t-inter{background:linear-gradient(135deg,rgba(47,123,224,.5),rgba(53,198,228,.1) 70%);border-color:rgba(120,190,255,.7)}
+.t-basq{background:linear-gradient(135deg,rgba(255,140,50,.42),rgba(255,140,50,.06) 70%);border-color:rgba(255,170,100,.7)}
+.t-ajed{background:linear-gradient(135deg,rgba(150,170,200,.34),rgba(20,40,70,.25) 70%);border-color:rgba(210,225,245,.65)}
+.t-meli{background:linear-gradient(135deg,rgba(214,92,160,.42),rgba(150,90,220,.14) 70%);border-color:rgba(245,170,215,.7)}
+.art{position:relative;flex:1;min-height:0;margin:2px -6px 4px}
+.art>*{position:absolute;left:0;top:0;width:100%;height:100%}
+.art img{object-fit:contain}
+.art>div{display:flex;align-items:center;justify-content:center}
+.zs img{object-fit:cover;object-position:50% 30%}
+/* QUEMADAS (MELI): el interruptor de arriba (casilla #meli) lo muestra u oculta.
+   Para dejarlo fijo, borra el <label class="sw"> y la casilla, y usa .t-meli{display:none} o quita esa regla. */
+#meli{position:absolute;opacity:0;pointer-events:none}
+.t-meli,.nav-meli{display:none}
+.page:has(#meli:checked) .t-meli{display:block}
+.page:has(#meli:checked) .nav-meli{display:inline-block}
+.sw{cursor:pointer;display:flex;align-items:center;gap:8px;margin-left:10px;padding:6px 12px;border-radius:99px;border:1px dashed rgba(255,255,255,.55);font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.1em;background:rgba(255,255,255,.1);white-space:nowrap}
+.sw i{width:30px;height:16px;border-radius:99px;background:rgba(255,255,255,.3);position:relative;transition:.2s}
+.sw i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:.2s}
+.page:has(#meli:checked) .sw i{background:#e5b94a}
+.page:has(#meli:checked) .sw i::after{left:16px}
+.fe{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+.ribbon{position:absolute;z-index:2;text-align:center;background:repeating-linear-gradient(-45deg,#f6c445 0 12px,#1b1b1b 12px 24px);border-block:2px solid #1b1b1b;font-family:Oswald,sans-serif;font-weight:700;letter-spacing:.2em;font-size:14px}
+.ribbon i{display:block;font-style:normal;background:#1b1b1b;margin:4px 30px;padding:2px 0;color:#f6c445}
+</style></head><body><div class="page"><div class="bg"></div><div class="bg2"></div>
+<div class="top"><div class="brand"><img src="logo-caa.png" alt="Logo CAA ELI"><div style="display:flex;flex-direction:column;line-height:1.1"><b>DEPORTES CAA ELI</b><span style="font-size:12.5px;color:#c9d6e4">Casa Central · USM</span></div></div><nav class="nav"><a href="#" class="on">Inicio</a><a href="../" class="">Dioses</a><a href="#" class="">Intercarrera</a><a href="#" class="">Básquetbol</a><a href="#" class="">Ajedrez</a><a href="#" class="nav-meli">Quemadas</a></nav><input type="checkbox" id="meli"><label class="sw" for="meli"><i></i>MELI</label></div>
+<section class="hero"><div class="kick">TEMPORADA 2026</div><h1>TODO EL DEPORTE <span>ELI</span> EN UN SÓLO LUGAR</h1><p class="desc">Aquí encontrarás <b>todos los deportes relacionados al Departamento de Electricidad de Casa Central</b>. Todo está organizado por el <b>Centro de Alumnos de Ingeniería Eléctrica Casa Central</b>.</p></section>
+<section class="grid" style="display:flex;gap:14px"><a class="g t-dioses" href="../" style="flex:1"><div class="in"><div class="row1"><span class="num">01</span><span class="tag gold">EN CURSO</span></div><h2 class="ttl" style="font-size:30px">DIOSES<br><span>DEL OLIMPO</span></h2><p class="sub">Fútbol 7: tablas, goleadores y El Oráculo.</p><div class="art fe zs"><img src="zeus.jpg" alt="Zeus"></div><div><span class="cta gold">ENTRAR →</span></div></div></a><a class="g t-inter" href="#" style="flex:1"><div class="in"><div class="row1"><span class="num">02</span><span class="tag ">USM 2026</span></div><h2 class="ttl" style="font-size:25px">TORNEO<br><span>INTERCARRERA</span></h2><p class="sub">Futsal, básquetbol, vóleibol y balonmano.</p><div class="art "><img src="intercarrera.png" alt="Mascota Intercarrera"></div><div><span class="cta ">FIXTURE Y RESULTADOS →</span></div></div></a><a class="g t-basq" href="#" style="flex:1"><div class="in"><div class="row1"><span class="num">03</span><span class="tag ">PRÓXIMAMENTE</span></div><h2 class="ttl" style="font-size:25px">TORNEO DE<br><span style="color:#ffb27a">BÁSQUETBOL</span></h2><p class="sub">Torneo interno. [Fecha por definir]</p><div class="art "><svg viewBox="0 0 200 200" style="width:100%;height:100%"><circle cx="100" cy="100" r="88" fill="rgba(255,140,50,.65)" stroke="rgba(255,255,255,.9)" stroke-width="4"/><path d="M100 12V188M12 100H188M30 38Q100 100 30 162M170 38Q100 100 170 162" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="4"/></svg></div><div><span class="cta ">VER TORNEO →</span></div></div></a><a class="g t-ajed" href="#" style="flex:1.5"><div class="in"><div class="row1"><span class="num">04</span><span class="tag ">PRÓXIMAMENTE</span></div><h2 class="ttl" style="font-size:25px">TORNEO DE<br><span>AJEDREZ</span></h2><p class="sub">Tesla vs. Edison. [Fecha por definir]</p><div class="art fe"><img src="ajedrez.jpg" alt="Tesla y Edison jugando ajedrez"></div><div><span class="cta ">VER TORNEO →</span></div></div></a><a class="g t-meli" href="#" style="flex:1"><div class="in"><div class="row1"><span class="num">05</span><span class="tag ">CON MELI</span></div><h2 class="ttl" style="font-size:25px">TORNEO DE<br><span style="color:#f7b6dc">QUEMADAS</span></h2><p class="sub">Organiza MELI. CAA ELI da difusión e histórico.</p><div class="art "><div style="font-size:120px;line-height:1;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))">🔥</div></div><div><span class="cta ">VER TORNEO →</span></div></div><div class="ribbon" style="left:-40px;right:-40px;bottom:120px;transform:rotate(-16deg)"><i>TENTATIVO</i></div></a></section>
+<div class="foot"><b>CAMPEONES DIOSES</b><span>2026 · RT (Rompetelitas)</span><span>2025 · Roger Munich FC</span><span>2024 · Teslametimos FC</span><span style="margin-left:auto">@CAA.ELI</span></div></div></body></html>
