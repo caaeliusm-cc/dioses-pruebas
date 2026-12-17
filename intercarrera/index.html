@@ -232,6 +232,15 @@ html[data-theme=dark] .stp.done i{background:#e5b94a;border-color:#e5b94a}html[d
 html[data-theme=dark] .path{border-top-color:rgba(255,255,255,.15)}
 
 .mcards{align-items:start}.mcards>*{margin:0}
+
+.hero.sm{align-items:center}
+.mascot{flex:none;display:grid;place-items:center;height:160px;min-width:120px}
+.mascot img{height:160px;width:auto;max-width:260px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(20,35,59,.25))}
+.hero.sm .emblem{width:150px;height:150px;background-size:auto 334px;background-position:-68px -91px}
+.card .big{font:700 24px Oswald;text-transform:uppercase;color:#0f2748;margin-top:4px}
+html[data-theme=dark] .card .big{color:#fff}
+.prog td:first-child{font:600 16px Oswald;color:#8a6409;white-space:nowrap}.prog tr.soft td{color:#6b7686;font-style:italic}
+@media(max-width:820px){.mascot{height:100px;min-width:0}.mascot img{height:100px}.hero.sm .emblem{width:100px;height:100px;background-size:auto 223px;background-position:-46px -61px}}
 </style></head><body>
 <div class="wrap"><header class="top"><img src="../portada/logo-caa.png" alt="CAA ELI"><div><h1>Intercarreras <em>USM 2026</em></h1><small>Ingeniería Eléctrica · Centro de Alumnos</small></div><a class="back" href="../portada/">← Deportes CAA ELI</a><button class="back" id="theme" type="button" aria-label="Cambiar tema"></button></header>
 <nav class="tabs" id="tabs"></nav><main id="view"></main><div class="foot" id="foot"></div></div>
@@ -415,7 +424,7 @@ function compose(tab, blocks) { /* blocks: [id, html, anchoPorDefecto 1|2] */
     return `<div class="blk w${w} ${hid ? 'hid' : ''}" data-b="${id}" ${S.edit ? 'draggable="true"' : ''}>${S.edit ? `<div class="btb"><span class="grab" title="Arrastra para mover">⠿ Mover</span><button data-mv="-1" title="Subir">▲</button><button data-mv="1" title="Bajar">▼</button><button data-wd>${w === 2 ? 'Ancho completo' : 'Media columna'}</button><button data-hd>${hid ? 'Mostrar' : 'Ocultar'}</button></div>` : ''}${b[1]}</div>`; }).join('')}</div>`;
 }
 const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3800); };
-const TABS = [['inicio', 'Inicio'], ['BM', 'Balonmano'], ['BB', 'Básquetbol'], ['FS', 'Futsal'], ['VB', 'Vóleibol'], ['calendario', 'Calendario'], ['difusion', 'Difusión']];
+const TABS = [['inicio', 'Inicio'], ['BM', 'Balonmano'], ['BB', 'Básquetbol'], ['FS', 'Futsal'], ['VB', 'Vóleibol'], ['AT', 'Atletismo'], ['NA', 'Natación'], ['calendario', 'Calendario'], ['difusion', 'Difusión']];
 const ALIAS = { resumen: 'inicio', tablas: 'inicio', cruces: 'inicio', individuales: 'calendario', flyers: 'difusion', actualizar: 'difusion' };
 const col = () => '#e5b94a';
 const sp0 = id => sportOf(DB, id);
@@ -540,13 +549,27 @@ function bm(m) {
   const sa = i.played ? i.a.g + (i.pen ? ` (${i.a.p})` : '') : null, sb = i.played ? i.b.g + (i.pen ? ` (${i.b.p})` : '') : null;
   return `<div class="card bm">${side(m.a, sa, i.win === 'a')}${i.bye ? '<div class="tm"><span class="mut">Pasa directo</span></div>' : side(m.b, sb, i.win === 'b')}<div class="mt">${fmtD(m.f)} · ${m.h || 'por definir'} · ${esc(m.r)}</div></div>`;
 }
+/* espacio para la mascota de cada deporte: si existe mascotas/<ID>.png se usa; si no, el escudo */
+window.mfb = el => { const p = el.parentNode; p.innerHTML = '<div class="emblem"></div>'; };
+const mascotH = id => `<div class="mascot"><img src="mascotas/${id}.png" alt="" onerror="mfb(this)"></div>`;
+function vInd(id) {
+  const s = (DB.ind || []).find(x => x.id === id), D = SPORT[id];
+  if (!s || !s.events.length) return `<section class="hero sm"><div><div class="kick">Deportes individuales · ${D.name}</div><h2>${D.name}</h2></div>${mascotH(id)}</section><p class="mut">Sin datos de este deporte en la programación.</p>`;
+  const ev = s.events, d = ev[0].f, pr = ev.filter(e => e.c && !/premia|calent/i.test(e.p)), done = d < TODAY, hs = ev.map(e => e.h).sort();
+  const cats = [...new Set(pr.map(e => e.c))];
+  const hero = `<section class="hero sm"><div><div class="kick">Deportes individuales · ${D.name}</div><h2>${D.name} <em>${done ? 'realizado' : 'próximamente'}</em></h2></div>${mascotH(id)}</section>`;
+  const info = `<h3>${BOLT}Datos del evento</h3><div class="grid g3 stk"><div class="card"><div class="mut sm">Fecha</div><div class="big">${fmtDL(d)}</div></div><div class="card"><div class="mut sm">Lugar</div><div class="big">${esc(ev[0].r)}</div></div><div class="card"><div class="mut sm">Horario</div><div class="big">${hs[0]} a ${ev[ev.length - 1].h} hrs</div></div></div>
+  <p class="txt" style="margin-top:12px">${pr.length} pruebas en total. Esta programación indica los horarios del evento; los resultados individuales no vienen en el Excel.</p>`;
+  const prog = `<h3>${BOLT}Programa</h3><div class="card" style="overflow-x:auto"><table class="tbl prog"><thead><tr><th>Hora</th><th>Prueba</th><th>Categoría</th></tr></thead><tbody>${ev.map(e => { const soft = !e.c; return `<tr class="${soft ? 'soft' : ''}"><td>${e.h}</td><td>${esc(e.p)}</td><td>${esc(e.c)}</td></tr>`; }).join('')}</tbody></table></div>`;
+  return compose(id, [['hero', hero, 1], ['info', info, 1], ['prog', prog, 1]]);
+}
 function vSport(id) {
   const sp = sp0(id); if (!sp) return '<p class="mut">Sin datos de este deporte.</p>'; const D = SPORT[id], eli = eliStatus(sp), ms = eliMatches(sp);
   const played = ms.filter(m => info(m).played), up = pending(sp).sort(cmpM), upE = up.filter(m => isELI(m.a) || isELI(m.b)), upO = up.filter(m => !(isELI(m.a) || isELI(m.b)));
   const knock = ['octavos', 'cuartos', 'semi', 'final'].filter(k => sp.matches.some(m => phaseKind(m.fa) === k)), oro = sp.matches.some(m => phaseKind(m.fa) === 'oro');
   const cols = [...(oro ? ['oro'] : []), ...knock].map(k => { const l = sp.matches.filter(m => phaseKind(m.fa) === k).sort(cmpM); return `<div class="bcol"><h4>${PHASE_NAME[k]}</h4>${l.map(bm).join('')}</div>`; }).join('');
   const all = sp.matches.filter(m => info(m).played).sort((a, b) => cmpM(b, a));
-  const hero = `<section class="hero sm"><div><div class="kick">Deportes colectivos · ${D.name}</div><h2>${D.name}</h2></div></section>`;
+  const hero = `<section class="hero sm"><div><div class="kick">Deportes colectivos · ${D.name}</div><h2>${D.name}</h2></div>${mascotH(id)}</section>`;
   const B = {};
   B.grupos = `<h3>${BOLT}Grupos</h3>${groupsOf(sp, groupTable).map(b => `<div class="phl">${b.k === 'oro' ? 'Segunda fase · Grupos Oro' : 'Fase de grupos'}</div><div class="grid g3 stk gfull">${b.html}</div>`).join('')}
   <p class="mut sm" style="margin-top:6px">La fila dorada es ELI. El borde marcado a la izquierda indica a quiénes avanzaron de fase.</p>`;
@@ -794,7 +817,7 @@ function edBar() {
 }
 function render() {
   const v = $('#view'); if (!v) return;
-  const f = TEAM_SPORTS.includes(S.tab) ? () => vSport(S.tab) : ({ inicio: vInicio, calendario: vCalendario, difusion: () => compose('difusion', [['flyers', vFlyers(), 1], ['actualizar', vAct(), 1]]) }[S.tab] || vInicio);
+  const f = TEAM_SPORTS.includes(S.tab) ? () => vSport(S.tab) : (S.tab === 'AT' || S.tab === 'NA') ? () => vInd(S.tab) : ({ inicio: vInicio, calendario: vCalendario, difusion: () => compose('difusion', [['flyers', vFlyers(), 1], ['actualizar', vAct(), 1]]) }[S.tab] || vInicio);
   v.innerHTML = edBar() + f(); $('#tabs').innerHTML = TABS.map(([k, n]) => `<button class="tab ${S.tab === k ? 'on' : ''}" data-t="${k}">${n}</button>`).join('');
   $('#foot').textContent = `Datos: ${DB.src || 'Excel de programación'} · actualizado ${DB.upd ? new Date(DB.upd).toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}`;
   bind();
