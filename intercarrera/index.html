@@ -1,0 +1,598 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Intercarreras USM 2026 · Deportes CAA ELI</title>
+<link rel="icon" href="../favicon-48.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--navy:#0f2748;--gold:#e5b94a;--ink:#eaf1fb;--mut:#9fb3c8;--card:rgba(13,30,54,.74);--line:rgba(255,255,255,.14);--ok:#2fb36a;--bad:#e5483f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Source Sans 3',system-ui,sans-serif;color:var(--ink);background:#06101f;min-height:100vh;line-height:1.35}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(4,12,24,.74),rgba(4,12,24,.9)),url(../portada/fondo.jpg) center/cover no-repeat;z-index:-1}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:14px;padding:18px 0 10px;flex-wrap:wrap}
+.top img{width:54px;height:54px;border-radius:50%;object-fit:cover}
+.top h1{font:700 26px/1.05 Oswald,sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.top h1 em{font-style:normal;color:var(--gold)}
+.top small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.back{margin-left:auto;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font:600 14px Oswald,sans-serif;letter-spacing:.6px;background:rgba(255,255,255,.07);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.back:hover{background:rgba(229,185,74,.18);border-color:var(--gold)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:9px 16px;border-radius:999px;font:600 15px Oswald,sans-serif;letter-spacing:.8px;text-transform:uppercase;cursor:pointer}
+.tab.on{background:var(--gold);color:#101c2e;border-color:var(--gold)}
+h2{font:700 24px Oswald,sans-serif;letter-spacing:.8px;text-transform:uppercase;margin:6px 0 12px}
+h2 em{font-style:normal;color:var(--gold)}
+h3{font:600 18px Oswald,sans-serif;letter-spacing:.8px;text-transform:uppercase;margin:16px 0 8px;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.stat{text-align:center;padding:14px 8px}.stat b{display:block;font:700 40px Oswald;color:var(--gold)}.stat span{color:var(--mut);font-size:14px;text-transform:uppercase;letter-spacing:1px}
+.sc{border-left:6px solid var(--c);display:flex;flex-direction:column;gap:8px}
+.sc .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sc .nm{font:700 24px Oswald;text-transform:uppercase;letter-spacing:.8px}
+.pill{display:inline-block;border-radius:999px;padding:4px 12px;font:600 13px Oswald;letter-spacing:.8px;text-transform:uppercase;background:rgba(255,255,255,.12)}
+.pill.gold{background:var(--gold);color:#101c2e}.pill.silver{background:#cfd8e3;color:#101c2e}.pill.out{background:rgba(229,72,63,.22);color:#ffb1ac}.pill.on{background:rgba(47,179,106,.25);color:#9ff0c3}.pill.off{color:var(--mut)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+.dot{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font:700 13px Oswald;color:#fff}
+.dot.G{background:var(--ok)}.dot.P{background:var(--bad)}.dot.E{background:#c8a233;color:#101c2e}.dot.N{background:rgba(255,255,255,.18)}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:7px 13px;border-radius:999px;font:600 14px Oswald;letter-spacing:.6px;cursor:pointer;text-transform:uppercase}
+.chip.on{background:rgba(229,185,74,.22);border-color:var(--gold);color:var(--gold)}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
+select,input[type=text],textarea{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:600 15px 'Source Sans 3';width:100%}
+select option{color:#101c2e}
+.btn{border:0;background:var(--gold);color:#101c2e;border-radius:999px;padding:11px 20px;font:700 15px Oswald;letter-spacing:.8px;text-transform:uppercase;cursor:pointer}
+.btn.sec{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.wk{display:flex;align-items:center;gap:10px}.wk b{font:700 20px Oswald;letter-spacing:.5px;flex:1;text-align:center}
+.arrow{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);font-size:20px;cursor:pointer}
+.day{font:600 16px Oswald;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin:16px 0 8px}
+.m{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;border-left:6px solid var(--c);margin-bottom:10px;padding:12px 14px}
+.m .t{font:700 28px Oswald;color:var(--gold);line-height:1}.m .t small{display:block;font:600 12px Oswald;color:var(--mut);letter-spacing:1px;margin-top:3px}
+.m .sp{font:600 12px Oswald;letter-spacing:1.4px;text-transform:uppercase;color:var(--c)}
+.m .vs{font:600 20px Oswald;letter-spacing:.4px}.m .vs b{color:var(--gold)}
+.m .vs .eli{color:#fff;background:rgba(229,185,74,.2);border-radius:6px;padding:0 6px}
+.m .where{color:var(--mut);font-size:14px;margin-top:2px}
+.m .rs{text-align:right}.m .rs .sc2{font:700 30px Oswald;letter-spacing:1px}.m .rs .pill{margin-top:4px}
+.res-G{color:#7de8a9}.res-P{color:#ff9d97}.res-E{color:var(--gold)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{font:600 12px Oswald;letter-spacing:1px;color:var(--mut);text-transform:uppercase;text-align:center;padding:6px 4px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px 4px;text-align:center;border-bottom:1px solid rgba(255,255,255,.07)}
+.tbl th:nth-child(2),.tbl td:nth-child(2){text-align:left}
+.tbl td:nth-child(2){font-weight:600}.tbl td:last-child{font:700 17px Oswald;color:var(--gold)}
+.tbl tr.eli td{background:rgba(229,185,74,.16)}
+.tbl tr.q td:first-child{box-shadow:inset 4px 0 var(--ok)}
+.rules{margin:8px 0 0 18px;color:var(--mut);font-size:14px}
+.bracket{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;align-items:stretch}
+.bcol{flex:1;min-width:250px;display:flex;flex-direction:column;gap:10px;justify-content:space-around}
+.bcol>h4{font:600 14px Oswald;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);text-align:center}
+.bm{padding:8px 10px;font-size:14px}
+.bm .tm{display:flex;justify-content:space-between;gap:8px;padding:4px 6px;border-radius:6px}
+.bm .tm.w{font-weight:700;background:rgba(255,255,255,.1)}.bm .tm.eli{outline:1px solid var(--gold)}
+.bm .tm small{color:var(--mut);display:block;font-size:11px}.bm .tm b{font:700 17px Oswald;min-width:30px;text-align:right}
+.bm .mt{color:var(--mut);font-size:12px;margin-top:4px;text-align:center}
+.fl{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}
+.fl label{display:block;font:600 13px Oswald;letter-spacing:1px;text-transform:uppercase;color:var(--mut);margin:12px 0 4px}
+canvas.fly{width:100%;max-width:400px;height:auto;border-radius:12px;border:1px solid var(--line);display:block;margin:0 auto;background:#06101f}
+.note{background:rgba(229,185,74,.12);border:1px solid rgba(229,185,74,.4);border-radius:12px;padding:12px 14px;font-size:15px}
+.chg{list-style:none}.chg li{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.06);margin-bottom:6px;font-size:14px;display:flex;gap:8px}
+.chg b{flex:none;font:700 12px Oswald;letter-spacing:1px;text-transform:uppercase;border-radius:6px;padding:2px 8px;background:rgba(255,255,255,.14)}
+.chg b.repro{background:#c8a233;color:#101c2e}.chg b.nuevo{background:var(--ok)}.chg b.quitado{background:var(--bad)}.chg b.cambio{background:#3b86e8}
+.drop{border:2px dashed rgba(229,185,74,.6);border-radius:16px;padding:30px 16px;text-align:center;cursor:pointer;background:rgba(229,185,74,.06)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#101c2e;border:1px solid var(--gold);padding:11px 18px;border-radius:12px;z-index:9;max-width:90vw}
+.foot{color:var(--mut);font-size:13px;text-align:center;padding:26px 0 40px}
+@media(max-width:820px){.wrap{padding:0 14px}.top h1{font-size:21px}.top img{width:44px;height:44px}.g2,.g4{grid-template-columns:1fr 1fr}.g2.stk{grid-template-columns:1fr}.fl{grid-template-columns:1fr}.m{grid-template-columns:78px 1fr;gap:10px}.m .rs{grid-column:1/-1;text-align:left;display:flex;gap:10px;align-items:center}.m .t{font-size:24px}.back{order:3;margin-left:0}}
+
+html.big canvas.fly{max-width:none}html.big .fl{grid-template-columns:1fr}html.big .fl>.card{display:none}
+</style></head><body>
+<div class="wrap"><header class="top"><img src="../portada/logo-caa.png" alt="CAA ELI"><div><h1>Intercarreras <em>USM 2026</em></h1><small>Ingeniería Eléctrica · Centro de Alumnos</small></div><a class="back" href="../portada/">← Deportes CAA ELI</a></header>
+<nav class="tabs" id="tabs"></nav><main id="view"></main><div class="foot" id="foot"></div></div>
+<script>
+const DEFAULT = {"sports":[{"id":"BM","matches":[{"n":1,"f":"2026-09-29","h":"12:30","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Civil Industrial","b":"Ing. Comercial","g":"A","as":8,"bs":5},{"n":2,"f":"2026-09-29","h":"13:00","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Eléctrica","b":"D. Física","g":"B","as":10,"bs":5},{"n":3,"f":"2026-09-29","h":"13:30","r":"Cancha 7x7","fa":"Grupos","a":"Matemáticas","b":"IQAB","g":"C","as":6,"bs":10},{"n":4,"f":"2026-09-29","h":"14:00","r":"Cancha 7x7","fa":"Grupos","a":"ELO-TEL","b":"Ing. Metalúrgica","g":"A","as":2,"bs":6},{"n":5,"f":"2026-10-15","h":"12:30","r":"Cancha 7x7","fa":"Grupos","a":"IDP","b":"ICCC","g":"B","as":11,"bs":15},{"n":6,"f":"2026-10-15","h":"13:00","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Civil Industrial","b":"ELO-TEL","g":"A","as":11,"bs":2},{"n":7,"f":"2026-10-15","h":"13:30","r":"Cancha 7x7","fa":"Grupos","a":"Matemáticas","b":"Ing. Informática","g":"C","as":7,"bs":10},{"n":8,"f":"2026-10-27","h":"12:30","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Eléctrica","b":"IDP","g":"B","as":8,"bs":9},{"n":9,"f":"2026-10-27","h":"13:00","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Comercial","b":"Ing. Metalúrgica","g":"A","as":0,"bs":15},{"n":10,"f":"2026-10-27","h":"13:30","r":"Cancha 7x7","fa":"Grupos","a":"D. Física","b":"ICCC","g":"B","as":9,"bs":14},{"n":11,"f":"2026-10-27","h":"14:00","r":"Cancha 7x7","fa":"Grupos","a":"IQAB","b":"Ing. Informática","g":"C","as":10,"bs":14},{"n":12,"f":"2026-10-29","h":"12:30","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Civil Industrial","b":"Ing. Metalúrgica","g":"A","as":7,"bs":4},{"n":13,"f":"2026-10-29","h":"13:00","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Eléctrica","b":"ICCC","g":"B","as":12,"bs":8},{"n":14,"f":"2026-10-29","h":"13:30","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Comercial","b":"ELO-TEL","g":"A","as":0,"bs":15},{"n":15,"f":"2026-10-29","h":"14:00","r":"Cancha 7x7","fa":"Grupos","a":"D. Física","b":"IDP","g":"B","as":0,"bs":15},{"n":16,"f":"2026-11-03","h":"13:30","r":"Cancha 7x7","fa":"Grupos Oro","a":"1A Ing. Civil Industrial","b":"2B ICCC","g":"GI","as":12,"bs":10},{"n":17,"f":"2026-11-03","h":"14:00","r":"Cancha 7x7","fa":"Grupos Oro","a":"1B Ing. Eléctrica","b":"2A Ing. Metalúrgica","g":"GII","as":3,"bs":5},{"n":18,"f":"2026-11-05","h":"13:30","r":"Cancha 7x7","fa":"Grupos Oro","a":"1A Ing. Civil Industrial","b":"2C IQAB","g":"GI","as":8,"bs":10},{"n":19,"f":"2026-11-05","h":"14:00","r":"Cancha 7x7","fa":"Grupos Oro","a":"1C Ing. Informática","b":"2A Ing. Metalúrgica","g":"GII","as":9,"bs":8},{"n":20,"f":"2026-11-10","h":"12:45","r":"Cancha 7x7","fa":"Grupos Oro","a":"2B ICCC","b":"2C IQAB","g":"GI","as":9,"bs":5},{"n":21,"f":"2026-11-10","h":"13:15","r":"Cancha 7x7","fa":"Grupos Oro","a":"1B Ing. Eléctrica","b":"1C Ing. Informática","g":"GII","as":8,"bs":11},{"n":22,"f":"2026-11-12","h":"12:45","r":"Cancha 7x7","fa":"Semifinal","a":"1 GI ICCC","b":"2 GII Metalúrgica","g":"Semi I","as":11,"bs":8},{"n":23,"f":"2026-11-12","h":"13:15","r":"Cancha 7x7","fa":"Semifinal","a":"1 GII Informática","b":"2 GI Civil Industrial","g":"Semi II","as":7,"bs":16},{"n":24,"f":"2026-11-19","h":"12:45","r":"Cancha 7x7","fa":"Final","a":"Gan Semi I ICCC","b":"Gan Semi II Civil Industrial","g":"Final"}]},{"id":"BB","matches":[{"n":1,"f":"2026-09-30","h":"18:00","r":"Cancha 5x5","fa":"Grupos","a":"ELO-TEL","b":"ICCC","g":"A","as":20,"bs":13},{"n":2,"f":"2026-09-30","h":"18:30","r":"Cancha 5x5","fa":"Grupos","a":"Matemáticas","b":"Ing. Informática","g":"B","as":19,"bs":33},{"n":3,"f":"2026-09-30","h":"19:00","r":"Cancha 5x5","fa":"Grupos","a":"Ing. Eléctrica","b":"Ing. Comercial","g":"C","as":20,"bs":0},{"n":4,"f":"2026-09-30","h":"19:30","r":"Cancha 5x5","fa":"Grupos","a":"Ing. Metalúrgica","b":"D. Física","g":"D","as":24,"bs":9},{"n":5,"f":"2026-10-14","h":"18:00","r":"Cancha 5x5","fa":"Grupos","a":"ICCC","b":"Ing. Civil Industrial","g":"A","as":22,"bs":25},{"n":6,"f":"2026-10-14","h":"18:30","r":"Cancha 5x5","fa":"Grupos","a":"Ing. Informática","b":"IQAB","g":"B","as":23,"bs":33},{"n":7,"f":"2026-10-14","h":"19:00","r":"Cancha 5x5","fa":"Grupos","a":"Ing. Comercial","b":"Ing. Mecánica","g":"C","as":0,"bs":20},{"n":8,"f":"2026-10-14","h":"19:30","r":"Cancha 5x5","fa":"Grupos","a":"D. Física","b":"IDP","g":"D","as":8,"bs":36},{"n":9,"f":"2026-10-28","h":"18:00","r":"Cancha 5x5","fa":"Grupos","a":"ELO-TEL","b":"Ing. Civil Industrial","g":"A","as":20,"bs":0},{"n":10,"f":"2026-10-28","h":"18:30","r":"Cancha 5x5","fa":"Grupos","a":"Matemáticas","b":"IQAB","g":"B","as":0,"bs":20},{"n":11,"f":"2026-10-28","h":"19:00","r":"Cancha 5x5","fa":"Grupos","a":"Ing. Eléctrica","b":"Ing. Mecánica","g":"C","as":12,"bs":28},{"n":12,"f":"2026-10-28","h":"19:30","r":"Cancha 5x5","fa":"Grupos","a":"Ing. Metalúrgica","b":"IDP","g":"D","as":5,"bs":18},{"n":13,"f":"2026-10-29","h":"","r":"Cancha 5x5","fa":"Octavos","a":"2A Ing. Civil Industrial","b":"BYE","g":"8vos I"},{"n":14,"f":"2026-10-29","h":"18:00","r":"Cancha 5x5","fa":"Octavos","a":"2B Ing. Informática","b":"3D D. Física","g":"8vos II","as":20,"bs":0},{"n":15,"f":"2026-10-29","h":"18:30","r":"Cancha 5x5","fa":"Octavos","a":"2C Ing. Eléctrica","b":"3A ICCC","g":"8vos III","as":20,"bs":0},{"n":16,"f":"2026-10-29","h":"19:00","r":"Cancha 5x5","fa":"Octavos","a":"2D Ing. Metalúrgica","b":"3B Matemáticas","g":"8vos IV","as":18,"bs":8},{"n":17,"f":"2026-11-04","h":"18:00","r":"Cancha 5x5","fa":"Cuartos","a":"1A ELO-TEL","b":"Gan 8vos II Ing. Informática","g":"4tos I","as":15,"bs":18},{"n":18,"f":"2026-11-04","h":"18:30","r":"Cancha 5x5","fa":"Cuartos","a":"1C Ing. Mecánica","b":"Gan 8vos IV Ing. Metalúrgica","g":"4tos II","as":9,"bs":19},{"n":19,"f":"2026-11-04","h":"19:00","r":"Cancha 5x5","fa":"Cuartos","a":"1D IDP","b":"Gan 8vos I Ing. C Industrial","g":"4tos III","as":18,"bs":34},{"n":20,"f":"2026-11-04","h":"19:30","r":"Cancha 5x5","fa":"Cuartos","a":"1B IQAB","b":"Gan 8vos III Ing. Eléctrica","g":"4tos IV","as":20,"bs":0},{"n":21,"f":"2026-11-11","h":"18:00","r":"Cancha 5x5","fa":"Semi","a":"Gan 4tos I Ing. Informática","b":"Gan 4tos II Ing. Metalúrgica","g":"Semi I","as":20,"bs":18},{"n":22,"f":"2026-11-11","h":"18:45","r":"Cancha 5x5","fa":"Semi","a":"Gan 4tos III Civil Industrial","b":"Gan 4tos IV IQAB","g":"Semi II","as":9,"bs":39},{"n":23,"f":"2026-11-18","h":"18:00","r":"Cancha 5x5","fa":"Final","a":"Ganador Semi I Informática","b":"Ganador Semi II IQAB","g":"Final"}]},{"id":"FS","matches":[{"n":1,"f":"2026-10-01","h":"16:30","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Informática","b":"Ing. Civil","g":"GA","as":3,"bs":5},{"n":2,"f":"2026-10-01","h":"17:15","r":"Cancha 7x7","fa":"Grupos","a":"D. Física","b":"Ing. Eléctrica","g":"GA","as":2,"bs":2},{"n":3,"f":"2026-10-01","h":"18:00","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Telemática","b":"Ing. Civil Industrial","g":"GB","as":1,"bs":3},{"n":4,"f":"2026-10-01","h":"18:45","r":"Cancha 7x7","fa":"Grupos","a":"IQAB","b":"Ing. Civil Metalúrgica","g":"GC","as":1,"bs":1},{"n":5,"f":"2026-10-01","h":"19:30","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Electrónica","b":"Matemáticas","g":"GD","as":3,"bs":1},{"n":6,"f":"2026-10-16","h":"16:30","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Informática","b":"D. Física","g":"GA","as":5,"bs":1},{"n":7,"f":"2026-10-16","h":"17:15","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Civil","b":"Ing. Eléctrica","g":"GA","as":1,"bs":7},{"n":8,"f":"2026-10-16","h":"18:00","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Civil Industrial","b":"IDP","g":"GB","as":4,"bs":2},{"n":9,"f":"2026-10-16","h":"18:45","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Civil Metalúrgica","b":"Ing. Mecánica","g":"GC","as":1,"bs":0},{"n":10,"f":"2026-10-16","h":"19:30","r":"Cancha 7x7","fa":"Grupos","a":"Matemáticas","b":"Ing. Comercial","g":"GD","as":3,"bs":8},{"n":11,"f":"2026-10-28","h":"17:00","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Informática","b":"Ing. Eléctrica","g":"GA","as":2,"bs":2},{"n":12,"f":"2026-10-28","h":"17:45","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Civil","b":"D. Física","g":"GA","as":3,"bs":2},{"n":13,"f":"2026-10-30","h":"16:30","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Telemática","b":"IDP","g":"GB","as":1,"bs":3},{"n":14,"f":"2026-10-30","h":"17:15","r":"Cancha 7x7","fa":"Grupos","a":"IQAB","b":"Ing. Mecánica","g":"GC","as":0,"bs":3},{"n":15,"f":"2026-10-30","h":"18:00","r":"Cancha 7x7","fa":"Grupos","a":"Ing. Electrónica","b":"Ing. Comercial","g":"GD","as":2,"bs":6},{"n":16,"f":"2026-11-05","h":"17:30","r":"Cancha 7x7","fa":"Octavos","a":"2A Ing. Eléctrica","b":"3C IQAB","g":"8vos I","as":2,"bs":1},{"n":17,"f":"2026-11-05","h":"18:15","r":"Cancha 7x7","fa":"Octavos","a":"2B IDP","b":"3D Matemáticas","g":"8vos II","as":0,"bs":3},{"n":18,"f":"2026-11-05","h":"19:00","r":"Cancha 7x7","fa":"Octavos","a":"2C Ing. Mecánica","b":"3A Ing. Informática","g":"8vos III","as":8,"bs":2},{"n":19,"f":"2026-11-05","h":"19:45","r":"Cancha 7x7","fa":"Octavos","a":"2D Ing. Electrónica","b":"3B Ing. Telemática","g":"8vos IV","as":9,"bs":4},{"n":20,"f":"2026-11-09","h":"17:30","r":"Cancha 7x7","fa":"Cuartos","a":"1A Ing. Civil","b":"Gan 8vos II Matemáticas","g":"4tos I","as":5,"bs":3},{"n":21,"f":"2026-11-09","h":"18:15","r":"Cancha 7x7","fa":"Cuartos","a":"1C Ing. Civil Metalúrgica","b":"Gan 8vos IV Electrónica","g":"4tos II","as":5,"bs":1},{"n":22,"f":"2026-11-09","h":"19:00","r":"Cancha 7x7","fa":"Cuartos","a":"1D Ing. Comercial","b":"Gan 8vos I Eléctrica","g":"4tos III","as":"3 (3)","bs":"3 (2)"},{"n":23,"f":"2026-11-09","h":"19:45","r":"Cancha 7x7","fa":"Cuartos","a":"1B Ing. Civil Industrial","b":"Gan 8vos III Mecánica","g":"4tos IV","as":"0 (3)","bs":"0 (0)"},{"n":24,"f":"2026-11-12","h":"17:30","r":"Cancha 7x7","fa":"Semi","a":"Gan 4tos I Ing. Civil","b":"Gan 4tos II Ing. Metalúrgica","g":"Semi I","as":"1(1)","bs":"1(2)"},{"n":25,"f":"2026-11-12","h":"18:30","r":"Cancha 7x7","fa":"Semi","a":"Gan 4tos III Ing. Comercial","b":"Gan 4tos IV Civil Industrial","g":"Semi II","as":"1(0)","bs":"1(3)"},{"n":26,"f":"2026-11-19","h":"13:30","r":"Cancha 7x7","fa":"Final","a":"Gan Semi I Metalúrgica","b":"Gan Semi II Civil Industrial","g":"Final"}]},{"id":"VB","matches":[{"n":1,"f":"2026-10-01","h":"17:45","r":"Gimnasio 1","fa":"Grupos","a":"ELO-TEL","b":"ICCC","g":"A","as":1,"bs":2},{"n":2,"f":"2026-10-01","h":"18:45","r":"Gimnasio 1","fa":"Grupos","a":"Ing. Comercial","b":"IQAB","g":"B","as":1,"bs":2},{"n":3,"f":"2026-10-01","h":"19:45","r":"Gimnasio 1","fa":"Grupos","a":"D. Física","b":"Ing. Eléctrica","g":"C","as":2,"bs":0},{"n":4,"f":"2026-10-06","h":"17:45","r":"Gimnasio 2","fa":"Grupos","a":"IDP","b":"Ing. Civil Industrial","g":"A","as":2,"bs":0},{"n":5,"f":"2026-10-06","h":"19:00","r":"Gimnasio 2","fa":"Grupos","a":"Ing. Civil Metalúrgica","b":"Ing. Informática","g":"B","as":0,"bs":2},{"n":6,"f":"2026-10-14","h":"12:45","r":"Gimnasio 1","fa":"Grupos","a":"ELO-TEL","b":"IDP","g":"A","as":0,"bs":2},{"n":7,"f":"2026-10-14","h":"14:00","r":"Gimnasio 1","fa":"Grupos","a":"Ing. Comercial","b":"Ing. Civil Metalúrgica","g":"B","as":2,"bs":0},{"n":8,"f":"2026-10-14","h":"15:15","r":"Gimnasio 1","fa":"Grupos","a":"D. Física","b":"Matemáticas","g":"C","as":2,"bs":1},{"n":9,"f":"2026-10-14","h":"16:30","r":"Gimnasio 1","fa":"Grupos","a":"ICCC","b":"Ing. Civil Industrial","g":"A","as":2,"bs":1},{"n":10,"f":"2026-10-14","h":"17:45","r":"Gimnasio 1","fa":"Grupos","a":"IQAB","b":"Ing. Informática","g":"B","as":2,"bs":0},{"n":11,"f":"2026-10-23","h":"19:15","r":"Gimnasio 1","fa":"Grupos","a":"ELO-TEL","b":"Ing. Civil Industrial","g":"A","as":2,"bs":0},{"n":12,"f":"2026-10-23","h":"18:00","r":"Gimnasio 1","fa":"Grupos","a":"Ing. Comercial","b":"Ing. Informática","g":"B","as":2,"bs":1},{"n":13,"f":"2026-10-23","h":"16:45","r":"Gimnasio 1","fa":"Grupos","a":"Ing. Eléctrica","b":"Matemáticas","g":"C","as":2,"bs":0},{"n":14,"f":"2026-10-27","h":"17:45","r":"Gimnasio 1","fa":"Grupos","a":"ICCC","b":"IDP","g":"A","as":0,"bs":2},{"n":15,"f":"2026-10-27","h":"19:00","r":"Gimnasio 1","fa":"Grupos","a":"Ing. Civil Metalúrgica","b":"IQAB","g":"B","as":0,"bs":2},{"n":16,"f":"2026-11-03","h":"17:45","r":"Gimnasio 1","fa":"Grupos Oro","a":"1A IDP","b":"2B Ing. Comercial","g":"GI","as":2,"bs":1},{"n":17,"f":"2026-11-03","h":"19:00","r":"Gimnasio 1","fa":"Grupos Oro","a":"1B IQAB","b":"2A ICCC","g":"GII","as":1,"bs":2},{"n":18,"f":"2026-11-05","h":"17:45","r":"Gimnasio 1","fa":"Grupos Oro","a":"1A IDP","b":"2C Ing. Eléctrica","g":"GI","as":2,"bs":0},{"n":19,"f":"2026-11-05","h":"19:00","r":"Gimnasio 1","fa":"Grupos Oro","a":"1C D. Física","b":"2A ICCC","g":"GII","as":0,"bs":2},{"n":20,"f":"2026-11-10","h":"17:45","r":"Gimnasio 1","fa":"Grupos Oro","a":"2B Ing. Comercial","b":"2C Ing. Eléctrica","g":"GI","as":2,"bs":1},{"n":21,"f":"2026-11-10","h":"19:00","r":"Gimnasio 1","fa":"Grupos Oro","a":"1B IQAB","b":"1C D. Física","g":"GII","as":2,"bs":1},{"n":22,"f":"2026-11-12","h":"17:45","r":"Gimnasio 1","fa":"Semifinal","a":"1 GI IDP","b":"2 GII IQAB","g":"Semi I","as":0,"bs":2},{"n":23,"f":"2026-11-12","h":"19:00","r":"Gimnasio 1","fa":"Semifinal","a":"1 GII ICCC","b":"2 GI Ing. Comercial","g":"Semi II","as":2,"bs":1},{"n":24,"f":"2026-11-17","h":"17:45","r":"Gimnasio 1","fa":"Final","a":"Ganador Semi I IQAB","b":"Ganador Semi II ICCC","g":"Final","as":0,"bs":2}]}],"ind":[{"id":"AT","events":[{"f":"2026-11-19","h":"12:15","r":"Estadio USM","p":"Calentamiento/Constitución de Jueces","c":""},{"f":"2026-11-19","h":"12:30","r":"Estadio USM","p":"80 Metros Planos","c":"Varones"},{"f":"2026-11-19","h":"12:30","r":"Estadio USM","p":"Salto Largo","c":"Damas y Varones"},{"f":"2026-11-19","h":"12:45","r":"Estadio USM","p":"80 Metros Planos","c":"Damas"},{"f":"2026-11-19","h":"13:00","r":"Estadio USM","p":"Lanzamiento Balón Medicinal","c":"Damas y Varones"},{"f":"2026-11-19","h":"13:20","r":"Estadio USM","p":"600 Metros Planos","c":"Varones"},{"f":"2026-11-19","h":"13:30","r":"Estadio USM","p":"600 Metros Planos","c":"Damas"},{"f":"2026-11-19","h":"13:40","r":"Estadio USM","p":"Relevo 4x300 Metros","c":"Mixto"},{"f":"2026-11-19","h":"13:45","r":"Estadio USM","p":"Premiación","c":""}]},{"id":"NA","events":[{"f":"2026-11-17","h":"12:10","r":"Piscina USM","p":"Calentamiento/Constitución Jueces","c":""},{"f":"2026-11-17","h":"12:30","r":"Piscina USM","p":"50 Metros Libre","c":"Mujeres"},{"f":"2026-11-17","h":"12:40","r":"Piscina USM","p":"50 Metros Libre","c":"Hombres"},{"f":"2026-11-17","h":"12:50","r":"Piscina USM","p":"50 Metros Espalda","c":"Mujeres"},{"f":"2026-11-17","h":"13:00","r":"Piscina USM","p":"50 Metros Espalda","c":"Hombres"},{"f":"2026-11-17","h":"13:10","r":"Piscina USM","p":"25 Metros Mariposa","c":"Mujeres"},{"f":"2026-11-17","h":"13:20","r":"Piscina USM","p":"25 Metros Mariposa","c":"Hombres"},{"f":"2026-11-17","h":"13:30","r":"Piscina USM","p":"25 Metros Pecho","c":"Mujeres"},{"f":"2026-11-17","h":"13:40","r":"Piscina USM","p":"25 Metros Pecho","c":"Hombres"},{"f":"2026-11-17","h":"13:50","r":"Piscina USM","p":"100 Metros Libre","c":"Mujeres"},{"f":"2026-11-17","h":"14:00","r":"Piscina USM","p":"100 Metros Libre","c":"Hombres"},{"f":"2026-11-17","h":"14:10","r":"Piscina USM","p":"Relevo 4x50 Metros Combinado Mixto","c":"Mixto"},{"f":"2026-11-17","h":"14:20","r":"Piscina USM","p":"Relevo 4x50 Metros Libre Mixto","c":"Mixto"}]}],"warn":["Año 2025→2026 en 2025-10-15","Año 2025→2026 en 2025-10-14"],"v":1,"upd":"2026-12-17T21:00:00.000Z","src":"Programación InterCarreras 2026"};
+/* ===== lógica pura (sin DOM): se usa en la página y en las pruebas ===== */
+const SPORT = {
+  BM: { id: 'BM', name: 'Balonmano', color: '#3b86e8', win: 2, draw: 1, unit: 'goles', rules: ['14 jugadores, 7 en cancha', 'Máximo 4 de un mismo sexo en cancha', '2 tiempos de 10 min · descanso 5 min', '1 tiempo muerto por tiempo', 'Empate: 3 lanzamientos de 7 metros por equipo'] },
+  BB: { id: 'BB', name: 'Básquetbol', color: '#e5483f', win: 2, draw: 1, unit: 'puntos', rules: ['14 jugadores, 5 en cancha', 'Máximo 3 de un mismo sexo en cancha', '2 tiempos de 10 min · descanso 5 min', '1 tiempo muerto por tiempo', 'Empate: 1 tiempo extra de 5 min'] },
+  FS: { id: 'FS', name: 'Futsal', color: '#f2b01e', win: 3, draw: 1, unit: 'goles', rules: ['14 jugadores, 5 en cancha', 'Máximo 3 de un mismo sexo en cancha', '2 tiempos de 15 min · descanso 5 min', '1 tiempo muerto por tiempo', 'Empate: tiempo extra de 5 min + 3 penales'] },
+  VB: { id: 'VB', name: 'Vóleibol', color: '#2fb36a', win: 2, draw: 0, unit: 'sets', rules: ['14 jugadores, 6 en cancha', 'Máximo 4 de un mismo sexo en cancha', 'Al mejor de 3 sets (1° y 2° a 21 pts, 3° a 15)', '1 tiempo muerto por set', 'No hay entrada en calor en pista'] },
+  AT: { id: 'AT', name: 'Atletismo', color: '#a878ff' },
+  NA: { id: 'NA', name: 'Natación', color: '#22bcd8' }
+};
+const TEAM_SPORTS = ['BM', 'BB', 'FS', 'VB'];
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const MESES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const DIAS_L = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const fmtD = s => { const d = pd(s); return `${DIAS[d.getUTCDay()]} ${d.getUTCDate()} ${MESES[d.getUTCMonth()]}`; };
+const fmtDL = s => { const d = pd(s); return `${DIAS_L[d.getUTCDay()]} ${d.getUTCDate()} ${MESES[d.getUTCMonth()]}.`; };
+const mondayOf = s => { const d = pd(s), k = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - k); return d.toISOString().slice(0, 10); };
+const addDays = (s, n) => { const d = pd(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const weekLabel = mon => { const a = pd(mon), b = pd(addDays(mon, 6)); const A = `${a.getUTCDate()}${a.getUTCMonth() === b.getUTCMonth() ? '' : ' ' + MESES[a.getUTCMonth()] + '.'}`; return `${A} – ${b.getUTCDate()} ${MESES[b.getUTCMonth()]}. ${b.getUTCFullYear()}`; };
+const isELI = n => /el[eé]ctrica/i.test(n || '');
+/* quita el prefijo de cruce: "1A Ing. X", "1 GI ICCC", "Gan 8vos I Mecánica", "Ganador Semi II IQAB" */
+function cleanTeam(n) {
+  let s = String(n || '').replace(/\s+/g, ' ').trim();
+  s = s.replace(/^Gan(?:ador)?\s+(?:8vos|4tos|Semi|Semis)\s+(?:IV|III|II|I)\s+/i, '');
+  s = s.replace(/^[123]\s+G(?:I|II)\s+/, '');
+  s = s.replace(/^[123][A-D]\s+/, '');
+  return s.trim();
+}
+function seedOf(n) {
+  const s = String(n || '').replace(/\s+/g, ' ').trim(); let m;
+  if ((m = /^(Gan(?:ador)?\s+(?:8vos|4tos|Semi|Semis)\s+(?:IV|III|II|I))\s+/i.exec(s))) return m[1].replace(/^Gan(?!ador)/i, 'Gan.');
+  if ((m = /^([123]\s+G(?:I|II))\s+/.exec(s))) return m[1].replace(/\s+/, '° ');
+  if ((m = /^([123])([A-D])\s+/.exec(s))) return m[1] + '° Gr. ' + m[2];
+  return '';
+}
+const parseS = v => { if (v === null || v === undefined || v === '') return null; if (typeof v === 'number') return { g: v, p: null }; const m = /^(\d+)\s*(?:\((\d+)\))?$/.exec(String(v).trim()); return m ? { g: +m[1], p: m[2] === undefined ? null : +m[2] } : null; };
+function info(m) {
+  const a = parseS(m.as), b = parseS(m.bs);
+  const bye = !m.b || /bye/i.test(String(m.as)) || /bye/i.test(String(m.bs));
+  if (bye) return { played: false, bye: true, win: null };
+  if (!a || !b) return { played: false, win: null };
+  let win = null;
+  if (a.g !== b.g) win = a.g > b.g ? 'a' : 'b';
+  else if (a.p !== null && b.p !== null && a.p !== b.p) win = a.p > b.p ? 'a' : 'b';
+  return { played: true, a, b, win, pen: a.g === b.g && a.p !== null && b.p !== null };
+}
+const phaseKind = fa => { const s = String(fa || '').trim().toLowerCase(); if (s === 'grupos') return 'grupos'; if (/grupos oro/.test(s)) return 'oro'; if (/octavos/.test(s)) return 'octavos'; if (/cuartos/.test(s)) return 'cuartos'; if (/semi/.test(s)) return 'semi'; if (/final/.test(s)) return 'final'; return 'otro'; };
+const PHASE_NAME = { grupos: 'Fase de grupos', oro: 'Grupos Oro', octavos: 'Octavos de final', cuartos: 'Cuartos de final', semi: 'Semifinal', final: 'Final', otro: '' };
+const PHASE_ORDER = ['grupos', 'oro', 'octavos', 'cuartos', 'semi', 'final'];
+const sportOf = (DB, id) => DB.sports.find(s => s.id === id);
+
+/* ---- tablas de posiciones ---- */
+function standings(sp, kind) {
+  const def = SPORT[sp.id], groups = {};
+  sp.matches.filter(m => phaseKind(m.fa) === kind).forEach(m => { (groups[m.g] = groups[m.g] || []).push(m); });
+  const out = {};
+  Object.keys(groups).forEach(g => {
+    const ms = groups[g], T = {};
+    const row = n => T[n] || (T[n] = { team: n, pj: 0, pg: 0, pe: 0, pp: 0, gf: 0, gc: 0, pts: 0 });
+    ms.forEach(m => { row(cleanTeam(m.a)); row(cleanTeam(m.b)); });
+    const played = ms.map(m => ({ m, i: info(m) })).filter(x => x.i.played);
+    played.forEach(({ m, i }) => {
+      const A = row(cleanTeam(m.a)), B = row(cleanTeam(m.b));
+      A.pj++; B.pj++; A.gf += i.a.g; A.gc += i.b.g; B.gf += i.b.g; B.gc += i.a.g;
+      if (i.a.g === i.b.g) { A.pe++; B.pe++; A.pts += def.draw; B.pts += def.draw; }
+      else if (i.a.g > i.b.g) { A.pg++; B.pp++; A.pts += def.win; } else { B.pg++; A.pp++; B.pts += def.win; }
+    });
+    const rows = Object.values(T); rows.forEach(r => r.dg = r.gf - r.gc);
+    /* sistema olímpico: puntos → mini-liga entre empatados → diferencia general */
+    const mini = (names) => {
+      const S = {}; names.forEach(n => S[n] = { pts: 0, dg: 0, gf: 0 });
+      played.forEach(({ m, i }) => { const a = cleanTeam(m.a), b = cleanTeam(m.b); if (!S[a] || !S[b]) return; S[a].gf += i.a.g; S[b].gf += i.b.g; S[a].dg += i.a.g - i.b.g; S[b].dg += i.b.g - i.a.g; if (i.a.g === i.b.g) { S[a].pts += def.draw; S[b].pts += def.draw; } else if (i.a.g > i.b.g) S[a].pts += def.win; else S[b].pts += def.win; });
+      return S;
+    };
+    rows.sort((x, y) => y.pts - x.pts);
+    const sorted = []; let i0 = 0;
+    while (i0 < rows.length) {
+      let j = i0; while (j < rows.length && rows[j].pts === rows[i0].pts) j++;
+      const tied = rows.slice(i0, j);
+      if (tied.length > 1) { const S = mini(tied.map(r => r.team)); tied.sort((x, y) => (S[y.team].pts - S[x.team].pts) || (S[y.team].dg - S[x.team].dg) || (S[y.team].gf - S[x.team].gf) || (y.dg - x.dg) || (y.gf - x.gf)); }
+      sorted.push(...tied); i0 = j;
+    }
+    sorted.forEach((r, k) => r.pos = k + 1);
+    out[g] = sorted;
+  });
+  return out;
+}
+
+/* ---- partidos de ELI y estado en cada deporte ---- */
+const cmpM = (x, y) => (x.f + (x.h || '99:99')) < (y.f + (y.h || '99:99')) ? -1 : 1;
+const eliMatches = sp => sp.matches.filter(m => isELI(m.a) || isELI(m.b)).sort(cmpM);
+function eliView(m) { /* resultado desde el punto de vista de ELI */
+  const i = info(m), eliA = isELI(m.a), rival = cleanTeam(eliA ? m.b : m.a);
+  if (!i.played) return { played: false, rival, bye: i.bye };
+  const me = eliA ? i.a : i.b, ot = eliA ? i.b : i.a;
+  const res = i.win === null ? 'E' : ((i.win === 'a') === eliA ? 'G' : 'P');
+  return { played: true, rival, me: me.g, ot: ot.g, meP: me.p, otP: ot.p, pen: i.pen, res };
+}
+function eliStatus(sp) {
+  const ms = eliMatches(sp); if (!ms.length) return { text: 'Sin participación', tone: 'off' };
+  const next = ms.find(m => !info(m).played && !info(m).bye);
+  if (next) return { text: 'Próximo: ' + (PHASE_NAME[phaseKind(next.fa)] || next.fa), tone: 'on', next };
+  const last = ms.filter(m => info(m).played).pop(); if (!last) return { text: 'Sin partidos jugados', tone: 'off' };
+  const v = eliView(last), k = phaseKind(last.fa), nm = PHASE_NAME[k] || last.fa;
+  if (k === 'final') return v.res === 'G' ? { text: '¡Campeón!', tone: 'gold' } : { text: 'Subcampeón', tone: 'silver' };
+  if (k === 'semi' && v.res === 'G') return { text: 'Finalista', tone: 'on' };
+  if (k === 'grupos' || k === 'oro') return { text: 'Eliminado en ' + nm, tone: 'out' };
+  return { text: v.res === 'G' ? 'Avanzó de ' + nm : 'Eliminado en ' + nm, tone: v.res === 'G' ? 'on' : 'out' };
+}
+function eliRecord(DB) {
+  const r = { pj: 0, g: 0, e: 0, p: 0 };
+  DB.sports.forEach(sp => eliMatches(sp).forEach(m => { const v = eliView(m); if (!v.played) return; r.pj++; if (v.res === 'G') r.g++; else if (v.res === 'E') r.e++; else r.p++; }));
+  return r;
+}
+const finalOf = sp => sp.matches.find(m => phaseKind(m.fa) === 'final');
+function weeksOf(DB, eliOnly) {
+  const set = new Set();
+  DB.sports.forEach(sp => sp.matches.forEach(m => { if (m.f && (!eliOnly || isELI(m.a) || isELI(m.b))) set.add(mondayOf(m.f)); }));
+  if (!eliOnly) (DB.ind || []).forEach(s => s.events.forEach(e => set.add(mondayOf(e.f))));
+  return [...set].sort();
+}
+
+/* ---- diferencias entre dos versiones del calendario ---- */
+function diffDB(oldDB, newDB) {
+  const ch = [], key = (s, m) => s + '#' + m.n;
+  const label = (sid, m) => `${SPORT[sid].name} · ${cleanTeam(m.a)} vs ${cleanTeam(m.b) || '—'}`;
+  const sc = m => (m.as === undefined && m.bs === undefined) ? '—' : `${m.as ?? ''}–${m.bs ?? ''}`;
+  newDB.sports.forEach(ns => {
+    const os = oldDB.sports.find(s => s.id === ns.id), O = {}; (os ? os.matches : []).forEach(m => O[key(ns.id, m)] = m);
+    ns.matches.forEach(m => {
+      const o = O[key(ns.id, m)]; delete O[key(ns.id, m)];
+      if (!o) { ch.push({ t: 'nuevo', sport: ns.id, text: `Partido nuevo: ${label(ns.id, m)} (${fmtD(m.f)} ${m.h || ''})` }); return; }
+      const d = [];
+      if (o.f !== m.f || o.h !== m.h) d.push(`fecha/hora ${fmtD(o.f)} ${o.h || '—'} → ${fmtD(m.f)} ${m.h || '—'}`);
+      if (o.r !== m.r) d.push(`recinto ${o.r} → ${m.r}`);
+      if (o.a !== m.a || o.b !== m.b) d.push(`equipos ${cleanTeam(o.a)} vs ${cleanTeam(o.b)} → ${cleanTeam(m.a)} vs ${cleanTeam(m.b)}`);
+      if (sc(o) !== sc(m)) d.push(`resultado ${sc(o)} → ${sc(m)}`);
+      if (d.length) ch.push({ t: /fecha|recinto/.test(d.join()) && sc(o) === sc(m) ? 'repro' : 'cambio', sport: ns.id, text: `${label(ns.id, m)}: ${d.join('; ')}` });
+    });
+    Object.values(O).forEach(m => ch.push({ t: 'quitado', sport: ns.id, text: `Partido quitado: ${label(ns.id, m)}` }));
+  });
+  (newDB.ind || []).forEach(ni => {
+    const oi = (oldDB.ind || []).find(s => s.id === ni.id);
+    const a = JSON.stringify(oi ? oi.events : []), b = JSON.stringify(ni.events);
+    if (a !== b) ch.push({ t: 'cambio', sport: ni.id, text: `${SPORT[ni.id].name}: programa actualizado` });
+  });
+  return ch;
+}
+
+/* ===== interfaz ===== */
+const API_URL = 'https://script.google.com/macros/s/AKfycby6YFwiKxKzKcZyJ6P9BTDMnb5SfT661IkRazd_t1EWTW96vAzBY1HI8iRi3r1X-09X9g/exec';
+const ENV = /dioses-pruebas/.test(location.pathname) ? 'test' : 'prod';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { } };
+const api = async b => { try { const r = await fetch(API_URL, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(Object.assign({ token: lsGet('tok'), env: ENV }, b)) }); return await r.json(); } catch (e) { return { ok: false, error: 'red' }; } };
+const CK = 'inter_db_' + ENV;
+let DB = DEFAULT, ME = { rol: null, email: null };
+try { const c = JSON.parse(lsGet(CK) || 'null'); if (c && c.v > DB.v) DB = c; } catch (e) { }
+const Q = new URLSearchParams(location.search);
+const S = { tab: (location.hash || '#resumen').slice(1), only: true, sport: 'ALL', week: null, tsport: 'BM', fl: { tipo: 'partidos', week: null, day: null, fase: 'grupos', aviso: '', cierre: '¡VAMOS ELI!' }, draft: null, msg: '' };
+if (Q.get('wk')) { S.week = Q.get('wk'); S.fl.week = Q.get('wk'); } if (Q.get('tipo')) S.fl.tipo = Q.get('tipo'); if (Q.get('fase')) S.fl.fase = Q.get('fase'); if (Q.get('day')) S.fl.day = Q.get('day'); if (Q.get('sp')) S.tsport = Q.get('sp'); if (Q.get('aviso')) S.fl.aviso = Q.get('aviso'); if (Q.get('big')) document.documentElement.classList.add('big');
+const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3800); };
+const TABS = [['resumen', 'Resumen'], ['calendario', 'Calendario'], ['tablas', 'Tablas'], ['cruces', 'Cruces'], ['individuales', 'Individuales'], ['flyers', 'Flyers'], ['actualizar', 'Actualizar']];
+const col = id => SPORT[id].color;
+const sp0 = id => sportOf(DB, id);
+const hh = m => m.h || 'Por definir';
+
+/* ---------- resumen ---------- */
+function vResumen() {
+  const r = eliRecord(DB);
+  const cards = TEAM_SPORTS.map(id => {
+    const sp = sp0(id); if (!sp) return ''; const ms = eliMatches(sp), st = eliStatus(sp);
+    const dots = ms.map(m => { const v = eliView(m); return v.played ? `<span class="dot ${v.res}" title="${esc(v.rival)}">${v.res === 'G' ? 'V' : v.res === 'P' ? 'D' : 'E'}</span>` : `<span class="dot N" title="${esc(v.rival)}">·</span>`; }).join('');
+    const last = ms.filter(m => info(m).played).pop(), lv = last && eliView(last);
+    const fin = finalOf(sp), fi = fin && info(fin);
+    let champ = '';
+    if (fin) champ = fi.played ? `<div class="sm">🏆 Campeón: <b>${esc(cleanTeam(fi.win === 'a' ? fin.a : fin.b))}</b></div>` : `<div class="sm mut">Final: ${esc(cleanTeam(fin.a))} vs ${esc(cleanTeam(fin.b))} · ${fmtD(fin.f)} ${hh(fin)} (por confirmar)</div>`;
+    return `<div class="card sc" style="--c:${col(id)}"><div class="hd"><span class="nm">${SPORT[id].name}</span><span class="pill ${st.tone}">${esc(st.text)}</span></div>
+      <div class="chips">${dots || '<span class="mut sm">Sin partidos</span>'}</div>
+      ${lv ? `<div class="sm">Último: ELI <b class="res-${lv.res}">${lv.me}–${lv.ot}</b> vs ${esc(lv.rival)} · ${esc(PHASE_NAME[phaseKind(last.fa)] || last.fa)}</div>` : ''}${champ}</div>`;
+  }).join('');
+  const ind = (DB.ind || []).map(s => `<div class="card sc" style="--c:${col(s.id)}"><div class="hd"><span class="nm">${SPORT[s.id].name}</span><span class="pill">${fmtD(s.events[0].f)}</span></div><div class="sm mut">${esc(s.events[0].r)} · ${s.events.filter(e => e.c && !/premia|calent/i.test(e.p)).length} pruebas</div></div>`).join('');
+  return `<h2>Así va <em>ELI</em> en el Intercarreras</h2>
+  <div class="grid g4" style="margin-bottom:14px"><div class="card stat"><b>${r.pj}</b><span>Jugados</span></div><div class="card stat"><b style="color:#7de8a9">${r.g}</b><span>Ganados</span></div><div class="card stat"><b>${r.e}</b><span>Empates</span></div><div class="card stat"><b style="color:#ff9d97">${r.p}</b><span>Perdidos</span></div></div>
+  <h3>Deportes colectivos</h3><div class="grid g2 stk">${cards}</div><h3>Deportes individuales</h3><div class="grid g2 stk">${ind}</div>
+  <p class="mut sm" style="margin-top:14px">V = victoria · E = empate · D = derrota. Los datos salen del Excel de programación; si cambian, se actualizan solos.</p>`;
+}
+
+/* ---------- calendario ---------- */
+function matchRow(m, sid) {
+  const i = info(m), eli = isELI(m.a) || isELI(m.b), v = eli ? eliView(m) : null, c = col(sid);
+  const nm = n => { const t = cleanTeam(n), s = seedOf(n); return `<span class="${isELI(n) ? 'eli' : ''}">${esc(t || '—')}</span>${s && !i.played ? ` <small class="mut">(${esc(s)})</small>` : ''}`; };
+  let rs = '';
+  if (i.bye) rs = '<span class="pill">Pasa directo</span>';
+  else if (i.played) { const sa = i.a.g + (i.pen ? ` (${i.a.p})` : ''), sb = i.b.g + (i.pen ? ` (${i.b.p})` : ''); rs = `<div class="sc2">${sa} – ${sb}</div>${v ? `<span class="pill ${v.res === 'G' ? 'on' : v.res === 'P' ? 'out' : 'gold'}">${v.res === 'G' ? 'Victoria' : v.res === 'P' ? 'Derrota' : 'Empate'}</span>` : ''}`; }
+  else rs = '<span class="pill off">Por jugar</span>';
+  return `<div class="card m" style="--c:${c}"><div><div class="t">${m.h || '—'}<small>${DIAS[pd(m.f).getUTCDay()].toUpperCase()} ${pd(m.f).getUTCDate()} ${MESES[pd(m.f).getUTCMonth()].toUpperCase()}</small></div></div>
+  <div><div class="sp">${SPORT[sid].name} · ${esc(PHASE_NAME[phaseKind(m.fa)] || m.fa)}${m.g && phaseKind(m.fa) !== 'final' ? ' · ' + esc(m.g) : ''}</div><div class="vs">${nm(m.a)} <b>vs</b> ${nm(m.b)}</div><div class="where">${esc(m.r)}</div></div><div class="rs">${rs}</div></div>`;
+}
+function vCalendario() {
+  const ws = weeksOf(DB, S.only); if (!ws.length) return '<p class="mut">No hay partidos para mostrar.</p>';
+  if (!S.week || !ws.includes(S.week)) { const t = new Date().toISOString().slice(0, 10), nx = ws.find(w => addDays(w, 6) >= t); S.week = nx || ws[ws.length - 1]; }
+  const k = ws.indexOf(S.week), wk = S.week, end = addDays(wk, 6);
+  let items = [];
+  DB.sports.forEach(sp => { if (S.sport !== 'ALL' && S.sport !== sp.id) return; sp.matches.forEach(m => { if (m.f >= wk && m.f <= end && (!S.only || isELI(m.a) || isELI(m.b))) items.push({ m, id: sp.id }); }); });
+  items.sort((x, y) => cmpM(x.m, y.m));
+  const ind = []; (DB.ind || []).forEach(s => { if (S.sport !== 'ALL' && S.sport !== s.id) return; const ev = s.events.filter(e => e.f >= wk && e.f <= end); if (ev.length) ind.push({ s, ev }); });
+  const days = {}; items.forEach(x => (days[x.m.f] = days[x.m.f] || []).push(x));
+  const body = Object.keys(days).sort().map(d => `<div class="day">${fmtDL(d)}</div>${days[d].map(x => matchRow(x.m, x.id)).join('')}`).join('') || '<div class="card mut">Sin partidos esta semana con este filtro.</div>';
+  const indH = ind.map(({ s, ev }) => `<div class="day">${SPORT[s.id].name} · ${fmtDL(ev[0].f)}</div><div class="card sc" style="--c:${col(s.id)}"><div class="sm mut">${esc(ev[0].r)} · ${ev[0].h} a ${ev[ev.length - 1].h} hrs · ${ev.filter(e => e.c && !/premia|calent/i.test(e.p)).length} pruebas (ver pestaña Individuales)</div></div>`).join('');
+  return `<h2>Calendario</h2>
+  <div class="bar"><button class="chip ${S.only ? 'on' : ''}" data-only="1">Solo ELI</button><button class="chip ${!S.only ? 'on' : ''}" data-only="0">Todos los partidos</button></div>
+  <div class="bar"><button class="chip ${S.sport === 'ALL' ? 'on' : ''}" data-sp="ALL">Todos</button>${Object.keys(SPORT).map(id => `<button class="chip ${S.sport === id ? 'on' : ''}" data-sp="${id}" style="--c:${col(id)}"><i></i>${SPORT[id].name}</button>`).join('')}</div>
+  <div class="card wk" style="margin-bottom:6px"><button class="arrow" data-w="-1" ${k <= 0 ? 'disabled' : ''}>‹</button><b>${weekLabel(wk)}</b><button class="arrow" data-w="1" ${k >= ws.length - 1 ? 'disabled' : ''}>›</button></div>
+  ${body}${indH}`;
+}
+
+/* ---------- tablas ---------- */
+function groupTable(sp, kind, g, rows) {
+  const U = sp.id === 'VB' ? ['SF', 'SC', 'DS'] : sp.id === 'BB' ? ['PF', 'PC', 'DP'] : ['GF', 'GC', 'DG'];
+  const nxt = PHASE_ORDER.slice(PHASE_ORDER.indexOf(kind) + 1);
+  const adv = n => sp.matches.some(m => nxt.includes(phaseKind(m.fa)) && (cleanTeam(m.a) === n || cleanTeam(m.b) === n));
+  const cols = sp.id === 'VB' || sp.id === 'BB' ? 'PJ PG PP' : 'PJ PG PE PP';
+  return `<div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">${kind === 'oro' ? 'Grupos Oro · ' + esc(g) : 'Grupo ' + esc(String(g).replace(/^G(?=[A-D]$)/, ''))}</h3><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th>Equipo</th>${cols.split(' ').map(c => `<th>${c}</th>`).join('')}<th>${U[0]}</th><th>${U[1]}</th><th>${U[2]}</th><th>PTS</th></tr></thead><tbody>${rows.map(r => `<tr class="${isELI(r.team) ? 'eli' : ''} ${adv(r.team) ? 'q' : ''}"><td>${r.pos}</td><td>${esc(r.team)}</td><td>${r.pj}</td><td>${r.pg}</td>${cols.includes('PE') ? `<td>${r.pe}</td>` : ''}<td>${r.pp}</td><td>${r.gf}</td><td>${r.gc}</td><td>${r.dg > 0 ? '+' : ''}${r.dg}</td><td>${r.pts}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function vTablas() {
+  const sp = sp0(S.tsport) || DB.sports[0], D = SPORT[sp.id];
+  const sel = TEAM_SPORTS.map(id => `<button class="chip ${S.tsport === id ? 'on' : ''}" data-ts="${id}" style="--c:${col(id)}"><i></i>${SPORT[id].name}</button>`).join('');
+  const blocks = ['grupos', 'oro'].map(k => { const st = standings(sp, k), gs = Object.keys(st).sort(); if (!gs.length) return ''; return `<h3>${k === 'oro' ? 'Segunda fase · Grupos Oro' : 'Fase de grupos'}</h3><div class="grid g2 stk">${gs.map(g => groupTable(sp, k, g, st[g])).join('')}</div>`; }).join('');
+  return `<h2>Tablas de posiciones</h2><div class="bar">${sel}</div>${blocks}
+  <div class="card"><h3 style="margin-top:0">Reglas de ${D.name}</h3><ul class="rules">${D.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul><p class="mut sm" style="margin-top:8px">Puntos: victoria ${D.win}${D.draw ? ', empate ' + D.draw : ''}, derrota 0. Desempate (sistema olímpico): primero el resultado entre los empatados. La franja verde marca a quienes avanzaron de fase.</p></div>`;
+}
+
+/* ---------- cruces ---------- */
+function bm(m) {
+  const i = info(m), side = (n, s, w) => `<div class="tm ${w ? 'w' : ''} ${isELI(n) ? 'eli' : ''}"><span>${esc(cleanTeam(n) || '—')}${seedOf(n) ? `<small>${esc(seedOf(n))}</small>` : ''}</span><b>${s === null ? '' : s}</b></div>`;
+  const sa = i.played ? i.a.g + (i.pen ? ` (${i.a.p})` : '') : null, sb = i.played ? i.b.g + (i.pen ? ` (${i.b.p})` : '') : null;
+  return `<div class="card bm">${side(m.a, sa, i.win === 'a')}${i.bye ? '<div class="tm"><span class="mut">Pasa directo</span></div>' : side(m.b, sb, i.win === 'b')}<div class="mt">${fmtD(m.f)} · ${m.h || 'por definir'} · ${esc(m.r)}</div></div>`;
+}
+function vCruces() {
+  const sp = sp0(S.tsport) || DB.sports[0];
+  const sel = TEAM_SPORTS.map(id => `<button class="chip ${S.tsport === id ? 'on' : ''}" data-ts="${id}" style="--c:${col(id)}"><i></i>${SPORT[id].name}</button>`).join('');
+  const cols = ['oro', 'octavos', 'cuartos', 'semi', 'final'].map(k => { const ms = sp.matches.filter(m => phaseKind(m.fa) === k).sort(cmpM); return ms.length ? `<div class="bcol"><h4>${PHASE_NAME[k]}</h4>${ms.map(bm).join('')}</div>` : ''; }).join('');
+  const fin = finalOf(sp), fi = fin && info(fin);
+  const ch = fin ? (fi.played ? `<div class="note" style="margin-bottom:12px">🏆 Campeón de ${SPORT[sp.id].name}: <b>${esc(cleanTeam(fi.win === 'a' ? fin.a : fin.b))}</b></div>` : `<div class="note" style="margin-bottom:12px">La final (${esc(cleanTeam(fin.a))} vs ${esc(cleanTeam(fin.b))}) está <b>por confirmar</b>: se completa al cargar el Excel actualizado.</div>`) : '';
+  return `<h2>Cruces y eliminatorias</h2><div class="bar">${sel}</div>${ch}<div class="bracket">${cols}</div>`;
+}
+
+/* ---------- individuales ---------- */
+function vInd() {
+  return `<h2>Deportes individuales</h2><div class="grid g2 stk">${(DB.ind || []).map(s => {
+    const rows = s.events.map(e => `<tr><td>${e.h}</td><td style="text-align:left">${esc(e.p)}</td><td>${esc(e.c)}</td></tr>`).join('');
+    return `<div class="card sc" style="--c:${col(s.id)}"><div class="hd"><span class="nm">${SPORT[s.id].name}</span><span class="pill">${fmtDL(s.events[0].f)}</span></div><div class="sm mut">${esc(s.events[0].r)}</div><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Hora</th><th>Prueba</th><th>Categoría</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  }).join('')}</div><div class="card" style="margin-top:14px"><h3 style="margin-top:0">Ajedrez</h3><p class="sm mut">El torneo de ajedrez tiene su propia página en la portada de Deportes CAA ELI.</p></div>`;
+}
+
+/* ---------- flyers ---------- */
+let IMGC = {};
+const loadImg = src => new Promise(r => { if (IMGC[src]) return r(IMGC[src]); const i = new Image(); i.onload = () => { IMGC[src] = i; r(i); }; i.onerror = () => r(null); i.src = src; });
+function rr(c, x, y, w, h, r) { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else { c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); } }
+const GOLD = '#e5b94a';
+function flyerData() {
+  const f = S.fl, all = []; DB.sports.forEach(sp => eliMatches(sp).forEach(m => all.push({ m, id: sp.id })));
+  all.sort((a, b) => cmpM(a.m, b.m));
+  if (f.tipo === 'partidos') return all.filter(x => x.m.f >= f.week && x.m.f <= addDays(f.week, 6) && !info(x.m).bye);
+  if (f.tipo === 'resultados') return all.filter(x => x.m.f >= f.week && x.m.f <= addDays(f.week, 6) && info(x.m).played);
+  if (f.tipo === 'matchday') return all.filter(x => x.m.f === f.day && !info(x.m).bye);
+  if (f.tipo === 'cruces') return all.filter(x => phaseKind(x.m.fa) === f.fase && !info(x.m).bye);
+  return all;
+}
+async function drawFlyer(cv) {
+  const f = S.fl, c = cv.getContext('2d'), W = 1080, H = 1920;
+  await Promise.all([loadImg('../portada/fondo.jpg'), loadImg('../portada/logo-caa.png')]);
+  try { await Promise.all([document.fonts.load('700 80px Oswald'), document.fonts.load('600 40px Oswald'), document.fonts.load('600 40px "Source Sans 3"'), document.fonts.load('700 40px "Source Sans 3"')]); } catch (e) { }
+  const F = 'Oswald, "Arial Narrow", sans-serif', B = '"Source Sans 3", Arial, sans-serif';
+  const sp = v => { if ('letterSpacing' in c) c.letterSpacing = v + 'px'; };
+  const txt = (t, x, y, font, color, al, ls) => { c.font = font; c.fillStyle = color; c.textAlign = al || 'left'; c.textBaseline = 'alphabetic'; sp(ls || 0); c.fillText(t, x, y); sp(0); };
+  const fit = (t, max, font) => { let k = 1; c.font = font; sp(0); const n0 = +font.match(/(\d+)px/)[1]; while (c.measureText(t).width > max && k > .35) { k -= .04; c.font = font.replace(/\d+px/, Math.round(n0 * k) + 'px'); } return c.font; };
+  c.fillStyle = '#04101b'; c.fillRect(0, 0, W, H);
+  const st = IMGC['../portada/fondo.jpg']; if (st) { const k = Math.max(W / st.width, H / st.height), w = st.width * k, h = st.height * k; c.globalAlpha = .9; c.drawImage(st, (W - w) / 2, (H - h) / 2, w, h); c.globalAlpha = 1; }
+  let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(4,14,26,.80)'); g.addColorStop(.4, 'rgba(5,18,32,.68)'); g.addColorStop(1, 'rgba(2,8,14,.93)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  g = c.createRadialGradient(W / 2, 480, 40, W / 2, 480, 760); g.addColorStop(0, 'rgba(46,120,210,.30)'); g.addColorStop(1, 'rgba(46,120,210,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = 'rgba(255,255,255,.03)'; for (let i = -2; i < 9; i++) { c.beginPath(); c.moveTo(i * 180, 0); c.lineTo(i * 180 + 90, 0); c.lineTo(i * 180 + 90 - 520, H); c.lineTo(i * 180 - 520, H); c.fill(); }
+  /* pestaña con escudo */
+  const HY = 150;
+  rr(c, W / 2 - 340, HY, 680, 212, 44); c.fillStyle = '#fff'; c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 30; c.shadowOffsetY = 10; c.fill(); c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
+  const caa = IMGC['../portada/logo-caa.png']; if (caa) c.drawImage(caa, W / 2 - 310, HY + 36, 130, 130);
+  txt('CENTRO DE ALUMNOS', W / 2 - 150, HY + 86, `600 34px ${F}`, '#0b2a47'); txt('DEPARTAMENTO DE', W / 2 - 150, HY + 126, `600 34px ${F}`, '#0b2a47'); txt('ELECTRICIDAD', W / 2 - 150, HY + 166, `600 34px ${F}`, '#0b2a47');
+  txt('@CAA.ELI', W / 2 - 150, HY + 194, `600 24px ${B}`, '#5b6b7d');
+  /* título */
+  const items = flyerData(), phaseName = PHASE_NAME[f.fase] || '';
+  let t1 = 'PARTIDOS', t2 = 'DE LA SEMANA · ' + (f.week ? weekLabel(f.week).toUpperCase() : ''), t3 = '';
+  if (f.tipo === 'resultados') { t1 = 'RESULTADOS'; t2 = (f.week ? weekLabel(f.week).toUpperCase() : ''); }
+  if (f.tipo === 'matchday') { t1 = 'MATCH DAY'; t2 = f.day ? 'HOY · ' + fmtDL(f.day).toUpperCase() : ''; }
+  if (f.tipo === 'tablas') { t1 = 'TABLAS'; t2 = (f.fase === 'oro' ? 'GRUPOS ORO' : 'FASE DE GRUPOS'); }
+  if (f.tipo === 'cruces') { t1 = 'CRUCES'; t2 = phaseName.toUpperCase(); }
+  txt('INTERCARRERAS USM 2026 · INGENIERÍA ELÉCTRICA', W / 2, 470, fit('INTERCARRERAS USM 2026 · INGENIERÍA ELÉCTRICA', 960, `600 28px ${B}`), GOLD, 'center', 5);
+  txt(t1, W / 2, 570, fit(t1, 900, `700 112px ${F}`), '#fff', 'center', 3);
+  txt(t2, W / 2, 628, fit(t2, 900, `500 36px ${F}`), '#c9d6e4', 'center', 4);
+  c.fillStyle = GOLD; c.fillRect(W / 2 - 150, 658, 300, 4); c.save(); c.translate(W / 2, 660); c.rotate(Math.PI / 4); c.fillRect(-9, -9, 18, 18); c.restore();
+  let y = 712; const bottom = 1730;
+  if (f.aviso && f.aviso.trim()) { /* aviso */
+    c.font = `600 36px ${B}`; const words = f.aviso.trim().split(/\s+/), lines = []; let cur = '';
+    words.forEach(w => { const t = cur ? cur + ' ' + w : w; if (c.measureText(t).width > 820) { lines.push(cur); cur = w; } else cur = t; }); if (cur) lines.push(cur);
+    const L = lines.slice(0, 4), h = 40 + L.length * 48; rr(c, 60, y, 960, h, 24); c.fillStyle = 'rgba(229,185,74,.16)'; c.fill(); c.lineWidth = 3; c.strokeStyle = GOLD; c.stroke();
+    L.forEach((l, i) => txt(l, W / 2, y + 62 + i * 48, `600 36px ${B}`, '#fff', 'center')); y += h + 26;
+  }
+  const area = bottom - y;
+  const spill = (x0, yy, id, w) => { c.font = `600 26px ${F}`; sp(3); const tw = c.measureText(SPORT[id].name.toUpperCase()).width + 36; sp(0); rr(c, x0, yy, Math.max(tw, w || 0), 40, 20); c.fillStyle = col(id); c.fill(); txt(SPORT[id].name.toUpperCase(), x0 + 18, yy + 29, `600 26px ${F}`, '#0b1626', 'left', 3); };
+  const card = (yy, h, id) => { rr(c, 60, yy, 960, h, 22); c.fillStyle = 'rgba(7,22,40,.84)'; c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 24; c.shadowOffsetY = 8; c.fill(); c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0; c.lineWidth = 2; c.strokeStyle = 'rgba(229,185,74,.38)'; c.stroke(); c.save(); rr(c, 60, yy, 960, h, 22); c.clip(); c.fillStyle = col(id); c.fillRect(60, yy, 18, h); c.restore(); };
+  if (f.tipo === 'tablas') {
+    const blocks = []; TEAM_SPORTS.forEach(id => { const s = sp0(id); if (!s) return; const stt = standings(s, f.fase); Object.keys(stt).forEach(gname => { const rows = stt[gname]; if (rows.some(r => isELI(r.team))) blocks.push({ id, gname, rows, s }); }); });
+    if (!blocks.length) { txt('Aún no hay tablas para esta fase', W / 2, y + 120, `600 40px ${B}`, '#c9d6e4', 'center'); }
+    else { const tot = blocks.reduce((a, b) => a + 58 + 34 + b.rows.length * 46 + 32, 0), k = Math.min(1, area / tot), rh = 46 * k;
+      blocks.forEach(b => { const hd = 58 * k; rr(c, 60, y, 960, hd, 14); c.fillStyle = col(b.id); c.fill(); txt(SPORT[b.id].name.toUpperCase(), 84, y + hd / 2 + 12, `700 ${Math.round(34 * k)}px ${F}`, '#0b1626', 'left', 3);
+        const nxt = PHASE_ORDER.slice(PHASE_ORDER.indexOf(f.fase) + 1), el = b.rows.find(r => isELI(r.team)), adv = el && b.s.matches.some(m => nxt.includes(phaseKind(m.fa)) && (cleanTeam(m.a) === el.team || cleanTeam(m.b) === el.team));
+        txt(('GRUPO ' + String(b.gname).replace(/^G(?=[A-D]$)/, '')) + (adv ? '  ·  CLASIFICAMOS' : ''), 996, y + hd / 2 + 11, `600 ${Math.round(28 * k)}px ${F}`, '#0b1626', 'right', 2);
+        y += hd; const U = b.id === 'VB' ? 'DS' : b.id === 'BB' ? 'DP' : 'DG', lh = 34 * k;
+        rr(c, 60, y, 960, rh * b.rows.length + 10 + lh, 12); c.fillStyle = 'rgba(7,22,40,.86)'; c.fill();
+        txt('#', 100, y + lh * .78, `600 ${Math.round(20 * k)}px ${F}`, GOLD, 'center', 1); txt('EQUIPO', 140, y + lh * .78, `600 ${Math.round(20 * k)}px ${F}`, GOLD, 'left', 2); txt('PJ', 700, y + lh * .78, `600 ${Math.round(20 * k)}px ${F}`, GOLD, 'center', 2); txt(U, 810, y + lh * .78, `600 ${Math.round(20 * k)}px ${F}`, GOLD, 'center', 2); txt('PTS', 940, y + lh * .78, `600 ${Math.round(20 * k)}px ${F}`, GOLD, 'center', 2); y += lh;
+        b.rows.forEach((r, i) => { const yy = y + 6 + i * rh, eli = isELI(r.team); if (eli) { c.fillStyle = 'rgba(229,185,74,.28)'; c.fillRect(66, yy, 948, rh); }
+          const by = yy + rh / 2 + 11 * k; txt(String(r.pos), 100, by, `700 ${Math.round(34 * k)}px ${F}`, GOLD, 'center'); txt(r.team, 140, by, fit(r.team, 470, `${eli ? 700 : 600} ${Math.round(34 * k)}px ${B}`), '#fff', 'left');
+          txt(String(r.pj), 700, by, `600 ${Math.round(32 * k)}px ${F}`, '#c9d6e4', 'center'); txt((r.dg > 0 ? '+' : '') + r.dg, 810, by, `600 ${Math.round(32 * k)}px ${F}`, '#c9d6e4', 'center'); txt(String(r.pts), 940, by, `700 ${Math.round(40 * k)}px ${F}`, GOLD, 'center'); });
+        y += rh * b.rows.length + 10 + 22 * k; });
+    }
+  } else if (!items.length) {
+    const msg = f.tipo === 'resultados' ? 'Aún no hay resultados de ELI en esta semana' : f.tipo === 'matchday' ? 'Hoy no juega ELI' : 'Esta semana ELI no tiene partidos';
+    rr(c, 60, y, 960, 220, 22); c.fillStyle = 'rgba(7,22,40,.84)'; c.fill(); txt(msg, W / 2, y + 128, fit(msg, 880, `700 56px ${F}`), '#fff', 'center');
+  } else if (f.tipo === 'resultados') {
+    const n = items.length, gap = 24, h = Math.min(250, (area - gap * (n - 1)) / n), k = h / 250;
+    items.forEach((x, i) => { const yy = y + i * (h + gap), v = eliView(x.m), inf = info(x.m); card(yy, h, x.id);
+      spill(104, yy + 18 * k, x.id); txt(fmtD(x.m.f).toUpperCase() + ' · ' + (PHASE_NAME[phaseKind(x.m.fa)] || x.m.fa).toUpperCase(), 996, yy + 46 * k, `600 ${Math.round(24 * k)}px ${B}`, '#9fb3c8', 'right', 1);
+      const my = yy + h * .58; txt('ELI', 215, my, `700 ${Math.round(78 * k)}px ${F}`, '#fff', 'center', 2); txt(v.rival, 860, my, fit(v.rival, 250, `700 ${Math.round(54 * k)}px ${F}`), '#fff', 'center');
+      const sct = `${v.me} – ${v.ot}`; txt(sct, 540, my + 4 * k, fit(sct, 340, `700 ${Math.round(110 * k)}px ${F}`), GOLD, 'center', 2);
+      const lab = v.res === 'G' ? 'VICTORIA' : v.res === 'P' ? 'DERROTA' : 'EMPATE', colr = v.res === 'G' ? '#2fb36a' : v.res === 'P' ? '#e5483f' : GOLD, pt = v.pen ? ` · PENALES ${v.meP}-${v.otP}` : '';
+      c.font = `700 ${Math.round(26 * k)}px ${F}`; sp(3); const bw = c.measureText(lab + pt).width + 44; sp(0); rr(c, 540 - bw / 2, yy + h - 56 * k, bw, 40 * k, 20 * k); c.fillStyle = colr; c.fill(); txt(lab + pt, 540, yy + h - 56 * k + 29 * k, `700 ${Math.round(26 * k)}px ${F}`, v.res === 'E' ? '#0b1626' : '#fff', 'center', 3); });
+  } else {
+    const n = items.length, gap = 22, h = Math.min(230, (area - gap * (n - 1)) / n), k = h / 230;
+    items.forEach((x, i) => { const yy = y + i * (h + gap), v = eliView(x.m); card(yy, h, x.id);
+      txt(SPORT[x.id].name.toUpperCase(), 108, yy + 52 * k, `600 ${Math.round(28 * k)}px ${F}`, col(x.id), 'left', 4);
+      txt(fmtD(x.m.f).toUpperCase().replace(' ', '. '), 108, yy + 92 * k, `700 ${Math.round(32 * k)}px ${B}`, '#c9d6e4', 'left');
+      const tf = fit(x.m.h || 'POR DEFINIR', 230, `700 ${Math.round((x.m.h ? 92 : 40) * k)}px ${F}`); txt(x.m.h || 'POR DEFINIR', 108, yy + 175 * k, tf, GOLD, 'left'); if (x.m.h) { c.font = tf; sp(0); const tw = c.measureText(x.m.h).width; txt('HRS', 108 + tw + 10, yy + 175 * k, `600 ${Math.round(26 * k)}px ${F}`, '#9fb3c8', 'left', 2); }
+      c.fillStyle = 'rgba(229,185,74,.45)'; c.fillRect(410, yy + 28 * k, 2, h - 56 * k);
+      txt('ELI  vs', 450, yy + 84 * k, `600 ${Math.round(32 * k)}px ${F}`, '#9fb3c8', 'left', 2);
+      txt(v.rival, 450, yy + 152 * k, fit(v.rival, 540, `700 ${Math.round(68 * k)}px ${F}`), '#fff', 'left');
+      txt(`${x.m.r} · ${PHASE_NAME[phaseKind(x.m.fa)] || x.m.fa}${x.m.g && /^[A-D]$|^G[A-D]$/.test(x.m.g) ? ' · Grupo ' + x.m.g.replace(/^G/, '') : ''}`, 450, yy + 200 * k, fit(`${x.m.r} · ${PHASE_NAME[phaseKind(x.m.fa)] || x.m.fa}${x.m.g && /^[A-D]$|^G[A-D]$/.test(x.m.g) ? ' · Grupo ' + x.m.g.replace(/^G/, '') : ''}`, 540, `600 ${Math.round(28 * k)}px ${B}`), '#9fb3c8', 'left'); });
+  }
+  /* pie */
+  c.fillStyle = GOLD; c.fillRect(W / 2 - 60, 1768, 120, 4);
+  txt(f.cierre || '¡VAMOS ELI!', W / 2, 1850, fit(f.cierre || '¡VAMOS ELI!', 900, `700 84px ${F}`), GOLD, 'center', 4);
+  txt('@CAA.ELI · INTERCARRERAS USM 2026', W / 2, 1896, `600 24px ${B}`, '#9fb3c8', 'center', 4);
+}
+function vFlyers() {
+  const f = S.fl, ws = weeksOf(DB, true), eliDays = [...new Set(DB.sports.flatMap(sp => eliMatches(sp).map(m => m.f)))].sort();
+  if (!f.week || !ws.includes(f.week)) { const t = new Date().toISOString().slice(0, 10); f.week = ws.find(w => addDays(w, 6) >= t) || ws[ws.length - 1]; }
+  if (!f.day || !eliDays.includes(f.day)) { const t = new Date().toISOString().slice(0, 10); f.day = eliDays.find(d => d >= t) || eliDays[eliDays.length - 1]; }
+  const phases = PHASE_ORDER.filter(k => k !== 'grupos' && DB.sports.some(sp => eliMatches(sp).some(m => phaseKind(m.fa) === k)));
+  if (f.tipo === 'cruces' && !phases.includes(f.fase)) f.fase = phases[0] || 'oro';
+  if (f.tipo === 'tablas' && !['grupos', 'oro'].includes(f.fase)) f.fase = 'grupos';
+  const tipos = [['partidos', 'Partidos de la semana'], ['matchday', 'Match Day (hoy)'], ['resultados', 'Resultados'], ['tablas', 'Tablas de grupos'], ['cruces', 'Cruces (siguiente fase)']];
+  return `<h2>Generador de <em>flyers</em></h2><p class="mut sm" style="margin-bottom:10px">Se arman solos con el calendario y los resultados de ELI. Si cambian los partidos, carga el Excel nuevo y el flyer se actualiza.</p>
+  <div class="fl"><div class="card"><label style="margin-top:0">Tipo de flyer</label><select id="ftipo">${tipos.map(([v, n]) => `<option value="${v}" ${f.tipo === v ? 'selected' : ''}>${n}</option>`).join('')}</select>
+  ${f.tipo === 'partidos' || f.tipo === 'resultados' ? `<label>Semana</label><select id="fweek">${ws.map(w => `<option value="${w}" ${f.week === w ? 'selected' : ''}>${weekLabel(w)}</option>`).join('')}</select>` : ''}
+  ${f.tipo === 'matchday' ? `<label>Día</label><select id="fday">${eliDays.map(d => `<option value="${d}" ${f.day === d ? 'selected' : ''}>${fmtDL(d)}</option>`).join('')}</select>` : ''}
+  ${f.tipo === 'tablas' ? `<label>Fase</label><select id="ffase"><option value="grupos" ${f.fase === 'grupos' ? 'selected' : ''}>Fase de grupos</option><option value="oro" ${f.fase === 'oro' ? 'selected' : ''}>Grupos Oro</option></select>` : ''}
+  ${f.tipo === 'cruces' ? `<label>Fase</label><select id="ffase">${phases.map(k => `<option value="${k}" ${f.fase === k ? 'selected' : ''}>${PHASE_NAME[k]}</option>`).join('')}</select>` : ''}
+  <label>Aviso opcional (ej.: suspensión por clima)</label><textarea id="faviso" rows="3" placeholder="Por condiciones climáticas se suspenden los partidos esta semana. La reprogramación se irá informando.">${esc(f.aviso)}</textarea>
+  <label>Frase final</label><input type="text" id="fcierre" value="${esc(f.cierre)}" maxlength="30">
+  <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="fdl">Descargar PNG</button><button class="btn sec" id="fsh">Compartir</button></div>
+  <p class="mut sm" style="margin-top:10px">Formato 1080×1920, listo para historias de Instagram.</p></div>
+  <div><canvas id="fly" class="fly" width="1080" height="1920"></canvas></div></div>`;
+}
+
+/* ---------- actualizar ---------- */
+function vAct() {
+  const canEdit = ME.rol === 'owner' || ME.rol === 'org', up = DB.upd ? new Date(DB.upd).toLocaleString('es-CL', { dateStyle: 'long', timeStyle: 'short' }) : '—';
+  const who = !lsGet('tok') ? `<div class="note">Para cargar el Excel necesitas ingresar con tu correo USM (rol Organización o Dueño). <a href="../#acceso" style="color:var(--gold);font-weight:700">Ingresar aquí</a> y vuelve a esta pestaña.</div>` : (!canEdit ? `<div class="note">Tu sesión${ME.email ? ' (' + esc(ME.email) + ')' : ''} no tiene permiso para actualizar el calendario. Pídele al dueño el rol de Organización.</div>` : '');
+  let prev = '';
+  if (S.draft) { const ch = S.draft.changes; prev = `<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Cambios detectados (${ch.length})</h3>${S.draft.warn.length ? `<div class="note" style="margin-bottom:10px">Ajusté automáticamente: ${S.draft.warn.map(esc).join(' · ')}</div>` : ''}${ch.length ? `<ul class="chg">${ch.map(x => `<li><b class="${x.t}">${{ repro: 'Reprog.', nuevo: 'Nuevo', quitado: 'Quitado', cambio: 'Cambio' }[x.t]}</b><span>${esc(x.text)}</span></li>`).join('')}</ul>` : '<p class="mut">El Excel no trae diferencias respecto a lo publicado.</p>'}<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="pub" ${canEdit && ch.length ? '' : 'disabled'}>Publicar cambios</button><button class="btn sec" id="disc">Descartar</button></div></div>`; }
+  return `<h2>Actualizar calendario</h2><p class="mut" style="margin-bottom:12px">Cada fin de semana sube el Excel con los partidos de la semana que viene (reprogramaciones, resultados nuevos). El calendario, las tablas cruces y los flyers se actualizan para todos.</p>${who}
+  <div class="drop" id="drop" style="margin-top:12px"><b style="font:700 20px Oswald;letter-spacing:1px">ELEGIR EXCEL DE PROGRAMACIÓN</b><div class="mut sm" style="margin-top:4px">.xlsx con una hoja por deporte (igual que "Programación InterCarreras 2026")</div><input type="file" id="xl" accept=".xlsx,.xlsm" hidden></div>
+  <div class="mut sm" id="amsg" style="margin-top:8px">${esc(S.msg)}</div>${prev}
+  <p class="mut sm" style="margin-top:14px">Versión publicada: ${esc(DB.src || 'Excel original')} · actualizada ${up}${DB.by ? ' por ' + esc(DB.by) : ''}.</p>`;
+}
+
+/* ---------- lector de Excel (sin librerías) ---------- */
+async function inflateRaw(d) { const s = new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw')); return new Uint8Array(await new Response(s).arrayBuffer()); }
+async function unzip(buf) {
+  const u8 = new Uint8Array(buf), dv = new DataView(buf), td = new TextDecoder(), files = {};
+  let e = u8.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('El archivo no es un Excel válido.');
+  let p = dv.getUint32(e + 16, true); const n = dv.getUint16(e + 10, true);
+  for (let i = 0; i < n; i++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true), cs = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lho = dv.getUint32(p + 42, true), name = td.decode(u8.subarray(p + 46, p + 46 + nl));
+    const start = lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true);
+    files[name] = { method, data: u8.subarray(start, start + cs) }; p += 46 + nl + xl + cl;
+  }
+  const get = async nm => { const f = files[nm]; if (!f) return null; return f.method === 0 ? f.data : await inflateRaw(f.data); };
+  return { text: async nm => { const b = await get(nm); return b ? td.decode(b) : null; } };
+}
+const xml = s => new DOMParser().parseFromString(s, 'application/xml');
+const colN = ref => { const m = /^([A-Z]+)/.exec(ref)[1]; let n = 0; for (const ch of m) n = n * 26 + ch.charCodeAt(0) - 64; return n; };
+const normS = s => String(s == null ? '' : s).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+const lowS = s => normS(s).toLowerCase();
+async function readWorkbook(file) {
+  const z = await unzip(await file.arrayBuffer());
+  const wb = xml(await z.text('xl/workbook.xml') || ''), rels = xml(await z.text('xl/_rels/workbook.xml.rels') || '');
+  const relT = {}; [...rels.getElementsByTagName('Relationship')].forEach(r => relT[r.getAttribute('Id')] = r.getAttribute('Target'));
+  const ss = []; const sst = await z.text('xl/sharedStrings.xml');
+  if (sst) [...xml(sst).getElementsByTagName('si')].forEach(si => { const direct = [...si.children].filter(ch => ch.tagName === 't' || ch.tagName === 'r'); ss.push(direct.map(ch => ch.tagName === 't' ? ch.textContent : [...ch.children].filter(q => q.tagName === 't').map(q => q.textContent).join('')).join('')); });
+  const sheets = [];
+  for (const sh of [...wb.getElementsByTagName('sheet')]) {
+    const rid = sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id') || sh.getAttribute('r:id'), t = relT[rid]; if (!t) continue;
+    const path = t.startsWith('/') ? t.slice(1) : 'xl/' + t, sd = xml(await z.text(path) || ''), cells = {}, maxRow = { v: 0 };
+    [...sd.getElementsByTagName('c')].forEach(c => {
+      const r = c.getAttribute('r'), ty = c.getAttribute('t'), v = c.getElementsByTagName('v')[0]; let val = null;
+      if (ty === 's' && v) val = ss[+v.textContent] ?? ''; else if (ty === 'inlineStr') val = [...c.getElementsByTagName('t')].map(x => x.textContent).join(''); else if (ty === 'str' && v) val = v.textContent; else if (ty === 'b' && v) val = v.textContent; else if (ty === 'e') val = null; else if (v && v.textContent !== '') val = Number(v.textContent);
+      if (val === null || val === '') return; const row = +/(\d+)$/.exec(r)[1]; cells[row + ',' + colN(r)] = val; if (row > maxRow.v) maxRow.v = row;
+    });
+    sheets.push({ name: sh.getAttribute('name'), cells, maxRow: maxRow.v });
+  }
+  return sheets;
+}
+function parseWorkbook(sheets) {
+  const warnYears = [], out = { sports: [], ind: [] };
+  const at = (sh, r, c) => { const v = sh.cells[r + ',' + c]; return v === undefined ? null : v; };
+  const serial = n => new Date(Date.UTC(1899, 11, 30) + Math.round(n * 86400000));
+  const dateOf = v => typeof v === 'number' ? serial(v).toISOString().slice(0, 10) : '';
+  const timeOf = v => { if (typeof v !== 'number') return ''; const mins = Math.round((v % 1) * 1440); return String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0'); };
+  const SP = [['BM', /\bbm\b|balonmano/i], ['BB', /\bbb\b|b[aá]squet/i], ['FS', /\bfs\b|futsal/i], ['VB', /\bvb\b|v[oó]lei/i]];
+  const sc = v => v === null ? null : (typeof v === 'number' ? v : normS(v));
+  sheets.forEach(sh => {
+    const sid = (SP.find(([k, re]) => re.test(sh.name)) || [])[0], isAt = /atletismo/i.test(sh.name), isNa = /nataci/i.test(sh.name);
+    if (!sid && !isAt && !isNa) return;
+    let hr = 0; const lim = Math.min(sh.maxRow, 80);
+    for (let r = 1; r <= lim && !hr; r++) { const vals = []; for (let c = 1; c <= 14; c++) vals.push(lowS(at(sh, r, c))); if (vals.includes('fecha') && (sid ? vals.includes('hora') && vals.some(v => v.startsWith('equipo 1')) : vals.includes('prueba'))) hr = r; }
+    if (!hr) return;
+    const cols = {}; for (let c = 1; c <= 14; c++) { const v = lowS(at(sh, hr, c)); if (v === 'fecha') cols.f = c; else if (v === 'hora') cols.h = c; else if (v === 'recinto') cols.r = c; else if (v === 'fase') cols.fa = c; else if (v.startsWith('equipo 1')) cols.a = c; else if (v.startsWith('resu')) cols.s = c; else if (v.startsWith('equipo 2')) cols.b = c; else if (v === 'grupo') cols.g = c; else if (v === 'prueba') cols.p = c; else if (v.startsWith('categor')) cols.c = c; }
+    const dt = v => { const d = dateOf(v); if (d) warnYears.push(+d.slice(0, 4)); return d; };
+    if (sid) {
+      const ms = []; let blank = 0;
+      for (let r = hr + 1; r <= sh.maxRow; r++) {
+        const fase = normS(at(sh, r, cols.fa)), a = normS(at(sh, r, cols.a));
+        if (!fase && !a) { if (++blank >= 2) break; continue; } blank = 0; if (!fase) continue;
+        const hv = at(sh, r, cols.h), m = { n: at(sh, r, 1), f: dt(at(sh, r, cols.f)), h: timeOf(hv), r: normS(at(sh, r, cols.r)), fa: fase, a, b: normS(at(sh, r, cols.b)), g: normS(at(sh, r, cols.g)) };
+        const s1 = sc(at(sh, r, cols.s)), s2 = sc(at(sh, r, cols.s + 1)); if (s1 !== null) m.as = s1; if (s2 !== null) m.bs = s2; ms.push(m);
+      }
+      out.sports.push({ id: sid, matches: ms });
+    } else {
+      const ev = []; for (let r = hr + 1; r <= hr + 30; r++) { const f = dt(at(sh, r, cols.f)), p = normS(at(sh, r, cols.p)); if (!f || !p) continue; ev.push({ f, h: timeOf(at(sh, r, cols.h)), r: normS(at(sh, r, cols.r)), p, c: normS(at(sh, r, cols.c)) }); }
+      out.ind.push({ id: isAt ? 'AT' : 'NA', events: ev });
+    }
+  });
+  /* año del torneo = el más frecuente; corrige fechas con año equivocado */
+  const cnt = {}; warnYears.forEach(y => cnt[y] = (cnt[y] || 0) + 1); const Y = +Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || 2026, warn = [];
+  const fix = o => { if (o.f && +o.f.slice(0, 4) !== Y) { warn.push(`fecha ${o.f.slice(8)}/${o.f.slice(5, 7)} del ${o.f.slice(0, 4)} → ${Y}`); o.f = Y + o.f.slice(4); } };
+  out.sports.forEach(s => s.matches.forEach(fix)); out.ind.forEach(s => s.events.forEach(fix));
+  out.warn = warn; return out;
+}
+
+/* ---------- vista y eventos ---------- */
+function render() {
+  const v = $('#view'); if (!v) return;
+  const f = { resumen: vResumen, calendario: vCalendario, tablas: vTablas, cruces: vCruces, individuales: vInd, flyers: vFlyers, actualizar: vAct }[S.tab] || vResumen;
+  v.innerHTML = f(); $('#tabs').innerHTML = TABS.map(([k, n]) => `<button class="tab ${S.tab === k ? 'on' : ''}" data-t="${k}">${n}</button>`).join('');
+  $('#foot').textContent = `Datos: ${DB.src || 'Excel de programación'} · actualizado ${DB.upd ? new Date(DB.upd).toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}`;
+  bind();
+}
+function bind() {
+  document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.tab = b.dataset.t; history.replaceState(null, '', '#' + S.tab); render(); window.scrollTo(0, 0); });
+  document.querySelectorAll('[data-only]').forEach(b => b.onclick = () => { S.only = b.dataset.only === '1'; S.week = null; render(); });
+  document.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { S.sport = b.dataset.sp; render(); });
+  document.querySelectorAll('[data-ts]').forEach(b => b.onclick = () => { S.tsport = b.dataset.ts; render(); });
+  document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const ws = weeksOf(DB, S.only), k = ws.indexOf(S.week) + (+b.dataset.w); if (ws[k]) { S.week = ws[k]; render(); } });
+  if (S.tab === 'flyers') {
+    const f = S.fl, redraw = () => drawFlyer($('#fly')), chg = (id, key, rer) => { const e = $('#' + id); if (e) e.onchange = e.oninput = () => { f[key] = e.value; if (rer) render(); redraw(); }; };
+    chg('ftipo', 'tipo', true); chg('fweek', 'week'); chg('fday', 'day'); chg('ffase', 'fase'); chg('faviso', 'aviso'); chg('fcierre', 'cierre');
+    redraw();
+    const name = () => `flyer-${f.tipo}-${f.week || f.day || f.fase}.png`;
+    $('#fdl').onclick = () => $('#fly').toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
+    $('#fsh').onclick = () => $('#fly').toBlob(async b => { const file = new File([b], name(), { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Intercarreras ELI' }); } catch (e) { } } else toast('Tu navegador no permite compartir directo: usa Descargar PNG.'); });
+  }
+  if (S.tab === 'actualizar') {
+    const d = $('#drop'), x = $('#xl'); d.onclick = () => x.click();
+    x.onchange = async () => { const file = x.files[0]; if (!file) return; $('#amsg').textContent = 'Leyendo ' + file.name + '…';
+      try { const nd = parseWorkbook(await readWorkbook(file)); if (!nd.sports.length) throw new Error('No encontré hojas de deportes (BM, BB, FS, VB) en ese Excel.'); const merged = { sports: nd.sports, ind: nd.ind.length ? nd.ind : DB.ind };
+        S.draft = { db: merged, warn: nd.warn, changes: diffDB(DB, merged), name: file.name }; S.msg = 'Listo: revisa los cambios y publícalos.'; } catch (e) { S.draft = null; S.msg = 'No pude leer el archivo: ' + (e.message || e); }
+      render(); };
+    const dc = $('#disc'); if (dc) dc.onclick = () => { S.draft = null; S.msg = ''; render(); };
+    const pb = $('#pub'); if (pb) pb.onclick = async () => { pb.disabled = true; pb.textContent = 'Publicando…';
+      const nd = Object.assign({}, S.draft.db, { v: Date.now(), upd: new Date().toISOString(), src: S.draft.name, by: ME.email || '' });
+      const r = await api({ action: 'guardar', clave: 'inter', valor: JSON.stringify(nd) });
+      if (!r.ok) { pb.disabled = false; pb.textContent = 'Publicar cambios'; toast(r.error === 'sin_sesion' ? 'Tu sesión venció. Ingresa de nuevo.' : r.error === 'sin_permiso' ? 'Tu rol no puede publicar.' : 'No se pudo publicar. Revisa tu conexión.'); return; }
+      DB = nd; lsSet(CK, JSON.stringify(DB)); S.draft = null; S.msg = 'Publicado. Todos verán el calendario actualizado.'; toast('Calendario actualizado.'); render(); };
+  }
+}
+(async function init() {
+  render();
+  const r = await api({ action: 'leer' });
+  if (r && r.ok) { ME = { rol: r.rol, email: r.email }; try { const s = r.datos && r.datos.inter; if (s) { const o = JSON.parse(s); if (o.v > DB.v) { DB = o; lsSet(CK, s); } } } catch (e) { } render(); }
+})();
+
+</script></body></html>
