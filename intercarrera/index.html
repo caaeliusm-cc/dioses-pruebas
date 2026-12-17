@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Intercarreras USM 2026 · Deportes CAA ELI</title>
 <link rel="icon" href="../favicon-48.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<style>:root{--navy:#0f2748;--gold:#e5b94a;--ink:#eaf1fb;--mut:#9fb3c8;--card:rgba(13,30,54,.74);--line:rgba(255,255,255,.14);--ok:#2fb36a;--bad:#e5483f}
+<style>:root{--navy:#0f2748;--gold:#e5b94a;--ink:#eaf1fb;--mut:#9fb3c8;--card:rgba(13,30,54,.74);--line:rgba(255,255,255,.14);--ok:#e5b94a;--bad:#8392a8}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:'Source Sans 3',system-ui,sans-serif;color:var(--ink);background:#06101f;min-height:100vh;line-height:1.35}
@@ -84,6 +84,46 @@ canvas.fly{width:100%;max-width:400px;height:auto;border-radius:12px;border:1px 
 @media(max-width:820px){.wrap{padding:0 14px}.top h1{font-size:21px}.top img{width:44px;height:44px}.g2,.g4{grid-template-columns:1fr 1fr}.g2.stk{grid-template-columns:1fr}.fl{grid-template-columns:1fr}.m{grid-template-columns:78px 1fr;gap:10px}.m .rs{grid-column:1/-1;text-align:left;display:flex;gap:10px;align-items:center}.m .t{font-size:24px}.back{order:3;margin-left:0}}
 
 html.big canvas.fly{max-width:none}html.big .fl{grid-template-columns:1fr}html.big .fl>.card{display:none}
+
+/* ===== v2: dos colores (azul noche + dorado) ===== */
+body:before{background:linear-gradient(180deg,rgba(5,13,26,.8),rgba(5,13,26,.94)),url(../portada/fondo.jpg) center/cover no-repeat}
+.tab{font-size:14px;padding:9px 14px}
+.chip i{display:none}
+.res-G{color:var(--gold)}.res-P{color:var(--mut)}
+.pill.rG{background:var(--gold);color:#0b1626}.pill.rP{background:transparent;border:1px solid #5f7391;color:#b4c2d4}.pill.rE{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.pill.s-ok{background:transparent;border:1px solid var(--gold);color:var(--gold)}.pill.s-pend{background:transparent;border:1px dashed #8fa3bd;color:#c5d1e0}.pill.s-sin{background:transparent;border:1px dotted #8fa3bd;color:#8fa3bd}
+.why{font-size:12px;color:var(--mut);margin-top:3px}
+.dot.G{background:var(--gold);color:#0b1626}.dot.P{background:#3d516b}.dot.E{background:transparent;border:2px solid var(--gold);color:var(--gold)}
+.m{border-left:6px solid #3d516b}.m.meli{border-left-color:var(--gold);background:linear-gradient(90deg,rgba(229,185,74,.12),rgba(13,30,54,.74) 40%)}
+.m .sp{color:var(--mut)}
+.tbl tr.q td:first-child{box-shadow:inset 4px 0 var(--gold)}
+.tbl tr.eli td{background:rgba(229,185,74,.2);color:#fff}
+.hero{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:26px 0 10px;border-bottom:1px solid var(--line);margin-bottom:6px;position:relative;overflow:hidden}
+.hero.sm{padding:14px 0 8px}
+.hero .kick{font:600 13px Oswald;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.hero h2{font:700 clamp(40px,7vw,76px)/.95 Oswald;text-transform:uppercase;margin:6px 0 10px}.hero.sm h2{font-size:clamp(30px,5vw,46px)}
+.hero h2 em{color:var(--gold)}.hero p{color:var(--mut);max-width:520px}
+.hero .mascota,.hero .bigbolt{height:210px;width:auto;flex:none;color:var(--gold);opacity:.9}.hero .bigbolt{opacity:.5}
+.rec{display:flex;gap:0;margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden;width:max-content;max-width:100%}
+.rec div{padding:10px 20px;text-align:center;border-right:1px solid var(--line)}.rec div:last-child{border:0}
+.rec b{display:block;font:700 34px/1 Oswald;color:var(--gold)}.rec span{font:600 12px Oswald;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut)}
+h3{display:flex;align-items:center;gap:8px;margin:26px 0 10px}.bolt{width:13px;height:18px;color:var(--gold);flex:none}
+.sph{display:flex;align-items:center;justify-content:space-between;gap:10px}.lnk{background:none;border:0;color:var(--gold);font:600 14px Oswald;letter-spacing:1px;text-transform:uppercase;cursor:pointer;padding:6px 0}
+.phl{font:600 12px Oswald;letter-spacing:2px;text-transform:uppercase;color:var(--mut);margin:12px 0 6px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.mini{padding:10px 12px}.mini h4,.gh{font:700 15px Oswald;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;color:#fff}.gh{font-size:17px;margin-bottom:8px}
+.mini .tbl{font-size:14px}.mini .tbl td:last-child{font:700 15px Oswald}
+.cro{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;margin-bottom:10px;padding:12px 14px}
+.cro .cd{text-align:center;border-right:1px solid var(--line);padding-right:12px}.cro .cd b{display:block;font:700 28px/1 Oswald;color:var(--gold)}.cro .cd span{font:600 11px Oswald;letter-spacing:1.5px;color:var(--mut)}
+.cro .ch{font:700 20px Oswald;letter-spacing:.3px}.cro p{color:#c9d6e4;font-size:15px;margin-top:2px}
+.cro .cs{font:700 30px Oswald;color:#b4c2d4}.cro.rG .cs{color:var(--gold)}
+.txt p{margin-bottom:8px;line-height:1.5}.txt p:last-child{margin:0}.txt b{color:var(--gold)}
+.dt{margin-top:12px}.dt summary{cursor:pointer;font:600 16px Oswald;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}.dt[open] summary{margin-bottom:10px}
+.dt2 summary{cursor:pointer;color:var(--gold);font:600 14px Oswald;letter-spacing:1px;text-transform:uppercase;margin-top:8px}
+.sep{border:0;border-top:1px solid var(--line);margin:34px 0 20px}
+.sc{border-left-color:var(--gold)!important}
+@media(max-width:820px){.g3{grid-template-columns:1fr}.hero .mascota,.hero .bigbolt{display:none}.cro{grid-template-columns:48px 1fr}.cro .cs{grid-column:1/-1;font-size:24px}.rec div{padding:8px 12px}.rec b{font-size:28px}}
+.rec{width:100%;max-width:520px}.rec div{flex:1;padding:10px 8px}
 </style></head><body>
 <div class="wrap"><header class="top"><img src="../portada/logo-caa.png" alt="CAA ELI"><div><h1>Intercarreras <em>USM 2026</em></h1><small>Ingeniería Eléctrica · Centro de Alumnos</small></div><a class="back" href="../portada/">← Deportes CAA ELI</a></header>
 <nav class="tabs" id="tabs"></nav><main id="view"></main><div class="foot" id="foot"></div></div>
@@ -128,7 +168,7 @@ function seedOf(n) {
 const parseS = v => { if (v === null || v === undefined || v === '') return null; if (typeof v === 'number') return { g: v, p: null }; const m = /^(\d+)\s*(?:\((\d+)\))?$/.exec(String(v).trim()); return m ? { g: +m[1], p: m[2] === undefined ? null : +m[2] } : null; };
 function info(m) {
   const a = parseS(m.as), b = parseS(m.bs);
-  const bye = !m.b || /bye/i.test(String(m.as)) || /bye/i.test(String(m.bs));
+  const bye = !m.b || /^bye$/i.test(String(m.a).trim()) || /^bye$/i.test(String(m.b).trim()) || /bye/i.test(String(m.as)) || /bye/i.test(String(m.bs));
   if (bye) return { played: false, bye: true, win: null };
   if (!a || !b) return { played: false, win: null };
   let win = null;
@@ -251,101 +291,152 @@ const CK = 'inter_db_' + ENV;
 let DB = DEFAULT, ME = { rol: null, email: null };
 try { const c = JSON.parse(lsGet(CK) || 'null'); if (c && c.v > DB.v) DB = c; } catch (e) { }
 const Q = new URLSearchParams(location.search);
-const S = { tab: (location.hash || '#resumen').slice(1), only: true, sport: 'ALL', week: null, tsport: 'BM', fl: { tipo: 'partidos', week: null, day: null, fase: 'grupos', aviso: '', cierre: '¡VAMOS ELI!' }, draft: null, msg: '' };
+const ALIAS_ = { resumen: 'inicio', tablas: 'inicio', cruces: 'inicio', individuales: 'calendario', flyers: 'difusion', actualizar: 'difusion' };
+const S = { tab: ((location.hash || '#inicio').slice(1)), only: false, sport: 'ALL', week: null, tsport: 'BM', fl: { tipo: 'partidos', week: null, day: null, fase: 'grupos', aviso: '', cierre: '¡VAMOS ELI!' }, draft: null, msg: '' };
+S.tab = ALIAS_[S.tab] || S.tab;
 if (Q.get('wk')) { S.week = Q.get('wk'); S.fl.week = Q.get('wk'); } if (Q.get('tipo')) S.fl.tipo = Q.get('tipo'); if (Q.get('fase')) S.fl.fase = Q.get('fase'); if (Q.get('day')) S.fl.day = Q.get('day'); if (Q.get('sp')) S.tsport = Q.get('sp'); if (Q.get('aviso')) S.fl.aviso = Q.get('aviso'); if (Q.get('big')) document.documentElement.classList.add('big');
 const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3800); };
-const TABS = [['resumen', 'Resumen'], ['calendario', 'Calendario'], ['tablas', 'Tablas'], ['cruces', 'Cruces'], ['individuales', 'Individuales'], ['flyers', 'Flyers'], ['actualizar', 'Actualizar']];
-const col = id => SPORT[id].color;
+const TABS = [['inicio', 'Inicio'], ['BM', 'Balonmano'], ['BB', 'Básquetbol'], ['FS', 'Futsal'], ['VB', 'Vóleibol'], ['calendario', 'Calendario'], ['difusion', 'Difusión']];
+const ALIAS = { resumen: 'inicio', tablas: 'inicio', cruces: 'inicio', individuales: 'calendario', flyers: 'difusion', actualizar: 'difusion' };
+const col = () => '#e5b94a';
 const sp0 = id => sportOf(DB, id);
 const hh = m => m.h || 'Por definir';
-
-/* ---------- resumen ---------- */
-function vResumen() {
-  const r = eliRecord(DB);
-  const cards = TEAM_SPORTS.map(id => {
-    const sp = sp0(id); if (!sp) return ''; const ms = eliMatches(sp), st = eliStatus(sp);
-    const dots = ms.map(m => { const v = eliView(m); return v.played ? `<span class="dot ${v.res}" title="${esc(v.rival)}">${v.res === 'G' ? 'V' : v.res === 'P' ? 'D' : 'E'}</span>` : `<span class="dot N" title="${esc(v.rival)}">·</span>`; }).join('');
-    const last = ms.filter(m => info(m).played).pop(), lv = last && eliView(last);
-    const fin = finalOf(sp), fi = fin && info(fin);
-    let champ = '';
-    if (fin) champ = fi.played ? `<div class="sm">🏆 Campeón: <b>${esc(cleanTeam(fi.win === 'a' ? fin.a : fin.b))}</b></div>` : `<div class="sm mut">Final: ${esc(cleanTeam(fin.a))} vs ${esc(cleanTeam(fin.b))} · ${fmtD(fin.f)} ${hh(fin)} (por confirmar)</div>`;
-    return `<div class="card sc" style="--c:${col(id)}"><div class="hd"><span class="nm">${SPORT[id].name}</span><span class="pill ${st.tone}">${esc(st.text)}</span></div>
-      <div class="chips">${dots || '<span class="mut sm">Sin partidos</span>'}</div>
-      ${lv ? `<div class="sm">Último: ELI <b class="res-${lv.res}">${lv.me}–${lv.ot}</b> vs ${esc(lv.rival)} · ${esc(PHASE_NAME[phaseKind(last.fa)] || last.fa)}</div>` : ''}${champ}</div>`;
-  }).join('');
-  const ind = (DB.ind || []).map(s => `<div class="card sc" style="--c:${col(s.id)}"><div class="hd"><span class="nm">${SPORT[s.id].name}</span><span class="pill">${fmtD(s.events[0].f)}</span></div><div class="sm mut">${esc(s.events[0].r)} · ${s.events.filter(e => e.c && !/premia|calent/i.test(e.p)).length} pruebas</div></div>`).join('');
-  return `<h2>Así va <em>ELI</em> en el Intercarreras</h2>
-  <div class="grid g4" style="margin-bottom:14px"><div class="card stat"><b>${r.pj}</b><span>Jugados</span></div><div class="card stat"><b style="color:#7de8a9">${r.g}</b><span>Ganados</span></div><div class="card stat"><b>${r.e}</b><span>Empates</span></div><div class="card stat"><b style="color:#ff9d97">${r.p}</b><span>Perdidos</span></div></div>
-  <h3>Deportes colectivos</h3><div class="grid g2 stk">${cards}</div><h3>Deportes individuales</h3><div class="grid g2 stk">${ind}</div>
-  <p class="mut sm" style="margin-top:14px">V = victoria · E = empate · D = derrota. Los datos salen del Excel de programación; si cambian, se actualizan solos.</p>`;
+const TODAY = Q.get('hoy') || new Date().toISOString().slice(0, 10);
+const BOLT = '<svg class="bolt" viewBox="0 0 24 32" aria-hidden="true"><path d="M14 0 2 18h8l-2 14L22 12h-8z" fill="currentColor"/></svg>';
+const BOLTBIG = '<svg class="bigbolt" viewBox="0 0 24 32" aria-hidden="true"><path d="M14 0 2 18h8l-2 14L22 12h-8z" fill="none" stroke="currentColor" stroke-width=".5"/></svg>';
+const pname = m => PHASE_NAME[phaseKind(m.fa)] || m.fa;
+const grp = m => { const g = String(m.g || ''); if (phaseKind(m.fa) === 'final' || !g) return ''; if (/^G(I|II)$/.test(g)) return ' · Grupo ' + g.slice(1); if (/^G?[A-D]$/.test(g)) return ' · Grupo ' + g.replace(/^G/, ''); return ''; };
+const scoreOf = m => { const i = info(m); return i.played ? `${i.a.g}${i.pen ? ' (' + i.a.p + ')' : ''} – ${i.b.g}${i.pen ? ' (' + i.b.p + ')' : ''}` : ''; };
+const pending = sp => sp.matches.filter(m => !info(m).played && !info(m).bye);
+/* estado de cada partido según la programación */
+function mStatus(m, sp) {
+  const i = info(m); if (i.bye) return { k: 'bye', t: 'Pasa directo' };
+  if (i.played) return { k: 'jug', t: 'Jugado' };
+  if (!cleanTeam(m.a) || !cleanTeam(m.b)) return { k: 'pend', t: 'Por confirmar', why: 'rival por definir' };
+  if (!m.h) return { k: 'pend', t: 'Por confirmar', why: 'hora por definir' };
+  const ord = PHASE_ORDER.indexOf(phaseKind(m.fa));
+  if (sp && sp.matches.some(x => PHASE_ORDER.indexOf(phaseKind(x.fa)) < ord && !info(x).played && !info(x).bye)) return { k: 'pend', t: 'Por confirmar', why: 'depende de resultados anteriores' };
+  if (m.f < TODAY) return { k: 'sin', t: 'Sin resultado', why: 'la fecha ya pasó y falta cargar el marcador' };
+  return { k: 'ok', t: 'Confirmado' };
 }
+const stPill = (m, sp) => { const s = mStatus(m, sp); return s.k === 'bye' || s.k === 'jug' ? '' : `<span class="pill s-${s.k}" ${s.why ? `title="${esc(s.why)}"` : ''}>${s.t}</span>${s.why ? `<div class="why">${esc(s.why)}</div>` : ''}`; };
+function resBadge(m) { const i = info(m); if (!i.played || !(isELI(m.a) || isELI(m.b))) return ''; const v = eliView(m); return `<span class="pill r${v.res}">${{ G: 'Victoria', P: 'Derrota', E: 'Empate' }[v.res]}</span>`; }
+function teamHtml(n, played) { const t = cleanTeam(n), s = seedOf(n); return `<span class="${isELI(n) ? 'eli' : ''}">${esc(t || '—')}</span>${s && !played ? ` <small class="mut">(${esc(s)})</small>` : ''}`; }
 
-/* ---------- calendario ---------- */
+/* fila de partido (calendario y deportes) */
 function matchRow(m, sid) {
-  const i = info(m), eli = isELI(m.a) || isELI(m.b), v = eli ? eliView(m) : null, c = col(sid);
-  const nm = n => { const t = cleanTeam(n), s = seedOf(n); return `<span class="${isELI(n) ? 'eli' : ''}">${esc(t || '—')}</span>${s && !i.played ? ` <small class="mut">(${esc(s)})</small>` : ''}`; };
-  let rs = '';
-  if (i.bye) rs = '<span class="pill">Pasa directo</span>';
-  else if (i.played) { const sa = i.a.g + (i.pen ? ` (${i.a.p})` : ''), sb = i.b.g + (i.pen ? ` (${i.b.p})` : ''); rs = `<div class="sc2">${sa} – ${sb}</div>${v ? `<span class="pill ${v.res === 'G' ? 'on' : v.res === 'P' ? 'out' : 'gold'}">${v.res === 'G' ? 'Victoria' : v.res === 'P' ? 'Derrota' : 'Empate'}</span>` : ''}`; }
-  else rs = '<span class="pill off">Por jugar</span>';
-  return `<div class="card m" style="--c:${c}"><div><div class="t">${m.h || '—'}<small>${DIAS[pd(m.f).getUTCDay()].toUpperCase()} ${pd(m.f).getUTCDate()} ${MESES[pd(m.f).getUTCMonth()].toUpperCase()}</small></div></div>
-  <div><div class="sp">${SPORT[sid].name} · ${esc(PHASE_NAME[phaseKind(m.fa)] || m.fa)}${m.g && phaseKind(m.fa) !== 'final' ? ' · ' + esc(m.g) : ''}</div><div class="vs">${nm(m.a)} <b>vs</b> ${nm(m.b)}</div><div class="where">${esc(m.r)}</div></div><div class="rs">${rs}</div></div>`;
-}
-function vCalendario() {
-  const ws = weeksOf(DB, S.only); if (!ws.length) return '<p class="mut">No hay partidos para mostrar.</p>';
-  if (!S.week || !ws.includes(S.week)) { const t = new Date().toISOString().slice(0, 10), nx = ws.find(w => addDays(w, 6) >= t); S.week = nx || ws[ws.length - 1]; }
-  const k = ws.indexOf(S.week), wk = S.week, end = addDays(wk, 6);
-  let items = [];
-  DB.sports.forEach(sp => { if (S.sport !== 'ALL' && S.sport !== sp.id) return; sp.matches.forEach(m => { if (m.f >= wk && m.f <= end && (!S.only || isELI(m.a) || isELI(m.b))) items.push({ m, id: sp.id }); }); });
-  items.sort((x, y) => cmpM(x.m, y.m));
-  const ind = []; (DB.ind || []).forEach(s => { if (S.sport !== 'ALL' && S.sport !== s.id) return; const ev = s.events.filter(e => e.f >= wk && e.f <= end); if (ev.length) ind.push({ s, ev }); });
-  const days = {}; items.forEach(x => (days[x.m.f] = days[x.m.f] || []).push(x));
-  const body = Object.keys(days).sort().map(d => `<div class="day">${fmtDL(d)}</div>${days[d].map(x => matchRow(x.m, x.id)).join('')}`).join('') || '<div class="card mut">Sin partidos esta semana con este filtro.</div>';
-  const indH = ind.map(({ s, ev }) => `<div class="day">${SPORT[s.id].name} · ${fmtDL(ev[0].f)}</div><div class="card sc" style="--c:${col(s.id)}"><div class="sm mut">${esc(ev[0].r)} · ${ev[0].h} a ${ev[ev.length - 1].h} hrs · ${ev.filter(e => e.c && !/premia|calent/i.test(e.p)).length} pruebas (ver pestaña Individuales)</div></div>`).join('');
-  return `<h2>Calendario</h2>
-  <div class="bar"><button class="chip ${S.only ? 'on' : ''}" data-only="1">Solo ELI</button><button class="chip ${!S.only ? 'on' : ''}" data-only="0">Todos los partidos</button></div>
-  <div class="bar"><button class="chip ${S.sport === 'ALL' ? 'on' : ''}" data-sp="ALL">Todos</button>${Object.keys(SPORT).map(id => `<button class="chip ${S.sport === id ? 'on' : ''}" data-sp="${id}" style="--c:${col(id)}"><i></i>${SPORT[id].name}</button>`).join('')}</div>
-  <div class="card wk" style="margin-bottom:6px"><button class="arrow" data-w="-1" ${k <= 0 ? 'disabled' : ''}>‹</button><b>${weekLabel(wk)}</b><button class="arrow" data-w="1" ${k >= ws.length - 1 ? 'disabled' : ''}>›</button></div>
-  ${body}${indH}`;
+  const sp = sp0(sid), i = info(m), eli = isELI(m.a) || isELI(m.b), d = pd(m.f);
+  const rs = i.bye ? '<span class="pill">Pasa directo</span>' : i.played ? `<div class="sc2">${scoreOf(m)}</div>${resBadge(m)}` : stPill(m, sp);
+  return `<div class="card m ${eli ? 'meli' : ''}"><div class="t">${m.h || '—'}<small>${DIAS[d.getUTCDay()].toUpperCase()} ${d.getUTCDate()} ${MESES[d.getUTCMonth()].toUpperCase()}</small></div>
+  <div><div class="sp">${SPORT[sid].name} · ${esc(pname(m))}${esc(grp(m))}</div><div class="vs">${teamHtml(m.a, i.played)} <b>vs</b> ${teamHtml(m.b, i.played)}</div><div class="where">${esc(m.r)}</div></div><div class="rs">${rs}</div></div>`;
 }
 
-/* ---------- tablas ---------- */
+/* crónicas de ELI */
+function cronicas() {
+  const out = [];
+  DB.sports.forEach(sp => { if (!TEAM_SPORTS.includes(sp.id)) return; const ms = eliMatches(sp); ms.forEach((m, ix) => { const v = eliView(m); if (!v.played) return; out.push({ m, sp, v, last: !ms.slice(ix + 1).some(x => !info(x).bye) }); }); });
+  return out.sort((a, b) => cmpM(b.m, a.m));
+}
+function cronText(c) {
+  const { m, sp, v } = c, k = phaseKind(m.fa), nm = SPORT[sp.id].name, pen = v.pen ? ` (${v.meP}–${v.otP} en penales)` : '';
+  const head = v.res === 'G' ? (v.pen ? `ELI avanza en penales ante ${v.rival}` : `ELI le ganó a ${v.rival}`) : v.res === 'P' ? (v.pen ? `ELI cae en penales ante ${v.rival}` : `ELI cayó ante ${v.rival}`) : `ELI empató con ${v.rival}`;
+  let body = `${nm} · ${pname(m)}${grp(m)}. Terminó ${v.me}–${v.ot}${pen}.`;
+  if (k === 'grupos' || k === 'oro') {
+    const st = standings(sp, k)[m.g], r = st && st.find(x => isELI(x.team)), done = sp.matches.filter(x => phaseKind(x.fa) === k && x.g === m.g).every(x => info(x).played);
+    if (r) body += done ? ` Cerró el grupo en el ${r.pos}° lugar con ${r.pts} pts.` : ` Suma ${r.pts} pts en el grupo.`;
+  } else if (v.res === 'G' && !c.last) body += ' Sigue en carrera.';
+  if (c.last && k !== 'final' && (v.res !== 'G' || k === 'grupos' || k === 'oro')) body += ' Fue su último partido en el torneo.';
+  return { head, body };
+}
+function cronCard(c) { const t = cronText(c), d = pd(c.m.f); return `<div class="card cro r${c.v.res}"><div class="cd"><b>${d.getUTCDate()}</b><span>${MESES[d.getUTCMonth()].toUpperCase()}</span></div><div><div class="ch">${esc(t.head)}</div><p>${esc(t.body)}</p></div><div class="cs">${c.v.me}–${c.v.ot}</div></div>`; }
+
+/* tablas */
+function mini(sp, kind, g, rows) {
+  const U = sp.id === 'VB' ? 'DS' : sp.id === 'BB' ? 'DP' : 'DG', nm = kind === 'oro' ? 'Grupos Oro · ' + g.replace(/^G/, '') : 'Grupo ' + String(g).replace(/^G(?=[A-D]$)/, '');
+  return `<div class="card mini"><h4>${esc(nm)}</h4><table class="tbl"><thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>${U}</th><th>PTS</th></tr></thead><tbody>${rows.map(r => `<tr class="${isELI(r.team) ? 'eli' : ''}"><td>${r.pos}</td><td>${esc(r.team)}</td><td>${r.pj}</td><td>${r.dg > 0 ? '+' : ''}${r.dg}</td><td>${r.pts}</td></tr>`).join('')}</tbody></table></div>`;
+}
 function groupTable(sp, kind, g, rows) {
   const U = sp.id === 'VB' ? ['SF', 'SC', 'DS'] : sp.id === 'BB' ? ['PF', 'PC', 'DP'] : ['GF', 'GC', 'DG'];
-  const nxt = PHASE_ORDER.slice(PHASE_ORDER.indexOf(kind) + 1);
-  const adv = n => sp.matches.some(m => nxt.includes(phaseKind(m.fa)) && (cleanTeam(m.a) === n || cleanTeam(m.b) === n));
+  const nxt = PHASE_ORDER.slice(PHASE_ORDER.indexOf(kind) + 1), adv = n => sp.matches.some(m => nxt.includes(phaseKind(m.fa)) && (cleanTeam(m.a) === n || cleanTeam(m.b) === n));
   const cols = sp.id === 'VB' || sp.id === 'BB' ? 'PJ PG PP' : 'PJ PG PE PP';
-  return `<div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">${kind === 'oro' ? 'Grupos Oro · ' + esc(g) : 'Grupo ' + esc(String(g).replace(/^G(?=[A-D]$)/, ''))}</h3><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th>Equipo</th>${cols.split(' ').map(c => `<th>${c}</th>`).join('')}<th>${U[0]}</th><th>${U[1]}</th><th>${U[2]}</th><th>PTS</th></tr></thead><tbody>${rows.map(r => `<tr class="${isELI(r.team) ? 'eli' : ''} ${adv(r.team) ? 'q' : ''}"><td>${r.pos}</td><td>${esc(r.team)}</td><td>${r.pj}</td><td>${r.pg}</td>${cols.includes('PE') ? `<td>${r.pe}</td>` : ''}<td>${r.pp}</td><td>${r.gf}</td><td>${r.gc}</td><td>${r.dg > 0 ? '+' : ''}${r.dg}</td><td>${r.pts}</td></tr>`).join('')}</tbody></table></div></div>`;
+  return `<div class="card"><h4 class="gh">${kind === 'oro' ? 'Grupos Oro · ' + esc(g.replace(/^G/, '')) : 'Grupo ' + esc(String(g).replace(/^G(?=[A-D]$)/, ''))}</h4><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th>Equipo</th>${cols.split(' ').map(c => `<th>${c}</th>`).join('')}<th>${U[0]}</th><th>${U[1]}</th><th>${U[2]}</th><th>PTS</th></tr></thead><tbody>${rows.map(r => `<tr class="${isELI(r.team) ? 'eli' : ''} ${adv(r.team) ? 'q' : ''}"><td>${r.pos}</td><td>${esc(r.team)}</td><td>${r.pj}</td><td>${r.pg}</td>${cols.includes('PE') ? `<td>${r.pe}</td>` : ''}<td>${r.pp}</td><td>${r.gf}</td><td>${r.gc}</td><td>${r.dg > 0 ? '+' : ''}${r.dg}</td><td>${r.pts}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
-function vTablas() {
-  const sp = sp0(S.tsport) || DB.sports[0], D = SPORT[sp.id];
-  const sel = TEAM_SPORTS.map(id => `<button class="chip ${S.tsport === id ? 'on' : ''}" data-ts="${id}" style="--c:${col(id)}"><i></i>${SPORT[id].name}</button>`).join('');
-  const blocks = ['grupos', 'oro'].map(k => { const st = standings(sp, k), gs = Object.keys(st).sort(); if (!gs.length) return ''; return `<h3>${k === 'oro' ? 'Segunda fase · Grupos Oro' : 'Fase de grupos'}</h3><div class="grid g2 stk">${gs.map(g => groupTable(sp, k, g, st[g])).join('')}</div>`; }).join('');
-  return `<h2>Tablas de posiciones</h2><div class="bar">${sel}</div>${blocks}
-  <div class="card"><h3 style="margin-top:0">Reglas de ${D.name}</h3><ul class="rules">${D.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul><p class="mut sm" style="margin-top:8px">Puntos: victoria ${D.win}${D.draw ? ', empate ' + D.draw : ''}, derrota 0. Desempate (sistema olímpico): primero el resultado entre los empatados. La franja verde marca a quienes avanzaron de fase.</p></div>`;
-}
+const groupsOf = (sp, fn) => ['grupos', 'oro'].map(k => { const st = standings(sp, k), gs = Object.keys(st).sort(); return gs.length ? { k, html: gs.map(g => fn(sp, k, g, st[g])).join('') } : null; }).filter(Boolean);
 
-/* ---------- cruces ---------- */
+/* ---------- inicio ---------- */
+function vInicio() {
+  const r = eliRecord(DB);
+  const eliNext = [];
+  DB.sports.forEach(sp => { if (TEAM_SPORTS.includes(sp.id)) eliMatches(sp).forEach(m => { if (!info(m).played && !info(m).bye) eliNext.push({ m, id: sp.id }); }); });
+  eliNext.sort((a, b) => cmpM(a.m, b.m));
+  let prox;
+  if (eliNext.length) prox = eliNext.slice(0, 6).map(x => matchRow(x.m, x.id)).join('');
+  else {
+    const rest = []; DB.sports.forEach(sp => { if (TEAM_SPORTS.includes(sp.id)) pending(sp).forEach(m => rest.push({ m, id: sp.id })); }); rest.sort((a, b) => cmpM(a.m, b.m));
+    prox = `<div class="note" style="margin-bottom:10px">ELI ya no tiene partidos por jugar en el Intercarreras. Esto es lo que queda del torneo:</div>${rest.length ? rest.slice(0, 6).map(x => matchRow(x.m, x.id)).join('') : '<div class="card mut">No quedan partidos pendientes.</div>'}`;
+  }
+  const cr = cronicas(), crH = cr.length ? cr.slice(0, 6).map(cronCard).join('') : '<div class="card mut">Aquí aparecerán las crónicas a medida que ELI juegue.</div>';
+  const grupos = TEAM_SPORTS.map(id => { const sp = sp0(id); if (!sp) return ''; const gs = groupsOro(sp); return `<div class="sph"><h3>${BOLT}${SPORT[id].name}</h3><button class="lnk" data-t="${id}">Ver detalle →</button></div>${gs}`; }).join('');
+  return `<section class="hero"><div><div class="kick">Intercarreras USM 2026</div><h2>ELI en la <em>cancha</em></h2><p>Próximos partidos, crónicas y tablas de todos los deportes colectivos.</p>
+  <div class="rec"><div><b>${r.pj}</b><span>Jugados</span></div><div><b>${r.g}</b><span>Ganados</span></div><div><b>${r.e}</b><span>Empates</span></div><div><b>${r.p}</b><span>Perdidos</span></div></div></div>
+  <img class="mascota" src="mascota.png" alt="" onerror="this.outerHTML=BOLTBIG"></section>
+  <h3>${BOLT}Próximos partidos de ELI</h3>${prox}
+  <h3>${BOLT}Crónicas de ELI</h3>${crH}
+  <h3>${BOLT}Todos los grupos</h3>${grupos}
+  <p class="mut sm" style="margin-top:14px">Los datos salen del Excel de programación; si cambian, el sitio se actualiza solo. Atletismo y natación están en la pestaña Calendario.</p>`;
+}
+function groupsOro(sp) { return groupsOf(sp, mini).map(b => `<div class="phl">${b.k === 'oro' ? 'Segunda fase · Grupos Oro' : 'Fase de grupos'}</div><div class="grid g3 stk">${b.html}</div>`).join(''); }
+
+/* ---------- detalle por deporte ---------- */
+function nextRound(sp) {
+  const D = SPORT[sp.id], ph = PHASE_ORDER.filter(k => sp.matches.some(m => phaseKind(m.fa) === k)), pend = pending(sp).sort(cmpM);
+  const cur = ph.find(k => pend.some(m => phaseKind(m.fa) === k)), fin = finalOf(sp), fi = fin && info(fin), eli = eliStatus(sp), P = [];
+  P.push(`<b>Formato:</b> ${ph.map(k => PHASE_NAME[k]).join(' → ')}.`);
+  if (fi && fi.played) P.push(`<b>El torneo terminó.</b> Campeón de ${D.name}: ${esc(cleanTeam(fi.win === 'a' ? fin.a : fin.b))}.`);
+  else if (cur) { const l = pend.filter(m => phaseKind(m.fa) === cur), nx = ph[ph.indexOf(cur) + 1];
+    P.push(`<b>Lo que falta:</b> ${PHASE_NAME[cur]} (${l.length} partido${l.length > 1 ? 's' : ''})${nx ? `, y después ${PHASE_NAME[nx]}` : ''}. ${l.slice(0, 4).map(m => `${esc(cleanTeam(m.a))} vs ${esc(cleanTeam(m.b))} (${fmtD(m.f)}${m.h ? ' ' + m.h : ''})`).join(' · ')}`); }
+  P.push(eli.tone === 'out' ? `<b>ELI:</b> ya no sigue en competencia (${esc(eli.text.toLowerCase())}).` : eli.next ? `<b>ELI:</b> sigue en carrera. Próximo partido: ${esc(pname(eli.next))} vs ${esc(cleanTeam(isELI(eli.next.a) ? eli.next.b : eli.next.a))}, ${fmtD(eli.next.f)}${eli.next.h ? ' ' + eli.next.h : ''}.` : `<b>ELI:</b> ${esc(eli.text)}.`);
+  return P.map(p => `<p>${p}</p>`).join('');
+}
 function bm(m) {
   const i = info(m), side = (n, s, w) => `<div class="tm ${w ? 'w' : ''} ${isELI(n) ? 'eli' : ''}"><span>${esc(cleanTeam(n) || '—')}${seedOf(n) ? `<small>${esc(seedOf(n))}</small>` : ''}</span><b>${s === null ? '' : s}</b></div>`;
   const sa = i.played ? i.a.g + (i.pen ? ` (${i.a.p})` : '') : null, sb = i.played ? i.b.g + (i.pen ? ` (${i.b.p})` : '') : null;
   return `<div class="card bm">${side(m.a, sa, i.win === 'a')}${i.bye ? '<div class="tm"><span class="mut">Pasa directo</span></div>' : side(m.b, sb, i.win === 'b')}<div class="mt">${fmtD(m.f)} · ${m.h || 'por definir'} · ${esc(m.r)}</div></div>`;
 }
-function vCruces() {
-  const sp = sp0(S.tsport) || DB.sports[0];
-  const sel = TEAM_SPORTS.map(id => `<button class="chip ${S.tsport === id ? 'on' : ''}" data-ts="${id}" style="--c:${col(id)}"><i></i>${SPORT[id].name}</button>`).join('');
-  const cols = ['oro', 'octavos', 'cuartos', 'semi', 'final'].map(k => { const ms = sp.matches.filter(m => phaseKind(m.fa) === k).sort(cmpM); return ms.length ? `<div class="bcol"><h4>${PHASE_NAME[k]}</h4>${ms.map(bm).join('')}</div>` : ''; }).join('');
-  const fin = finalOf(sp), fi = fin && info(fin);
-  const ch = fin ? (fi.played ? `<div class="note" style="margin-bottom:12px">🏆 Campeón de ${SPORT[sp.id].name}: <b>${esc(cleanTeam(fi.win === 'a' ? fin.a : fin.b))}</b></div>` : `<div class="note" style="margin-bottom:12px">La final (${esc(cleanTeam(fin.a))} vs ${esc(cleanTeam(fin.b))}) está <b>por confirmar</b>: se completa al cargar el Excel actualizado.</div>`) : '';
-  return `<h2>Cruces y eliminatorias</h2><div class="bar">${sel}</div>${ch}<div class="bracket">${cols}</div>`;
+function vSport(id) {
+  const sp = sp0(id); if (!sp) return '<p class="mut">Sin datos de este deporte.</p>'; const D = SPORT[id], eli = eliStatus(sp), ms = eliMatches(sp);
+  const played = ms.filter(m => info(m).played), up = pending(sp).sort(cmpM), upE = up.filter(m => isELI(m.a) || isELI(m.b)), upO = up.filter(m => !(isELI(m.a) || isELI(m.b)));
+  const knock = ['octavos', 'cuartos', 'semi', 'final'].filter(k => sp.matches.some(m => phaseKind(m.fa) === k)), oro = sp.matches.some(m => phaseKind(m.fa) === 'oro');
+  const cols = [...(oro ? ['oro'] : []), ...knock].map(k => { const l = sp.matches.filter(m => phaseKind(m.fa) === k).sort(cmpM); return `<div class="bcol"><h4>${PHASE_NAME[k]}</h4>${l.map(bm).join('')}</div>`; }).join('');
+  const all = sp.matches.filter(m => info(m).played).sort((a, b) => cmpM(b, a));
+  return `<section class="hero sm"><div><div class="kick">Deportes colectivos · ${D.name}</div><h2>${D.name} <em>${esc(eli.text)}</em></h2></div></section>
+  <h3>${BOLT}Grupos</h3>${groupsOf(sp, groupTable).map(b => `<div class="phl">${b.k === 'oro' ? 'Segunda fase · Grupos Oro' : 'Fase de grupos'}</div><div class="grid g2 stk">${b.html}</div>`).join('')}
+  <p class="mut sm" style="margin-top:6px">La fila dorada es ELI. El borde marcado a la izquierda indica a quiénes avanzaron de fase.</p>
+  <h3>${BOLT}¿Cómo sigue?</h3><div class="card txt">${nextRound(sp)}</div>
+  <h3>${BOLT}Partidos de ELI jugados</h3>${played.length ? played.slice().reverse().map(m => matchRow(m, id)).join('') : '<div class="card mut">ELI aún no juega en este deporte.</div>'}
+  <h3>${BOLT}Lo que viene</h3>${upE.length ? '<div class="phl">ELI</div>' + upE.map(m => matchRow(m, id)).join('') : ''}${upO.length ? '<div class="phl">Resto del torneo</div>' + upO.map(m => matchRow(m, id)).join('') : ''}${up.length ? '' : '<div class="card mut">No quedan partidos por jugar en este deporte.</div>'}
+  <p class="mut sm">Confirmado: rivales, día y hora definidos en la programación. Por confirmar: depende de resultados anteriores o falta un dato. Sin resultado: la fecha ya pasó y falta cargar el marcador.</p>
+  <details class="card dt"><summary>Llaves y eliminatorias</summary><div class="bracket">${cols}</div></details>
+  <details class="card dt"><summary>Todos los resultados de ${D.name} (${all.length})</summary>${all.map(m => matchRow(m, id)).join('')}</details>
+  <details class="card dt"><summary>Reglas de ${D.name}</summary><ul class="rules">${D.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul><p class="mut sm" style="margin-top:8px">Puntos: victoria ${D.win}${D.draw ? ', empate ' + D.draw : ''}, derrota 0. Desempate (sistema olímpico): primero el resultado entre los empatados.</p></details>`;
 }
 
-/* ---------- individuales ---------- */
-function vInd() {
-  return `<h2>Deportes individuales</h2><div class="grid g2 stk">${(DB.ind || []).map(s => {
-    const rows = s.events.map(e => `<tr><td>${e.h}</td><td style="text-align:left">${esc(e.p)}</td><td>${esc(e.c)}</td></tr>`).join('');
-    return `<div class="card sc" style="--c:${col(s.id)}"><div class="hd"><span class="nm">${SPORT[s.id].name}</span><span class="pill">${fmtDL(s.events[0].f)}</span></div><div class="sm mut">${esc(s.events[0].r)}</div><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Hora</th><th>Prueba</th><th>Categoría</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
-  }).join('')}</div><div class="card" style="margin-top:14px"><h3 style="margin-top:0">Ajedrez</h3><p class="sm mut">El torneo de ajedrez tiene su propia página en la portada de Deportes CAA ELI.</p></div>`;
+/* ---------- calendario ---------- */
+function vCalendario() {
+  const ws = weeksOf(DB, S.only); if (!ws.length) return '<p class="mut">No hay partidos para mostrar.</p>';
+  if (!S.week || !ws.includes(S.week)) { const nx = ws.find(w => addDays(w, 6) >= TODAY); S.week = nx || ws[ws.length - 1]; }
+  const k = ws.indexOf(S.week), wk = S.week, end = addDays(wk, 6), items = [];
+  DB.sports.forEach(sp => { if (S.sport !== 'ALL' && S.sport !== sp.id) return; sp.matches.forEach(m => { if (m.f >= wk && m.f <= end && (!S.only || isELI(m.a) || isELI(m.b))) items.push({ m, id: sp.id }); }); });
+  items.sort((x, y) => cmpM(x.m, y.m));
+  const ind = []; if (!S.only) (DB.ind || []).forEach(s => { if (S.sport !== 'ALL' && S.sport !== s.id) return; const ev = s.events.filter(e => e.f >= wk && e.f <= end); if (ev.length) ind.push({ s, ev }); });
+  const days = {}; items.forEach(x => (days[x.m.f] = days[x.m.f] || []).push(x));
+  const body = Object.keys(days).sort().map(d => `<div class="day">${fmtDL(d)}</div>${days[d].map(x => matchRow(x.m, x.id)).join('')}`).join('') || '<div class="card mut">Sin partidos esta semana con este filtro.</div>';
+  const indH = ind.map(({ s, ev }) => { const pr = ev.filter(e => e.c && !/premia|calent/i.test(e.p)); return `<div class="day">${SPORT[s.id].name} · ${fmtDL(ev[0].f)}</div><div class="card"><div class="sm mut">${esc(ev[0].r)} · ${ev[0].h} a ${ev[ev.length - 1].h} hrs</div><details class="dt2"><summary>${pr.length} pruebas</summary><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Hora</th><th>Prueba</th><th>Categoría</th></tr></thead><tbody>${ev.map(e => `<tr><td>${e.h}</td><td>${esc(e.p)}</td><td>${esc(e.c)}</td></tr>`).join('')}</tbody></table></div></details></div>`; }).join('');
+  return `<h2>Calendario</h2>
+  <div class="bar"><button class="chip ${!S.only ? 'on' : ''}" data-only="0">Todos los partidos</button><button class="chip ${S.only ? 'on' : ''}" data-only="1">Solo ELI</button></div>
+  <div class="bar"><button class="chip ${S.sport === 'ALL' ? 'on' : ''}" data-sp="ALL">Todos</button>${Object.keys(SPORT).map(id => `<button class="chip ${S.sport === id ? 'on' : ''}" data-sp="${id}">${SPORT[id].name}</button>`).join('')}</div>
+  <div class="card wk" style="margin-bottom:6px"><button class="arrow" data-w="-1" ${k <= 0 ? 'disabled' : ''}>‹</button><b>${weekLabel(wk)}</b><button class="arrow" data-w="1" ${k >= ws.length - 1 ? 'disabled' : ''}>›</button></div>
+  ${body}${indH}`;
 }
 
 /* ---------- flyers ---------- */
@@ -426,8 +517,8 @@ async function drawFlyer(cv) {
       spill(104, yy + 18 * k, x.id); txt(fmtD(x.m.f).toUpperCase() + ' · ' + (PHASE_NAME[phaseKind(x.m.fa)] || x.m.fa).toUpperCase(), 996, yy + 46 * k, `600 ${Math.round(24 * k)}px ${B}`, '#9fb3c8', 'right', 1);
       const my = yy + h * .58; txt('ELI', 215, my, `700 ${Math.round(78 * k)}px ${F}`, '#fff', 'center', 2); txt(v.rival, 860, my, fit(v.rival, 250, `700 ${Math.round(54 * k)}px ${F}`), '#fff', 'center');
       const sct = `${v.me} – ${v.ot}`; txt(sct, 540, my + 4 * k, fit(sct, 340, `700 ${Math.round(110 * k)}px ${F}`), GOLD, 'center', 2);
-      const lab = v.res === 'G' ? 'VICTORIA' : v.res === 'P' ? 'DERROTA' : 'EMPATE', colr = v.res === 'G' ? '#2fb36a' : v.res === 'P' ? '#e5483f' : GOLD, pt = v.pen ? ` · PENALES ${v.meP}-${v.otP}` : '';
-      c.font = `700 ${Math.round(26 * k)}px ${F}`; sp(3); const bw = c.measureText(lab + pt).width + 44; sp(0); rr(c, 540 - bw / 2, yy + h - 56 * k, bw, 40 * k, 20 * k); c.fillStyle = colr; c.fill(); txt(lab + pt, 540, yy + h - 56 * k + 29 * k, `700 ${Math.round(26 * k)}px ${F}`, v.res === 'E' ? '#0b1626' : '#fff', 'center', 3); });
+      const lab = v.res === 'G' ? 'VICTORIA' : v.res === 'P' ? 'DERROTA' : 'EMPATE', colr = v.res === 'G' ? GOLD : v.res === 'P' ? '#3d516b' : '#8a6f1f', pt = v.pen ? ` · PENALES ${v.meP}-${v.otP}` : '';
+      c.font = `700 ${Math.round(26 * k)}px ${F}`; sp(3); const bw = c.measureText(lab + pt).width + 44; sp(0); rr(c, 540 - bw / 2, yy + h - 56 * k, bw, 40 * k, 20 * k); c.fillStyle = colr; c.fill(); txt(lab + pt, 540, yy + h - 56 * k + 29 * k, `700 ${Math.round(26 * k)}px ${F}`, v.res === 'G' ? '#0b1626' : '#fff', 'center', 3); });
   } else {
     const n = items.length, gap = 22, h = Math.min(230, (area - gap * (n - 1)) / n), k = h / 230;
     items.forEach((x, i) => { const yy = y + i * (h + gap), v = eliView(x.m); card(yy, h, x.id);
@@ -452,7 +543,7 @@ function vFlyers() {
   if (f.tipo === 'cruces' && !phases.includes(f.fase)) f.fase = phases[0] || 'oro';
   if (f.tipo === 'tablas' && !['grupos', 'oro'].includes(f.fase)) f.fase = 'grupos';
   const tipos = [['partidos', 'Partidos de la semana'], ['matchday', 'Match Day (hoy)'], ['resultados', 'Resultados'], ['tablas', 'Tablas de grupos'], ['cruces', 'Cruces (siguiente fase)']];
-  return `<h2>Generador de <em>flyers</em></h2><p class="mut sm" style="margin-bottom:10px">Se arman solos con el calendario y los resultados de ELI. Si cambian los partidos, carga el Excel nuevo y el flyer se actualiza.</p>
+  return `<h2>Difusión · <em>flyers</em></h2><p class="mut sm" style="margin-bottom:10px">Se arman solos con el calendario y los resultados de ELI. Si cambian los partidos, carga el Excel nuevo y el flyer se actualiza.</p>
   <div class="fl"><div class="card"><label style="margin-top:0">Tipo de flyer</label><select id="ftipo">${tipos.map(([v, n]) => `<option value="${v}" ${f.tipo === v ? 'selected' : ''}>${n}</option>`).join('')}</select>
   ${f.tipo === 'partidos' || f.tipo === 'resultados' ? `<label>Semana</label><select id="fweek">${ws.map(w => `<option value="${w}" ${f.week === w ? 'selected' : ''}>${weekLabel(w)}</option>`).join('')}</select>` : ''}
   ${f.tipo === 'matchday' ? `<label>Día</label><select id="fday">${eliDays.map(d => `<option value="${d}" ${f.day === d ? 'selected' : ''}>${fmtDL(d)}</option>`).join('')}</select>` : ''}
@@ -556,7 +647,7 @@ function parseWorkbook(sheets) {
 /* ---------- vista y eventos ---------- */
 function render() {
   const v = $('#view'); if (!v) return;
-  const f = { resumen: vResumen, calendario: vCalendario, tablas: vTablas, cruces: vCruces, individuales: vInd, flyers: vFlyers, actualizar: vAct }[S.tab] || vResumen;
+  const f = TEAM_SPORTS.includes(S.tab) ? () => vSport(S.tab) : ({ inicio: vInicio, calendario: vCalendario, difusion: () => vFlyers() + '<hr class="sep">' + vAct() }[S.tab] || vInicio);
   v.innerHTML = f(); $('#tabs').innerHTML = TABS.map(([k, n]) => `<button class="tab ${S.tab === k ? 'on' : ''}" data-t="${k}">${n}</button>`).join('');
   $('#foot').textContent = `Datos: ${DB.src || 'Excel de programación'} · actualizado ${DB.upd ? new Date(DB.upd).toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}`;
   bind();
@@ -565,9 +656,8 @@ function bind() {
   document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.tab = b.dataset.t; history.replaceState(null, '', '#' + S.tab); render(); window.scrollTo(0, 0); });
   document.querySelectorAll('[data-only]').forEach(b => b.onclick = () => { S.only = b.dataset.only === '1'; S.week = null; render(); });
   document.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { S.sport = b.dataset.sp; render(); });
-  document.querySelectorAll('[data-ts]').forEach(b => b.onclick = () => { S.tsport = b.dataset.ts; render(); });
-  document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const ws = weeksOf(DB, S.only), k = ws.indexOf(S.week) + (+b.dataset.w); if (ws[k]) { S.week = ws[k]; render(); } });
-  if (S.tab === 'flyers') {
+    document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const ws = weeksOf(DB, S.only), k = ws.indexOf(S.week) + (+b.dataset.w); if (ws[k]) { S.week = ws[k]; render(); } });
+  if (S.tab === 'difusion') {
     const f = S.fl, redraw = () => drawFlyer($('#fly')), chg = (id, key, rer) => { const e = $('#' + id); if (e) e.onchange = e.oninput = () => { f[key] = e.value; if (rer) render(); redraw(); }; };
     chg('ftipo', 'tipo', true); chg('fweek', 'week'); chg('fday', 'day'); chg('ffase', 'fase'); chg('faviso', 'aviso'); chg('fcierre', 'cierre');
     redraw();
@@ -575,7 +665,7 @@ function bind() {
     $('#fdl').onclick = () => $('#fly').toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
     $('#fsh').onclick = () => $('#fly').toBlob(async b => { const file = new File([b], name(), { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Intercarreras ELI' }); } catch (e) { } } else toast('Tu navegador no permite compartir directo: usa Descargar PNG.'); });
   }
-  if (S.tab === 'actualizar') {
+  if (S.tab === 'difusion') {
     const d = $('#drop'), x = $('#xl'); d.onclick = () => x.click();
     x.onchange = async () => { const file = x.files[0]; if (!file) return; $('#amsg').textContent = 'Leyendo ' + file.name + '…';
       try { const nd = parseWorkbook(await readWorkbook(file)); if (!nd.sports.length) throw new Error('No encontré hojas de deportes (BM, BB, FS, VB) en ese Excel.'); const merged = { sports: nd.sports, ind: nd.ind.length ? nd.ind : DB.ind };
