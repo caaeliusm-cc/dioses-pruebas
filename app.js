@@ -24,7 +24,10 @@
     PRIVK.forEach(k => rawSet(k, unchunk(r.datos, 'priv_' + k)));
     return true;
   }
-  await pull();
+  /* carga rápida: si ya visitó antes, muestra al tiro lo guardado y actualiza en segundo plano */
+  const HAD = !!rawGet('lastpull');
+  const PULLP = pull().then(ok => { if (ok) rawSet('lastpull', String(Date.now())); return ok; });
+  if (!HAD) await PULLP;
   const E = Engine, D = DATA;
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1600,4 +1603,5 @@
     if (sig() !== before) { applyPron(); hydrate(); render(); }
   }, 25000);
   loadReal(); applyLook(); render(); initChat();
+  if (HAD) { const s0 = sig() + '|' + SRV.rol + '|' + SRV.email; PULLP.then(ok => { if (ok && sig() + '|' + SRV.rol + '|' + SRV.email !== s0) { applyPron(); hydrate(); render(); } }); }
 })();
