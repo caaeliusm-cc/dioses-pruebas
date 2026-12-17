@@ -213,6 +213,25 @@ html[data-theme=light] .hero .emblem{filter:drop-shadow(0 8px 14px rgba(20,35,59
 
 .goto{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.goto .gl{font:700 12px Oswald;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
 .goto{margin-top:10px}
+
+.card.txt p{line-height:1.6;margin:0}
+.path{margin-top:18px;padding-top:14px;border-top:1px solid rgba(20,35,59,.12)}
+.path .pt{font:700 12px Oswald;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.stps{display:flex;align-items:flex-start;flex-wrap:wrap;row-gap:12px}
+.stp{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:84px}
+.stp i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 15px Oswald;font-style:normal;border:2px solid #b9c0cc;color:#fff;background:transparent}
+.stp span{font:600 12px Oswald;letter-spacing:1px;text-transform:uppercase;color:#6b7686}
+.ln{flex:0 0 36px;height:2px;background:#cfd5de;margin-top:14px}
+.stp.done i{background:#0f2748;border-color:#0f2748}.stp.done span{color:#0f2748}
+.stp.now i{background:#e5b94a;border-color:#e5b94a;box-shadow:0 0 0 5px rgba(229,185,74,.28)}.stp.now span{color:#8a6410}
+.stp.out i{background:#c8362d;border-color:#c8362d}.stp.out span{color:#c8362d}
+.stp.win i{background:#1f9d55;border-color:#1f9d55}.stp.win span{color:#1f9d55}
+.plb{margin-top:12px;font:700 14px Oswald;letter-spacing:1px;text-transform:uppercase}
+.plb.out{color:#c8362d}.plb.win{color:#1f9d55}.plb.now{color:#8a6410}
+html[data-theme=dark] .stp.done i{background:#e5b94a;border-color:#e5b94a}html[data-theme=dark] .stp.done span{color:#e5b94a}
+html[data-theme=dark] .path{border-top-color:rgba(255,255,255,.15)}
+
+.mcards{align-items:start}.mcards>*{margin:0}
 </style></head><body>
 <div class="wrap"><header class="top"><img src="../portada/logo-caa.png" alt="CAA ELI"><div><h1>Intercarreras <em>USM 2026</em></h1><small>Ingeniería Eléctrica · Centro de Alumnos</small></div><a class="back" href="../portada/">← Deportes CAA ELI</a><button class="back" id="theme" type="button" aria-label="Cambiar tema"></button></header>
 <nav class="tabs" id="tabs"></nav><main id="view"></main><div class="foot" id="foot"></div></div>
@@ -487,15 +506,34 @@ function vInicio() {
 function groupsOro(sp) { return groupsOf(sp, mini).map(b => `<div class="phl">${b.k === 'oro' ? 'Segunda fase · Grupos Oro' : 'Fase de grupos'}</div><div class="grid g3 stk">${b.html}</div>`).join(''); }
 
 /* ---------- detalle por deporte ---------- */
+const MODAL = {
+  BM: 'El torneo parte con una fase de grupos: son tres grupos (A, B y C) y dentro de cada uno todos los equipos se enfrentan entre sí. Pasan a la segunda fase el 1° y el 2° de cada grupo, que se reparten en dos Grupos Oro de tres equipos, otra vez todos contra todos. Los dos primeros de cada Grupo Oro avanzan a semifinales y los ganadores juegan la final.',
+  VB: 'El torneo parte con una fase de grupos: son tres grupos (A, B y C) y dentro de cada uno todos los equipos se enfrentan entre sí. Pasan a la segunda fase el 1° y el 2° de cada grupo, que se reparten en dos Grupos Oro de tres equipos, otra vez todos contra todos. Los dos primeros de cada Grupo Oro avanzan a semifinales y los ganadores juegan la final.',
+  BB: 'El torneo parte con una fase de grupos: son cuatro grupos de tres equipos (A a D) y dentro de cada uno todos se enfrentan entre sí. El 1° de cada grupo pasa directo a cuartos de final; los 2° y los mejores 3° juegan octavos de final. Desde ahí es eliminación directa: quien pierde queda fuera, hasta llegar a semifinales y a la final.',
+  FS: 'El torneo parte con una fase de grupos: son cuatro grupos (A a D) y dentro de cada uno todos los equipos se enfrentan entre sí. El 1° de cada grupo pasa directo a cuartos de final; los 2° y los 3° juegan octavos de final. Desde ahí es eliminación directa: quien pierde queda fuera, hasta llegar a semifinales y a la final.'
+};
 function nextRound(sp) {
   const D = SPORT[sp.id], ph = PHASE_ORDER.filter(k => sp.matches.some(m => phaseKind(m.fa) === k)), pend = pending(sp).sort(cmpM);
   const cur = ph.find(k => pend.some(m => phaseKind(m.fa) === k)), fin = finalOf(sp), fi = fin && info(fin), eli = eliStatus(sp), P = [];
-  P.push(`<b>Formato:</b> ${ph.map(k => PHASE_NAME[k]).join(' → ')}.`);
-  if (fi && fi.played) P.push(`<b>El torneo terminó.</b> Campeón de ${D.name}: ${esc(cleanTeam(fi.win === 'a' ? fin.a : fin.b))}.`);
-  else if (cur) { const l = pend.filter(m => phaseKind(m.fa) === cur), nx = ph[ph.indexOf(cur) + 1];
-    P.push(`<b>Lo que falta:</b> ${PHASE_NAME[cur]} (${l.length} partido${l.length > 1 ? 's' : ''})${nx ? `, y después ${PHASE_NAME[nx]}` : ''}. ${l.slice(0, 4).map(m => `${esc(cleanTeam(m.a))} vs ${esc(cleanTeam(m.b))} (${fmtD(m.f)}${m.h ? ' ' + m.h : ''})`).join(' · ')}`); }
-  P.push(eli.tone === 'out' ? `<b>ELI:</b> ya no sigue en competencia (${esc(eli.text.toLowerCase())}).` : eli.next ? `<b>ELI:</b> sigue en carrera. Próximo partido: ${esc(pname(eli.next))} vs ${esc(cleanTeam(isELI(eli.next.a) ? eli.next.b : eli.next.a))}, ${fmtD(eli.next.f)}${eli.next.h ? ' ' + eli.next.h : ''}.` : `<b>ELI:</b> ${esc(eli.text)}.`);
-  return P.map(p => `<p>${p}</p>`).join('');
+  P.push(esc(MODAL[sp.id] || 'Fase de grupos y luego fases de eliminación.'));
+  if (fi && fi.played) P.push(`El torneo terminó: el campeón de ${D.name} es ${esc(cleanTeam(fi.win === 'a' ? fin.a : fin.b))}.`);
+  else if (cur) { const l = pend.filter(m => phaseKind(m.fa) === cur); P.push(`Ahora falta: ${PHASE_NAME[cur]} (${l.length} partido${l.length > 1 ? 's' : ''}). ${l.slice(0, 4).map(m => `${esc(cleanTeam(m.a))} vs ${esc(cleanTeam(m.b))}, ${fmtD(m.f)}${m.h ? ' ' + m.h : ''}`).join(' · ')}.`); }
+  return `<p>${P.join(' ')}</p>${pathOf(sp, ph, eli)}`;
+}
+/* recorrido de ELI sobre las fases: rojo si quedó eliminado, verde si ganó algo, dorado si sigue */
+function pathOf(sp, ph, eli) {
+  const ms = eliMatches(sp); if (!ms.length) return '';
+  const reached = ph.map(k => ms.some(m => phaseKind(m.fa) === k)), last = reached.lastIndexOf(true);
+  const win = eli.tone === 'gold' || eli.tone === 'silver', out = eli.tone === 'out';
+  const nodes = ph.map((k, i) => {
+    let c = 'todo', mark = '';
+    if (i < last) c = 'done'; else if (i === last) { c = win ? 'win' : out ? 'out' : 'now'; mark = win ? '✓' : out ? '✕' : ''; }
+    else if (reached[i]) c = 'done';
+    if (k === 'final' && win && i === last) mark = eli.tone === 'gold' ? '★' : '✓';
+    return `<div class="stp ${c}"><i>${mark}</i><span>${PHASE_NAME[k]}</span></div>`;
+  }).join('<b class="ln"></b>');
+  const lbl = win ? eli.text : out ? eli.text : eli.next ? 'Sigue en carrera · ' + eli.text : eli.text;
+  return `<div class="path"><div class="pt">Recorrido de ELI</div><div class="stps">${nodes}</div><div class="plb ${win ? 'win' : out ? 'out' : 'now'}">${esc(lbl)}</div></div>`;
 }
 function bm(m) {
   const i = info(m), side = (n, s, w) => `<div class="tm ${w ? 'w' : ''} ${isELI(n) ? 'eli' : ''}"><span>${esc(cleanTeam(n) || '—')}${seedOf(n) ? `<small>${esc(seedOf(n))}</small>` : ''}</span><b>${s === null ? '' : s}</b></div>`;
@@ -508,22 +546,21 @@ function vSport(id) {
   const knock = ['octavos', 'cuartos', 'semi', 'final'].filter(k => sp.matches.some(m => phaseKind(m.fa) === k)), oro = sp.matches.some(m => phaseKind(m.fa) === 'oro');
   const cols = [...(oro ? ['oro'] : []), ...knock].map(k => { const l = sp.matches.filter(m => phaseKind(m.fa) === k).sort(cmpM); return `<div class="bcol"><h4>${PHASE_NAME[k]}</h4>${l.map(bm).join('')}</div>`; }).join('');
   const all = sp.matches.filter(m => info(m).played).sort((a, b) => cmpM(b, a));
-  const hero = `<section class="hero sm"><div><div class="kick">Deportes colectivos · ${D.name}</div><h2>${D.name} <em>${esc(eli.text)}</em></h2></div></section>`;
+  const hero = `<section class="hero sm"><div><div class="kick">Deportes colectivos · ${D.name}</div><h2>${D.name}</h2></div></section>`;
   const B = {};
   B.grupos = `<h3>${BOLT}Grupos</h3>${groupsOf(sp, groupTable).map(b => `<div class="phl">${b.k === 'oro' ? 'Segunda fase · Grupos Oro' : 'Fase de grupos'}</div><div class="grid g3 stk gfull">${b.html}</div>`).join('')}
   <p class="mut sm" style="margin-top:6px">La fila dorada es ELI. El borde marcado a la izquierda indica a quiénes avanzaron de fase.</p>`;
-  B.sigue = `<h3>${BOLT}Modalidad y cómo sigue</h3><div class="card txt">${nextRound(sp)}</div>`;
-  const goto = [['grupos', 'Grupos'], ['jugados', 'Partidos de ELI'], ['viene', 'Lo que viene'], ...(cols ? [['llaves', 'Llaves']] : []), ['todos', 'Resultados'], ['reglas', 'Reglas']];
+  B.sigue = `<h3>${BOLT}Modalidad</h3><div class="card txt">${nextRound(sp)}</div>`;
+  const goto = [['grupos', 'Grupos'], ['partidos', 'Partidos de ELI'], ...(cols ? [['llaves', 'Llaves']] : []), ['todos', 'Resultados'], ['reglas', 'Reglas']];
   B.nav = `<div class="goto"><span class="gl">Ir a</span>${goto.map(([k, t]) => `<button type="button" class="chip" data-go="${k}">${t}</button>`).join('')}</div>`;
-  B.jugados = `<h3>${BOLT}Partidos de ELI jugados</h3>${played.length ? played.slice().reverse().map(m => matchRow(m, id)).join('') : '<div class="card mut">ELI aún no juega en este deporte.</div>'}
-`;
-  B.viene = `<h3>${BOLT}Lo que viene</h3>${upE.length ? '<div class="phl">ELI</div>' + upE.map(m => matchRow(m, id)).join('') : ''}${upO.length ? '<div class="phl">Resto del torneo</div>' + upO.map(m => matchRow(m, id)).join('') : ''}${up.length ? '' : '<div class="card mut">No quedan partidos por jugar en este deporte.</div>'}
-  <p class="mut sm">Confirmado: rivales, día y hora definidos en la programación. Por confirmar: depende de resultados anteriores o falta un dato. Sin resultado: la fecha ya pasó y falta cargar el marcador.</p>
+  const mine = ms.filter(m => !info(m).bye).sort(cmpM);
+  B.partidos = `<h3>${BOLT}Partidos de ELI</h3>${mine.length ? `<div class="grid g2 mcards">${mine.map(m => matchRow(m, id)).join('')}</div>` : '<div class="card mut">ELI no participa en este deporte.</div>'}
+  <p class="mut sm" style="margin-top:6px">Confirmado: rivales, día y hora definidos en la programación. Por confirmar: depende de resultados anteriores o falta un dato. Sin resultado: la fecha ya pasó y falta cargar el marcador.</p>
 `;
   B.llaves = `<details class="card dt"><summary>Llaves y eliminatorias</summary><div class="bracket">${cols}</div></details>`;
   B.todos = `<details class="card dt"><summary>Todos los resultados de ${D.name} (${all.length})</summary>${all.map(m => matchRow(m, id)).join('')}</details>`;
   B.reglas = `<details class="card dt"><summary>Reglas de ${D.name}</summary><ul class="rules">${D.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul><p class="mut sm" style="margin-top:8px">Puntos: victoria ${D.win}${D.draw ? ', empate ' + D.draw : ''}, derrota 0. Desempate (sistema olímpico): primero el resultado entre los empatados.</p></details>`;
-  return compose(id, [['hero', hero, 1], ['sigue', B.sigue, 1], ['nav', B.nav, 1], ['grupos', B.grupos, 1], ['jugados', B.jugados, 2], ['viene', B.viene, 2], ['llaves', B.llaves, 1], ['todos', B.todos, 1], ['reglas', B.reglas, 1]]);
+  return compose(id, [['hero', hero, 1], ['sigue', B.sigue, 1], ['nav', B.nav, 1], ['grupos', B.grupos, 1], ['partidos', B.partidos, 1], ['llaves', B.llaves, 1], ['todos', B.todos, 1], ['reglas', B.reglas, 1]]);
 }
 
 /* ---------- calendario ---------- */
