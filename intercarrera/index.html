@@ -210,6 +210,9 @@ html[data-theme=light] .hero .emblem{filter:drop-shadow(0 8px 14px rgba(20,35,59
 .gfull .tbl th:nth-child(2),.gfull .tbl td:nth-child(2){min-width:104px;padding-left:4px}
 .gfull .tbl td:last-child{font-size:15px}
 .tbl td:first-child,.tbl th:first-child{padding-left:8px}
+
+.goto{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.goto .gl{font:700 12px Oswald;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.goto{margin-top:10px}
 </style></head><body>
 <div class="wrap"><header class="top"><img src="../portada/logo-caa.png" alt="CAA ELI"><div><h1>Intercarreras <em>USM 2026</em></h1><small>Ingeniería Eléctrica · Centro de Alumnos</small></div><a class="back" href="../portada/">← Deportes CAA ELI</a><button class="back" id="theme" type="button" aria-label="Cambiar tema"></button></header>
 <nav class="tabs" id="tabs"></nav><main id="view"></main><div class="foot" id="foot"></div></div>
@@ -509,7 +512,9 @@ function vSport(id) {
   const B = {};
   B.grupos = `<h3>${BOLT}Grupos</h3>${groupsOf(sp, groupTable).map(b => `<div class="phl">${b.k === 'oro' ? 'Segunda fase · Grupos Oro' : 'Fase de grupos'}</div><div class="grid g3 stk gfull">${b.html}</div>`).join('')}
   <p class="mut sm" style="margin-top:6px">La fila dorada es ELI. El borde marcado a la izquierda indica a quiénes avanzaron de fase.</p>`;
-  B.sigue = `<h3>${BOLT}¿Cómo sigue?</h3><div class="card txt">${nextRound(sp)}</div>`;
+  B.sigue = `<h3>${BOLT}Modalidad y cómo sigue</h3><div class="card txt">${nextRound(sp)}</div>`;
+  const goto = [['grupos', 'Grupos'], ['jugados', 'Partidos de ELI'], ['viene', 'Lo que viene'], ...(cols ? [['llaves', 'Llaves']] : []), ['todos', 'Resultados'], ['reglas', 'Reglas']];
+  B.nav = `<div class="goto"><span class="gl">Ir a</span>${goto.map(([k, t]) => `<button type="button" class="chip" data-go="${k}">${t}</button>`).join('')}</div>`;
   B.jugados = `<h3>${BOLT}Partidos de ELI jugados</h3>${played.length ? played.slice().reverse().map(m => matchRow(m, id)).join('') : '<div class="card mut">ELI aún no juega en este deporte.</div>'}
 `;
   B.viene = `<h3>${BOLT}Lo que viene</h3>${upE.length ? '<div class="phl">ELI</div>' + upE.map(m => matchRow(m, id)).join('') : ''}${upO.length ? '<div class="phl">Resto del torneo</div>' + upO.map(m => matchRow(m, id)).join('') : ''}${up.length ? '' : '<div class="card mut">No quedan partidos por jugar en este deporte.</div>'}
@@ -518,7 +523,7 @@ function vSport(id) {
   B.llaves = `<details class="card dt"><summary>Llaves y eliminatorias</summary><div class="bracket">${cols}</div></details>`;
   B.todos = `<details class="card dt"><summary>Todos los resultados de ${D.name} (${all.length})</summary>${all.map(m => matchRow(m, id)).join('')}</details>`;
   B.reglas = `<details class="card dt"><summary>Reglas de ${D.name}</summary><ul class="rules">${D.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul><p class="mut sm" style="margin-top:8px">Puntos: victoria ${D.win}${D.draw ? ', empate ' + D.draw : ''}, derrota 0. Desempate (sistema olímpico): primero el resultado entre los empatados.</p></details>`;
-  return compose(id, [['hero', hero, 1], ['grupos', B.grupos, 1], ['sigue', B.sigue, 1], ['jugados', B.jugados, 2], ['viene', B.viene, 2], ['llaves', B.llaves, 1], ['todos', B.todos, 1], ['reglas', B.reglas, 1]]);
+  return compose(id, [['hero', hero, 1], ['sigue', B.sigue, 1], ['nav', B.nav, 1], ['grupos', B.grupos, 1], ['jugados', B.jugados, 2], ['viene', B.viene, 2], ['llaves', B.llaves, 1], ['todos', B.todos, 1], ['reglas', B.reglas, 1]]);
 }
 
 /* ---------- calendario ---------- */
@@ -783,6 +788,7 @@ function bindEdit() {
 function bind() {
   bindEdit();
   document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.tab = b.dataset.t; history.replaceState(null, '', '#' + S.tab); render(); window.scrollTo(0, 0); });
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const t = document.querySelector('.blk[data-b="' + b.dataset.go + '"]'); if (!t) return; const d = t.querySelector('details'); if (d) d.open = true; const y = t.getBoundingClientRect().top + window.scrollY - 14; window.scrollTo({ top: y, behavior: 'smooth' }); });
   document.querySelectorAll('[data-only]').forEach(b => b.onclick = () => { S.only = b.dataset.only === '1'; S.week = null; render(); });
   document.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { S.sport = b.dataset.sp; render(); });
     document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const ws = weeksOf(DB, S.only), k = ws.indexOf(S.week) + (+b.dataset.w); if (ws[k]) { S.week = ws[k]; render(); } });
