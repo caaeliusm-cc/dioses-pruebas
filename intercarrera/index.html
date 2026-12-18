@@ -509,6 +509,7 @@ const LK = 'inter_ly_' + ENV;
 let LY = { v: 0, tabs: {} }; try { const c = JSON.parse(lsGet(LK) || 'null'); if (c && c.tabs) LY = c; } catch (e) { }
 S.edit = false; S.ly = null;
 const isOwner = () => ME.rol === 'owner';
+const canOrg = () => ME.rol === 'owner' || ME.rol === 'org';
 const lyCfg = tab => ((S.edit && S.ly ? S.ly : LY).tabs || {})[tab] || {};
 function compose(tab, blocks) { /* blocks: [id, html, anchoPorDefecto 1|2] */
   const cfg = lyCfg(tab), ids = blocks.map(b => b[0]), o0 = (cfg.order || []), ord = [...o0.filter(i => ids.includes(i)), ...ids.filter(i => !o0.includes(i))];
@@ -599,7 +600,7 @@ function vInicio() {
   const c0 = window.CR[0];
   const big = `<div class="hcard"><div class="hc-t"><div class="kick">Crónicas de ELI</div>${c0 ? `<div class="kick2" id="hck">${esc(c0.k)} · ${c0.d}</div><h2 id="hch">${esc(c0.h)}</h2><div class="hcs ${c0.r}" id="hcs">${c0.sc}</div><p id="hcb">${esc(c0.b)}</p>
   <div class="hnav"><button type="button" class="arr" data-cn="-1">‹</button><div class="dots">${dots}</div><button type="button" class="arr" data-cn="1">›</button></div>` : '<h2>ELI en la <em>cancha</em></h2><p>Aquí aparecerán las crónicas a medida que ELI juegue.</p>'}
-  <div class="hbtn"><button type="button" class="btn" data-t="calendario">Ver calendario</button><button type="button" class="btn sec" data-t="difusion">Difusión</button></div></div>
+  <div class="hbtn"><button type="button" class="btn" data-t="calendario">Ver calendario</button>${canOrg() ? '<button type="button" class="btn sec" data-t="difusion">Difusión</button>' : ''}</div></div>
   <img class="fullemb hemb" src="../portada/intercarrera.png" alt="Escudo Intercarreras USM 2026" onload="trimImg(this)"></div>`;
   const top = `<section class="htop">${big}${side}</section>`;
   const all = cronicas();
@@ -933,8 +934,9 @@ function edBar() {
 function render() {
   if (!window._pm) { window._pm = 1; setTimeout(preMascots, 600); }
   const v = $('#view'); if (!v) return;
+  if (S.tab === 'difusion' && !canOrg() && (window._roleReady || !lsGet('tok'))) { S.tab = 'inicio'; try { history.replaceState(null, '', '#inicio'); } catch (e) { } }
   const f = TEAM_SPORTS.includes(S.tab) ? () => vSport(S.tab) : (S.tab === 'AT' || S.tab === 'NA') ? () => vInd(S.tab) : S.tab === 'AJ' ? vAjedrez : ({ inicio: vInicio, calendario: vCalendario, difusion: () => compose('difusion', [['flyers', vFlyers(), 1], ['actualizar', vAct(), 1]]) }[S.tab] || vInicio);
-  v.innerHTML = edBar() + f(); $('#tabs').innerHTML = TABS.map(([k, n]) => `<button class="tab ${S.tab === k ? 'on' : ''}" data-t="${k}">${n}</button>`).join('');
+  v.innerHTML = edBar() + f(); $('#tabs').innerHTML = TABS.filter(([k]) => k !== 'difusion' || canOrg()).map(([k, n]) => `<button class="tab ${S.tab === k ? 'on' : ''}" data-t="${k}">${n}</button>`).join('');
   $('#foot').innerHTML = '<b>Intercarreras ELI 2026</b><br>Creado por <b>Pedro Valenzuela</b> · Parte de la propiedad intelectual del Centro de Alumnos de Ingeniería Eléctrica (CAA ELI), UTFSM · 2026';
   bind();
 }
@@ -999,8 +1001,8 @@ function bind() {
 if (Q.get('_o')) ME.rol = 'owner';
 (async function init() {
   render();
-  const r = await api({ action: 'leer' });
-  if (r && r.ok) { ME = { rol: r.rol, email: r.email }; try { const ls = r.datos && r.datos.inter_layout; if (ls) { const o = JSON.parse(ls); if (o.v > LY.v) { LY = o; lsSet(LK, ls); } } } catch (e) { } try { const s = r.datos && r.datos.inter; if (s) { const o = JSON.parse(s); if (o.v > DB.v) { DB = o; lsSet(CK, s); } } } catch (e) { } render(); }
+  const r = await api({ action: 'leer' }); window._roleReady = true;
+  if (r && r.ok) { ME = { rol: r.rol, email: r.email }; try { const ls = r.datos && r.datos.inter_layout; if (ls) { const o = JSON.parse(ls); if (o.v > LY.v) { LY = o; lsSet(LK, ls); } } } catch (e) { } try { const s = r.datos && r.datos.inter; if (s) { const o = JSON.parse(s); if (o.v > DB.v) { DB = o; lsSet(CK, s); } } } catch (e) { } render(); } else if (S.tab === 'difusion') render();
 })();
 
 </script></body></html>
