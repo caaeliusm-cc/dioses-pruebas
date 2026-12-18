@@ -389,6 +389,13 @@ html[data-theme=dark] .dcard{background:#16283f}html[data-theme=dark] .dcard.eli
 .cd .dcard:has(.dh){display:block}
 .cdl.dense{gap:5px}.cdl.dense .dcard{padding:4px 8px}.cdl.dense .dt{font-size:16px}.cdl.dense .dv{font-size:13.5px}.cdl.dense .dm{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cdl.dense .dsc{font-size:17px}.cdl.dense .dr .pill{display:none}
 html[data-theme=dark] .cd .dm{color:#c9d6e4}html[data-theme=dark] .cd .dcard .dt{color:#e5b94a}
+.stag{display:none;text-decoration:none;font:700 9px Oswald;letter-spacing:.5px;color:#fff;background:var(--c);border-radius:3px;padding:0 4px;margin-right:5px;vertical-align:2px}
+.cdl.dense .dm{display:block}
+.cdl.ultra{gap:4px}.cdl.ultra .dcard{padding:3px 8px}.cdl.ultra .dm{display:none}.cdl.ultra .stag{display:inline-block}.cdl.ultra .dt{font-size:15px}.cdl.ultra .dv{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cdl.ultra .dsc{font-size:16px}
+.cal2{min-height:430px}
+@media(max-height:760px) and (min-width:901px){.cdh small{display:none}.cdh{padding-bottom:4px;margin-bottom:8px}.cdh h3{font-size:22px}.cd{padding:12px}}
+.cc .more{position:absolute;top:3px;right:5px;font:700 11px Oswald;letter-spacing:.5px;color:#8a6409;background:#fff3cf;border-radius:999px;padding:0 7px}
+html[data-theme=dark] .cc .more{background:#4a3a0e;color:#e5b94a}
 </style></head><body>
 <div class="wrap"><header class="top"><img src="../portada/logo-caa.png" alt="CAA ELI"><div><h1>Intercarreras <em>USM 2026</em></h1><small>Ingeniería Eléctrica · Centro de Alumnos</small></div><a class="back" href="../portada/">← Deportes CAA ELI</a><button class="back" id="theme" type="button" aria-label="Cambiar tema"></button></header>
 <nav class="tabs" id="tabs"></nav><main id="view"></main><div class="foot" id="foot"></div></div>
@@ -773,19 +780,22 @@ function calCard(e) {
   const c = SPORT[e.sid].color;
   if (e.k === 'i') { const pr = prueb(e.ev); return `<div class="dcard" style="--c:${c}"><div class="dh"><b>${e.h}</b><span>${SPORT[e.sid].name} · ${pr.length} pruebas</span></div><div class="dw">${esc(e.ev[0].r)} · ${e.ev[0].h} a ${e.ev[e.ev.length - 1].h} hrs</div><ul class="dpr">${pr.map(x => `<li><b>${x.h}</b> ${esc(x.p)}${x.c ? ` <small>${esc(x.c)}</small>` : ''}</li>`).join('')}</ul></div>`; }
   const m = e.m, i = info(m), res = i.played ? `<span class="dsc">${scoreOf(m)}</span>${resBadge(m)}` : stPill(m, sp0(e.sid));
-  return `<div class="dcard ${e.eli ? 'eli' : ''}" style="--c:${c}"><div class="dt">${m.h || '—'}</div><div class="db"><div class="dv">${teamHtml(m.a, i.played)} <b>vs</b> ${teamHtml(m.b, i.played)}</div><div class="dm">${SPORT[e.sid].name} · ${esc(pname(m))}${esc(grp(m))} · ${esc(m.r)}</div></div><div class="dr">${res}</div></div>`;
+  return `<div class="dcard ${e.eli ? 'eli' : ''}" style="--c:${c}"><div class="dt">${m.h || '—'}</div><div class="db"><div class="dv"><u class="stag">${e.sid}</u>${teamHtml(m.a, i.played)} <b>vs</b> ${teamHtml(m.b, i.played)}</div><div class="dm">${SPORT[e.sid].name} · ${esc(pname(m))}${esc(grp(m))} · ${esc(m.r)}</div></div><div class="dr">${res}</div></div>`;
 }
+function fitCells() { if (window.innerWidth <= 900) return; document.querySelectorAll('.cc.has').forEach(c => { const cl = c.querySelector('.cl'); if (!cl) return; const ps = [...cl.querySelectorAll('.cev')]; ps.forEach(p => p.style.display = ''); const o = c.querySelector('.more'); if (o) o.remove(); if (!ps.length) return; const ph = ps[0].offsetHeight || 18, gap = 2, avail = c.clientHeight - cl.offsetTop - 3, fit = Math.floor((avail + gap) / (ph + gap)); if (fit >= ps.length) return; const k = Math.max(1, fit); ps.slice(k).forEach(p => p.style.display = 'none'); const m = document.createElement('span'); m.className = 'more'; m.textContent = '+' + (ps.length - k) + ' más'; c.appendChild(m); }); }
+function fitDetail() { const dl = document.querySelector('.cdl'); if (!dl) return; dl.classList.remove('dense', 'ultra'); if (window.innerWidth <= 900) return; for (const c of ['dense', 'ultra']) { if (dl.scrollHeight <= dl.clientHeight + 1) break; dl.classList.add(c); } }
+window.addEventListener('resize', () => { clearTimeout(window._fd); window._fd = setTimeout(() => { fitCells(); fitDetail(); }, 120); });
 function vCalendario() {
   const months = calMonths(); if (!months.length) return '<p class="mut">No hay partidos para mostrar.</p>';
   if (!S.cm || !months.includes(S.cm)) { const t = TODAY.slice(0, 7); S.cm = months.includes(t) ? t : (months.find(x => x > t) || months[months.length - 1]); }
   const all = calEvents(), [Y, M] = S.cm.split('-').map(Number), off = new Date(Date.UTC(Y, M - 1, 1)).getUTCDay(), dim = new Date(Date.UTC(Y, M, 0)).getUTCDate(), rows = Math.ceil((off + dim) / 7), dk = d => S.cm + '-' + String(d).padStart(2, '0');
   const by = {}; all.forEach(e => { if (e.f.slice(0, 7) === S.cm) (by[e.f] = by[e.f] || []).push(e); });
   const con = Object.keys(by).sort(); if (!S.cd || S.cd.slice(0, 7) !== S.cm) S.cd = con.find(f => f >= TODAY) || con[con.length - 1] || dk(1);
-  const nShow = rows >= 6 ? 2 : 3; let cells = '';
+  let cells = '';
   for (let c = 0; c < rows * 7; c++) {
     const d = c - off + 1; if (d < 1 || d > dim) { cells += '<div class="cc out"></div>'; continue; }
-    const f = dk(d), ev = by[f] || [], more = ev.length - nShow;
-    cells += `<div class="cc ${f === S.cd ? 'sel' : ''} ${f === TODAY ? 'hoy' : ''} ${ev.length ? 'has' : ''}" data-cd="${f}" tabindex="0" role="button" aria-label="${d} de ${MESES_L[M - 1]}${ev.length ? ', ' + ev.length + ' eventos' : ''}"><span class="dn">${d}</span><div class="cl">${ev.slice(0, nShow).map(calPill).join('')}${more > 0 ? `<span class="more">+${more} más</span>` : ''}</div><div class="dots">${ev.slice(0, 8).map(e => `<i class="${e.eli ? 'eli' : ''}" style="background:${SPORT[e.sid].color}"></i>`).join('')}</div></div>`;
+    const f = dk(d), ev = by[f] || [];
+    cells += `<div class="cc ${f === S.cd ? 'sel' : ''} ${f === TODAY ? 'hoy' : ''} ${ev.length ? 'has' : ''}" data-cd="${f}" tabindex="0" role="button" aria-label="${d} de ${MESES_L[M - 1]}${ev.length ? ', ' + ev.length + ' eventos' : ''}"><span class="dn">${d}</span><div class="cl">${ev.map(calPill).join('')}</div><div class="dots">${ev.slice(0, 8).map(e => `<i class="${e.eli ? 'eli' : ''}" style="background:${SPORT[e.sid].color}"></i>`).join('')}</div></div>`;
   }
   const sel = by[S.cd] || [], dd = pd(S.cd), k = months.indexOf(S.cm);
   return `<div class="cal2">
@@ -793,7 +803,7 @@ function vCalendario() {
     <div class="cmf"><button class="chip ${!S.only ? 'on' : ''}" data-only="0">Todos</button><button class="chip ${S.only ? 'on' : ''}" data-only="1">Solo ELI</button><select id="csp" aria-label="Deporte"><option value="ALL">Todos los deportes</option>${Object.keys(SPORT).map(id => `<option value="${id}" ${S.sport === id ? 'selected' : ''}>${SPORT[id].name}</option>`).join('')}</select></div></div>
     <div class="cg" style="grid-template-rows:auto repeat(${rows},minmax(0,1fr))">${['DOM', 'LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB'].map(x => `<div class="cw">${x}</div>`).join('')}${cells}</div></section>
   <aside class="cd"><div class="cdh"><small>Detalle del día</small><h3>${DIAS_L[dd.getUTCDay()]} ${dd.getUTCDate()} ${MESES[dd.getUTCMonth()]}.</h3><span class="mut sm">${sel.length ? sel.length + (sel.length === 1 ? ' evento' : ' eventos') : 'Sin eventos'}</span></div>
-    <div class="cdl ${sel.length > 4 ? 'dense' : ''}">${sel.map(calCard).join('') || '<div class="mut sm" style="padding:6px 2px">No hay eventos este día con el filtro actual.</div>'}</div></aside></div>`;
+    <div class="cdl">${sel.map(calCard).join('') || '<div class="mut sm" style="padding:6px 2px">No hay eventos este día con el filtro actual.</div>'}</div></aside></div>`;
 }
 
 /* ---------- flyers ---------- */
@@ -1049,6 +1059,7 @@ function bind() {
   document.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { S.sport = b.dataset.sp; render(); });
   document.querySelectorAll('[data-cm]').forEach(b => b.onclick = () => { const ms = calMonths(), k = ms.indexOf(S.cm) + (+b.dataset.cm); if (ms[k]) { S.cm = ms[k]; S.cd = null; render(); } });
   document.querySelectorAll('.cc[data-cd]').forEach(c => { c.onclick = () => { S.cd = c.dataset.cd; render(); }; c.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); S.cd = c.dataset.cd; render(); } }; });
+  fitCells(); fitDetail();
   const csp = $('#csp'); if (csp) csp.onchange = () => { S.sport = csp.value; render(); };
     document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const ws = weeksOf(DB, S.only), k = ws.indexOf(S.week) + (+b.dataset.w); if (ws[k]) { S.week = ws[k]; render(); } });
   if (S.tab === 'difusion' && $('#fly')) {
