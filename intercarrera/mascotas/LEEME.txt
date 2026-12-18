@@ -1,0 +1,1 @@
+Carpeta de mascotas. Sube aqui las imagenes PNG con estos nombres: BM.png, BB.png, FS.png, VB.png, AT.png, NA.png, AJ.png
