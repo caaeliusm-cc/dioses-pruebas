@@ -327,9 +327,22 @@
     return `${jump}${grp('A')}${grp('B')}${ko.length ? `<section class="fgroup" id="f-KO"><h2 class="gh">Fase eliminatoria</h2><div class="tiles">${ko.map(matchTile).join('')}</div></section>` : ''}`;
   }
 
+  const TEAM_BG = {
+    'BLACKOUT': 'linear-gradient(180deg,#14351c 0%,#0b0b0b 55%,#2e9b4f 100%)',
+    'ROMPETELITAS': 'linear-gradient(90deg,#f2f2f2 -40%,#1b1b1b 45%,#050505 100%)',
+    'BOKASEKA': 'linear-gradient(90deg,#1a4a80,#2f7cc0)',
+    'BASTARDBLENCE': 'linear-gradient(90deg,#0a0a0a 0%,#1a1a1a 45%,#a30000 100%)',
+    'FC ROMPEANODOS': 'linear-gradient(90deg,#1c1208 0%,#6b4a1e 55%,#f5e400 100%)',
+    '3,14CHULONES': 'linear-gradient(90deg,#16110a 0%,#7a5d10 55%,#d9a514 100%)',
+    'DC MILAN': 'linear-gradient(180deg,#e8140c,#ff3a2a 50%,#c90e08)',
+    'SAN MARINO': 'linear-gradient(90deg,#4d8fd0,#9ccbf0)',
+    'PELACABLES FC': 'linear-gradient(90deg,#0b3560 0%,#1f6fb0 55%,#a9d3f2 100%)'
+  };
   function vEquipos() {
-    return `<div class="teams">${Object.keys(D.teams).sort().map(t => { const r = E.standings(S.matches, D.teams, D.teams[t]).find(x => x.equipo === t); const c = D.colors[t] || []; return `<a class="tcard" href="${teamHref(t)}"><div style="display:flex;gap:10px;align-items:center">${lg(t, 'm')}<div class="nm">${esc(t)}</div></div><small>${gtxt(D.teams[t])} · ${r.pos}° · ${r.pts} pts</small>${c.length ? `<div class="chips">${c.map(x => `<span class="chip" style="background:${x}"></span>`).join('')}</div>` : ''}</a>`; }).join('')}</div>`;
+    const bg = t => { if (TEAM_BG[t]) return TEAM_BG[t]; const c = D.colors[t] || []; return c.length > 1 ? `linear-gradient(90deg,${c.join(',')})` : (c[0] || '#1f3a5f'); };
+    return `<div class="teams tm2">${Object.keys(D.teams).sort().map(t => { const r = E.standings(S.matches, D.teams, D.teams[t]).find(x => x.equipo === t); return `<a class="tcard tc2" href="${teamHref(t)}" style="background:${bg(t)}">${lg(t, 'xl')}<div class="tx"><div class="nm">${esc(t)}</div><small>${gtxt(D.teams[t])} · ${r.pos}.º · ${r.pts} pts</small></div></a>`; }).join('')}</div>`;
   }
+
 
   function vEquipo(t) {
     const g = D.teams[t], r = E.standings(S.matches, D.teams, g).find(x => x.equipo === t);
