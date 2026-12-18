@@ -320,9 +320,11 @@
       ${m.arbitro ? `<p class="mvmeta">Árbitro: ${esc(m.arbitro)}</p>` : ''}</a>`;
   }
   function vFixture() {
-    const grp = g => { const ms = S.matches.filter(m => m.grupo === g).sort((a, b) => (a.fecha || '9').localeCompare(b.fecha || '9')); return `<section class="fgroup"><h2 class="gh">Grupo ${g}</h2><div class="tiles">${ms.map(matchTile).join('') || emp('Sin partidos todavía.')}</div></section>`; };
+    const grp = g => { const ms = S.matches.filter(m => m.grupo === g).sort((a, b) => (a.fecha || '9').localeCompare(b.fecha || '9')); return `<section class="fgroup" id="f-${g}"><h2 class="gh">Grupo ${g}</h2><div class="tiles">${ms.map(matchTile).join('') || emp('Sin partidos todavía.')}</div></section>`; };
     const ko = S.matches.filter(m => m.grupo === 'KO').sort((a, b) => (a.fecha || '9').localeCompare(b.fecha || '9'));
-    return `${grp('A')}${grp('B')}${ko.length ? `<section class="fgroup"><h2 class="gh">Fase eliminatoria</h2><div class="tiles">${ko.map(matchTile).join('')}</div></section>` : ''}`;
+    const jb = (id, t) => `<button type="button" class="jchip" onclick="var e=document.getElementById('${id}');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">${t}</button>`;
+    const jump = `<nav class="jump" aria-label="Ir a"><span class="jl">Ir a</span>${jb('f-A', 'Grupo A')}${jb('f-B', 'Grupo B')}${ko.length ? jb('f-KO', 'Fase eliminatoria') : ''}</nav>`;
+    return `${jump}${grp('A')}${grp('B')}${ko.length ? `<section class="fgroup" id="f-KO"><h2 class="gh">Fase eliminatoria</h2><div class="tiles">${ko.map(matchTile).join('')}</div></section>` : ''}`;
   }
 
   function vEquipos() {
