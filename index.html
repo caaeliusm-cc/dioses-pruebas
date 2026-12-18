@@ -597,6 +597,8 @@ table.ft td{font-size:16px;padding:8px 4px}table.ft td.pts{font-size:22px}table.
 /* ===== calendario: 3/4 calendario + 1/4 detalle, sin scroll ===== */
 .bgrid[data-page=calendario]{align-items:stretch;grid-template-rows:minmax(0,1fr);gap:14px;height:calc(100vh - 260px);min-height:430px}
 .bgrid[data-page=calendario]>.blk{min-height:0;min-width:0}
+.bgrid[data-page=calendario].hasbar{grid-template-rows:auto minmax(0,1fr)}
+.bgrid[data-page=calendario].hasbar>.blk:first-child{height:auto!important}
 .panel.c34,.panel.c14{display:flex;flex-direction:column;min-height:0;min-width:0}
 .cal-h2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line)}
 .cal-h2 .cmt{display:flex;align-items:center;gap:10px}.cal-h2 .cmt h3{font:600 clamp(22px,2.6vw,30px) var(--font-d);letter-spacing:.08em;text-transform:uppercase;min-width:9ch;text-align:center}
@@ -630,6 +632,6 @@ table.ft td{font-size:16px;padding:8px 4px}table.ft td.pts{font-size:22px}table.
 <script src="data.js?v=20261207i"></script>
 <script src="assets.js?v=20261207i"></script>
 <script src="engine.js?v=20261207i"></script>
-<script src="app.js?v=20261218b"></script>
+<script src="app.js?v=20261218c"></script>
 </body>
 </html>
