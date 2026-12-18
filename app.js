@@ -35,6 +35,7 @@
   const PULLP = pull().then(ok => { if (ok) rawSet('lastpull', String(Date.now())); return ok; });
   if (!HAD) await Promise.race([PULLP, new Promise(res => setTimeout(res, 3500))]);
   const E = Engine, D = DATA;
+  const HIST = !!(D.edicion && D.edicion.hist), ph = m => m.fase || ('Grupo ' + m.grupo);
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -63,6 +64,7 @@
     applyExtra();
   }
   function loadReal() {
+    if (HIST) { S.matches = JSON.parse(JSON.stringify(D.matches)); S.players = JSON.parse(JSON.stringify(D.players)); Object.keys(D.teams).forEach(t => S.players[t] = S.players[t] || []); return; }
     loadBase();
     const ga = store.get('groupsApplied', null); if (ga) Object.entries(ga).forEach(([t, g]) => { if (D.teams[t] !== undefined) D.teams[t] = g; });
     const sv = store.get('sched', null); if (sv) S.matches = sv;
@@ -119,7 +121,7 @@
   S.user = SRV.email || null; applyPron();
   const roleOf = e => (e && e === S.user) ? S.role : null;
   const isUsm = e => /@([a-z0-9-]+\.)*usm\.cl$/i.test(e || '');
-  const can = p => { const r = S.user && roleOf(S.user); return !!(r && PERMS[r] && PERMS[r].includes(p)); };
+  const can = p => { if (HIST && (p === 'mesa' || p === 'encuentros')) return false; const r = S.user && roleOf(S.user); return !!(r && PERMS[r] && PERMS[r].includes(p)); };
   const TABS_PUB = [['inicio', 'Inicio'], ['tablas', 'Tablas'], ['goleadores', 'Goleadores'], ['fixture', 'Partidos'], ['calendario', 'Calendario'], ['oraculo', 'Oráculo'], ['cruces', 'Eliminatorias'], ['equipos', 'Equipos'], ['bases', 'Bases']];
   let look = store.get('look', {}), lookImg = store.get('lookImg', {});
   const TABS_STAFF = [['mesa', 'Modo mesa', 'mesa'], ['difusion', 'Difusión', 'difusion'], ['inscripciones', 'Inscripciones', 'inscripciones'], ['accesos', 'Accesos', 'accesos']];
@@ -153,7 +155,7 @@
     const live = E.isLive(m), done = E.isPlayed(m);
     const sc = live || done ? `<div class="score">${a ?? 0} - ${b ?? 0}</div>` : `<div class="score pend">${m.estado === 'por reprogramar' ? 'Por reprogramar' : 'vs'}</div>`;
     return `<a class="match" href="#partido-${m.id}" style="text-decoration:none;color:inherit"><div class="t r">${esc(m.local)}${lg(m.local, 's')}</div>${sc}<div class="t">${lg(m.visita, 's')}${esc(m.visita)}</div>
-      <div class="meta"><span>Grupo ${m.grupo}</span><span>${fdate(m.fecha)}${m.bloque ? ' · ' + m.bloque + ' h' : ''}</span>${m.arbitro ? `<span>Árbitro: ${esc(m.arbitro)}</span>` : ''}${live ? `<span class="tag live ltag">${liveTxt(m)}</span>` : done ? '<span class="tag ok">Final</span>' : m.estado === 'por reprogramar' ? '<span class="tag warn">Pendiente</span>' : ''}</div></a>`;
+      <div class="meta"><span>${ph(m)}</span><span>${fdate(m.fecha)}${m.bloque ? ' · ' + m.bloque + ' h' : ''}</span>${m.arbitro ? `<span>Árbitro: ${esc(m.arbitro)}</span>` : ''}${live ? `<span class="tag live ltag">${liveTxt(m)}</span>` : done ? '<span class="tag ok">Final</span>' : m.estado === 'por reprogramar' ? '<span class="tag warn">Pendiente</span>' : ''}</div></a>`;
   }
 
   function feedList() {
@@ -172,7 +174,7 @@
   function stripCard(m) {
     const [a, b] = E.goalsOf(m), live = E.isLive(m), done = E.isPlayed(m), sc = x => live || done ? `<span class="s">${x ?? 0}</span>` : '';
     const top = live ? `<span class="tag live">En vivo ${m.minuto || ''}'</span>` : done ? 'Final' : m.estado === 'por reprogramar' ? '<span class="tag warn">Pendiente</span>' : fdate(m.fecha);
-    return `<a class="mc" href="#partido-${m.id}"><div class="mt2"><span>${top}</span><span>Grupo ${m.grupo}</span></div>
+    return `<a class="mc" href="#partido-${m.id}"><div class="mt2"><span>${top}</span><span>${ph(m)}</span></div>
       <div class="r">${lg(m.local, 's')}<span class="n">${esc(m.local)}</span>${sc(a)}</div><div class="r">${lg(m.visita, 's')}<span class="n">${esc(m.visita)}</span>${sc(b)}</div>
       <div class="ft">${live || done ? fdate(m.fecha) : (hora(m) ? hora(m) + ' h' : 'Por definir')}</div></a>`;
   }
@@ -295,13 +297,13 @@
     const tag = live ? `<span class="tag live ltag">${liveTxt(m)}</span>` : done ? '<span class="tag ok">Final</span>' : '<span class="tag">Por jugar</span>';
     const gb = arr => `<div class="gbox"><div class="gt">Goles</div>${arr.length ? arr.map(([n, k]) => `<div class="gr"><span>${esc(n)}</span><i>${k}</i></div>`).join('') : '<div class="gr none">Sin goles</div>'}</div>`;
     const ic = e => e.tipo === 'gol' ? '⚽' : e.tipo === 'autogol' ? '⚽ (autogol)' : e.tipo === 'amarilla' ? '<span class="card-y"></span>' : '<span class="card-r"></span>';
-    const evs = (m.eventos || []).slice().sort((x, y) => y.min - x.min);
+    const evs = (m.eventos || []).slice().sort((x, y) => (y.min || 0) - (x.min || 0));
     const mid = show ? `<div class="sc">${a ?? 0} - ${b ?? 0}</div><span class="fin ${live ? 'lv' : ''}">${live ? 'EN VIVO' : 'FINAL'}</span>` : `<div class="vsb">VS</div><div class="when">${m.fecha ? esc(flong(m.fecha)) : 'Fecha por definir'}${hora(m) ? `<b>${hora(m)} H</b>` : ''}</div>`;
-    return `<section class="panel mv"><div class="panel-h"><span>${label || 'Grupo ' + m.grupo}</span>${tag}</div><div class="body">
+    return `<section class="panel mv"><div class="panel-h"><span>${label || ph(m)}</span>${tag}</div><div class="body">
       <div class="mvgrid"><div class="side">${lg(m.local, 'xl')}<h3>${esc(m.local)}</h3>${show ? gb(L[0]) : ''}</div><div class="mid">${mid}</div><div class="side">${lg(m.visita, 'xl')}<h3>${esc(m.visita)}</h3>${show ? gb(L[1]) : ''}</div></div>
-      <p class="mvmeta">Grupo ${m.grupo}${m.fecha ? ' · ' + fdate(m.fecha) : ''}${m.bloque ? ' · ' + m.bloque + ' h' : ''}${m.arbitro ? ' · Árbitro: ' + esc(m.arbitro) : ''} · ${esc(D.cancha)}</p>
+      <p class="mvmeta">${ph(m)}${m.fecha ? ' · ' + fdate(m.fecha) : ''}${m.bloque ? ' · ' + m.bloque + ' h' : ''}${m.arbitro ? ' · Árbitro: ' + esc(m.arbitro) : ''} · ${esc(D.cancha)}</p>
       ${follow && live ? `<div style="text-align:center;margin-top:12px"><button class="btn ${S.following[m.id] ? '' : 'live'}" id="follow" type="button" aria-pressed="${!!S.following[m.id]}">${S.following[m.id] ? '🔔 Siguiendo este partido' : 'Seguir partido'}</button><p class="note">Al seguirlo recibirás un aviso por cada gol y tarjeta. En este prototipo todavía no se envían avisos reales.</p></div>` : ''}
-      ${evs.length ? `<ul class="timeline">${evs.map(e => `<li><span class="mn">${e.min}'</span><span>${ic(e)}</span><span><b>${esc(e.jugador || 'Jugador sin identificar')}</b> <span class="note">${esc(e.equipo)}</span></span></li>`).join('')}</ul>` : ''}</div></section>`;
+      ${evs.length ? `<ul class="timeline">${evs.map(e => `<li><span class="mn">${e.min != null ? e.min + "'" : '·'}</span><span>${ic(e)}</span><span><b>${esc(e.jugador || 'Jugador sin identificar')}</b> <span class="note">${esc(e.equipo)}</span></span></li>`).join('')}</ul>` : ''}</div></section>`;
   }
   const vTablas = () => `<div class="grid eq">${['A', 'B'].map(g => pnl('Grupo ' + g, `${standingsTable(g)}${legend}`)).join('')}</div><p class="note">Desempate según las bases: puntos, diferencia de goles, tarjetas amarillas y tarjetas rojas (menos es mejor).</p><p><a class="btn" href="#cruces" style="text-decoration:none">Ver cruces de eliminatoria</a></p>`;
   const vGoleadores = () => pnl('Tabla de goleadores', scorersCards());
@@ -311,13 +313,14 @@
     const tag = live ? `<span class="tag live ltag">${liveTxt(m)}</span>` : done ? '<span class="tag ok">Final</span>' : m.estado === 'por reprogramar' ? '<span class="tag warn">Por reprogramar</span>' : '<span class="tag">Por jugar</span>';
     const gb = arr => `<div class="gbox"><div class="gt">Goles</div>${arr.length ? arr.map(([n, k]) => `<div class="gr"><span>${esc(n)}</span><i>${k}</i></div>`).join('') : '<div class="gr none">Sin goles</div>'}</div>`;
     const mid = show ? `<div class="sc">${a ?? 0} - ${b ?? 0}</div><span class="fin ${live ? 'lv' : ''}">${live ? 'EN VIVO' : 'FINAL'}</span>` : `<div class="vsb">VS</div><div class="when">${m.fecha ? esc(flong(m.fecha)) : 'Fecha por definir'}${hora(m) ? `<b>${hora(m)} H</b>` : ''}</div>`;
-    return `<a class="tile mv" href="#partido-${m.id}"><div class="tt"><span>Grupo ${m.grupo}${show && m.fecha ? ' · ' + esc(fdate(m.fecha)) : ''}</span>${tag}</div>
+    return `<a class="tile mv" href="#partido-${m.id}"><div class="tt"><span>${ph(m)}${show && m.fecha ? ' · ' + esc(fdate(m.fecha)) : ''}</span>${tag}</div>
       <div class="mvgrid"><div class="side">${lg(m.local, 'xl')}<h3>${esc(m.local)}</h3>${show ? gb(L[0]) : ''}</div><div class="mid">${mid}</div><div class="side">${lg(m.visita, 'xl')}<h3>${esc(m.visita)}</h3>${show ? gb(L[1]) : ''}</div></div>
       ${m.arbitro ? `<p class="mvmeta">Árbitro: ${esc(m.arbitro)}</p>` : ''}</a>`;
   }
   function vFixture() {
     const grp = g => { const ms = S.matches.filter(m => m.grupo === g).sort((a, b) => (a.fecha || '9').localeCompare(b.fecha || '9')); return `<section class="fgroup"><h2 class="gh">Grupo ${g}</h2><div class="tiles">${ms.map(matchTile).join('') || emp('Sin partidos todavía.')}</div></section>`; };
-    return `${grp('A')}${grp('B')}`;
+    const ko = S.matches.filter(m => m.grupo === 'KO').sort((a, b) => (a.fecha || '9').localeCompare(b.fecha || '9'));
+    return `${grp('A')}${grp('B')}${ko.length ? `<section class="fgroup"><h2 class="gh">Fase eliminatoria</h2><div class="tiles">${ko.map(matchTile).join('')}</div></section>` : ''}`;
   }
 
   function vEquipos() {
@@ -512,15 +515,15 @@
     const day = c => {
       if (!c.inM) return '<div class="day out"></div>';
       const ds = `${ym}-${pad2(c.dn)}`, evs = S.matches.filter(m => m.fecha === ds).sort(byTime);
-      return `<div class="day ${sel === ds ? 'sel' : ''} ${ds === todayS ? 'today' : ''}" data-day="${ds}" tabindex="0" role="button" aria-label="${c.dn} de ${MESES_L[Mo - 1]}${evs.length ? ', ' + evs.length + ' partidos' : ''}"><span class="dn">${c.dn}</span><div class="evl">${evs.map(m => `<button class="ev g${m.grupo} ${E.isLive(m) ? 'lv' : ''} ${E.isPlayed(m) ? 'pd' : ''}" type="button" data-ev="${m.id}" title="${esc(m.local)} vs ${esc(m.visita)}">${lg(m.local, 'xs')}${lg(m.visita, 'xs')}<span class="hr">${hora(m) || ''}</span></button>`).join('')}</div><div class="ddots">${evs.map(m => `<i class="g${m.grupo}"></i>`).join('')}</div></div>`;
+      return `<div class="day ${sel === ds ? 'sel' : ''} ${ds === todayS ? 'today' : ''}" data-day="${ds}" tabindex="0" role="button" aria-label="${c.dn} de ${MESES_L[Mo - 1]}${evs.length ? ', ' + evs.length + ' partidos' : ''}"><span class="dn">${c.dn}</span><div class="evl">${evs.map(m => `<button class="ev g${m.grupo} ${E.isLive(m) ? 'lv' : ''} ${E.isPlayed(m) ? 'pd' : ''}" type="button" data-ev="${m.id}" title="${esc(m.local)} vs ${esc(m.visita)}">${lg(m.local, 'xs')}${lg(m.visita, 'xs')}<span class="hr">${E.isPlayed(m) ? E.goalsOf(m).join(' - ') : (hora(m) || '')}</span></button>`).join('')}</div><div class="ddots">${evs.map(m => `<i class="g${m.grupo}"></i>`).join('')}</div></div>`;
     };
     const dk = m => { const [a, b] = E.goalsOf(m), live = E.isLive(m), done = E.isPlayed(m), hr = hora(m), st = live ? liveTxt(m) : done ? 'Final' : m.estado === 'por reprogramar' ? 'Por reprogramar' : (m.bloque ? 'Bloque ' + m.bloque : 'Por definir');
-      return `<a class="dk g${m.grupo} ${live ? 'lv' : ''} ${done ? 'pd' : ''}" href="#partido-${m.id}"><div class="dkh"><b>${hr || '—'}</b><span>Grupo ${m.grupo} · ${st}</span></div><div class="dkr">${lg(m.local, 's')}<span>${esc(m.local)}</span><i>${live || done ? (a ?? 0) : ''}</i></div><div class="dkr">${lg(m.visita, 's')}<span>${esc(m.visita)}</span><i>${live || done ? (b ?? 0) : ''}</i></div>${m.arbitro ? `<small class="dka">Árbitro: ${esc(m.arbitro)}</small>` : ''}</a>`; };
+      return `<a class="dk g${m.grupo} ${live ? 'lv' : ''} ${done ? 'pd' : ''}" href="#partido-${m.id}"><div class="dkh"><b>${hr || '—'}</b><span>${ph(m)} · ${st}</span></div><div class="dkr">${lg(m.local, 's')}<span>${esc(m.local)}</span><i>${live || done ? (a ?? 0) : ''}</i></div><div class="dkr">${lg(m.visita, 's')}<span>${esc(m.visita)}</span><i>${live || done ? (b ?? 0) : ''}</i></div>${m.arbitro ? `<small class="dka">Árbitro: ${esc(m.arbitro)}</small>` : ''}</a>`; };
     const row = m => ed ? editRow(m, teams) : dk(m);
     const list = sel === 'pend' ? pend : S.matches.filter(m => m.fecha === sel).sort(byTime);
     const title = sel === 'pend' ? 'Por reprogramar' : fdate(sel), cnt = list.length ? `${list.length} ${sel === 'pend' ? 'pendiente' : 'partido'}${list.length === 1 ? '' : 's'}${sel === 'pend' ? '' : ''}` : '';
     return `${ed ? modeBar() : ''}<div class="enc2" id="enc2"><section class="panel c34" data-span="9"><h3 class="vh">Calendario</h3><div class="cal-h2"><div class="cmt"><button type="button" data-cal="-1" aria-label="Mes anterior">◀</button><h3>${MESES_L[Mo - 1]} ${Y}</h3><button type="button" data-cal="1" aria-label="Mes siguiente">▶</button></div>
-      <div class="cleg"><span><i style="background:var(--bar)"></i>Grupo A</span><span><i style="background:var(--accent)"></i>Grupo B</span><span><i style="background:var(--live)"></i>En vivo</span>${pend.length ? `<button type="button" class="pchip ${sel === 'pend' ? 'on' : ''}" data-pend="1">Por reprogramar (${pend.length})</button>` : ''}</div></div>
+      <div class="cleg"><span><i style="background:var(--bar)"></i>Grupo A</span><span><i style="background:var(--accent)"></i>Grupo B</span><span><i style="background:var(--gold)"></i>Eliminatoria</span><span><i style="background:var(--live)"></i>En vivo</span>${pend.length ? `<button type="button" class="pchip ${sel === 'pend' ? 'on' : ''}" data-pend="1">Por reprogramar (${pend.length})</button>` : ''}</div></div>
       <div class="dcal" style="grid-template-rows:auto repeat(${rows},minmax(0,1fr))">${['LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB', 'DOM'].map(d => `<div class="wd">${d}</div>`).join('')}${cells.map(day).join('')}</div></section>
       <section class="panel c14" data-span="3"><h3 class="vh">Detalle del día</h3><div class="panel-h"><span>${title}</span>${cnt ? `<small class="pcnt">${cnt}</small>` : ''}</div><div class="body dkl">
       ${ed ? '<p class="note" style="margin:4px 0 6px">Puedes cambiar fecha, bloque y árbitro. Lo que guardes lo ve todo el mundo.</p>' : ''}
@@ -945,7 +948,7 @@
     const nombre = (t, k) => { const p = gp(t).find(x => x[k]); return p ? p.nombre : ''; };
     const tabla = t => `<div><div class="tn">${esc(t)}</div><table><colgroup><col style="width:9%"><col style="width:31%"><col style="width:17%"><col style="width:16%"><col style="width:9%"><col style="width:9%"><col style="width:9%"></colgroup><thead><tr><th>N° CAM.</th><th>NOMBRE Y APELLIDO</th><th>ROL USM</th><th>FIRMA</th><th>T. AMAR.</th><th>T. ROJA</th><th>GOLES</th></tr></thead><tbody>${Array.from({ length: 11 }, (_, i) => `<tr><td></td><td>${esc(gp(t)[i] ? gp(t)[i].nombre : '')}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join('')}</tbody></table></div>`;
     const row = (k, v) => `<div class="r"><span>${k}</span><span class="v">${esc(v || '')}</span></div>`;
-    const ident = `${esc(m.local)} vs ${esc(m.visita)} · Grupo ${m.grupo}${m.fecha ? ' · ' + flong(m.fecha) : ''}`;
+    const ident = `${esc(m.local)} vs ${esc(m.visita)} · ${ph(m)}${m.fecha ? ' · ' + flong(m.fecha) : ''}`;
     return `<div class="sheet"><div class="dl"></div><div class="ptitle">${BALL}<span>CAMPEONATO DIOSES DEL OLIMPO 2026</span>${BALL}</div><div class="dl"></div>
       <div class="pband">PLANILLA DE PARTIDO</div>
       <div class="pinfo"><img src="${ASSETS.caa}" alt="Logo del Centro de Alumnos"><div class="blk">${row('FECHA:', m.fecha ? flong(m.fecha) : '')}${row('JORNADA:', '')}</div><div class="blk">${row('HORA:', hora(m))}${row('ÁRBITRO:', m.arbitro)}</div><div class="blk">${row('CANCHA:', D.cancha)}${row('ASIST. 1:', '')}${row('ASIST. 2:', '')}</div></div>
@@ -1061,7 +1064,7 @@
       let y = top + Math.max(0, Math.floor((avail - (n * (bh + gap) - gap)) / 2));
       const d = S.fday ? new Date(S.fday + 'T12:00:00') : null, dn = d ? DIAS_L[d.getDay()].toUpperCase() : '', dd = d ? `${d.getDate()} DE ${MESES_L[d.getMonth()].toUpperCase()}` : '';
       list.forEach(m => {
-        const cap = (m.grupo === 'A' || m.grupo === 'B') ? 'GRUPO ' + m.grupo : String(m.grupo || '').toUpperCase();
+        const cap = (m.grupo === 'A' || m.grupo === 'B') ? 'GRUPO ' + m.grupo : String(m.fase || m.grupo || '').toUpperCase();
         if (cap) txt(cap, W - 50, y - 12, `600 22px ${B}`, GOLD, 'right', 5);
         c.fillStyle = 'rgba(7,18,32,.84)'; c.fillRect(0, y, W, bh); c.fillStyle = 'rgba(229,185,74,.65)'; c.fillRect(0, y, W, 2); c.fillRect(0, y + bh - 2, W, 2); c.fillRect(0, y, 10, bh);
         const cy = y + bh * .46, ls = Math.min(180, bh * .58);
@@ -1216,7 +1219,7 @@
   }
 
   /* ---------- eliminatorias ---------- */
-  S.ko = store.get('ko', {});
+  S.ko = HIST ? JSON.parse(JSON.stringify(D.ko || {})) : store.get('ko', {});
   function koModel() {
     const A = E.standings(S.matches, D.teams, 'A'), B = E.standings(S.matches, D.teams, 'B');
     const pend = S.matches.filter(m => m.estado !== 'por reprogramar' && m.grupo && !E.isPlayed(m)).length, complete = S.matches.length > 0 && pend === 0 && !S.matches.some(m => m.estado === 'por reprogramar');
@@ -1230,7 +1233,7 @@
       TER: { a: null, b: null, la: 'Perdedor SF1', lb: 'Perdedor SF2' }
     };
     const res = k => S.ko[k] || {};
-    const outcome = k => { const s = slots[k], r = res(k); if (!s.a || !s.b || r.ga == null || r.gb == null || r.ga === '' || r.gb === '') return null; let w = r.ga > r.gb ? 'a' : r.ga < r.gb ? 'b' : (r.pa != null && r.pb != null && r.pa !== r.pb ? (r.pa > r.pb ? 'a' : 'b') : null); return w ? { w: s[w], l: s[w === 'a' ? 'b' : 'a'] } : null; };
+    const outcome = k => { const s = slots[k], r = res(k); if (!s.a || !s.b || r.ga == null || r.gb == null || r.ga === '' || r.gb === '') return null; let w = r.ga > r.gb ? 'a' : r.ga < r.gb ? 'b' : (r.pa != null && r.pb != null && r.pa !== r.pb ? (r.pa > r.pb ? 'a' : 'b') : (r.w === 'a' || r.w === 'b' ? r.w : null)); return w ? { w: s[w], l: s[w === 'a' ? 'b' : 'a'] } : null; };
     const fill = () => { const q1 = outcome('QF1'), q2 = outcome('QF2'); slots.SF1.b = q2 ? q2.w : null; slots.SF2.b = q1 ? q1.w : null; const s1 = outcome('SF1'), s2 = outcome('SF2'); slots.FIN.a = s1 ? s1.w : null; slots.FIN.b = s2 ? s2.w : null; slots.TER.a = s1 ? s1.l : null; slots.TER.b = s2 ? s2.l : null; };
     fill();
     return { slots, res, outcome, complete };
@@ -1238,8 +1241,8 @@
   const COPA_SVG = '<svg viewBox="0 0 100 130" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#f6d66b"/><stop offset=".5" stop-color="#e5b94a"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs><path d="M25 8h50v30c0 20-12 32-25 34-13-2-25-14-25-34z" fill="url(#gg)"/><path d="M25 14H10c0 18 6 28 18 32M75 14h15c0 18-6 28-18 32" fill="none" stroke="url(#gg)" stroke-width="6" stroke-linecap="round"/><rect x="44" y="70" width="12" height="22" fill="url(#gg)"/><path d="M30 100h40l-6-10H36z" fill="url(#gg)"/><rect x="26" y="100" width="48" height="12" rx="3" fill="url(#gg)"/><rect x="32" y="112" width="36" height="10" rx="3" fill="#8a5d00"/></svg>';
   function bmRows(k, M) {
     const s = M.slots[k], r = M.res(k), o = M.outcome(k), ed = can('encuentros'), tied = r.ga != null && r.ga !== '' && r.ga === r.gb;
-    const row = (side, lbl, team, g, p) => `<div class="br ${o && o.w === team ? 'win' : ''}">${team ? lg(team, 's') : '<span class="bq">?</span>'}<span class="bn">${team ? esc(team) : `<em>${lbl}</em>`}</span>${ed && s.a && s.b ? `<input class="ki" type="number" min="0" data-k="${k}" data-f="g${side}" value="${g ?? ''}" aria-label="Goles ${esc(team || lbl)}">${tied ? `<input class="ki pen" type="number" min="0" data-k="${k}" data-f="p${side}" value="${p ?? ''}" aria-label="Penales ${esc(team || lbl)}" title="Penales">` : ''}` : `<b class="bs">${g ?? ''}${tied && p != null ? ` <small>(${p})</small>` : ''}</b>`}</div>`;
-    return `<div class="bm">${row('a', s.la, s.a, r.ga, r.pa)}${row('b', s.lb, s.b, r.gb, r.pb)}</div>${tied ? '<div class="note" style="text-align:center">Empate: define por penales (3 por equipo).</div>' : ''}`;
+    const row = (side, lbl, team, g, p) => `<div class="br ${o && o.w === team ? 'win' : ''}">${team ? lg(team, 's') : '<span class="bq">?</span>'}<span class="bn">${team ? esc(team) : `<em>${lbl}</em>`}</span>${ed && s.a && s.b ? `<input class="ki" type="number" min="0" data-k="${k}" data-f="g${side}" value="${g ?? ''}" aria-label="Goles ${esc(team || lbl)}">${tied ? `<input class="ki pen" type="number" min="0" data-k="${k}" data-f="p${side}" value="${p ?? ''}" aria-label="Penales ${esc(team || lbl)}" title="Penales">` : ''}` : `<b class="bs">${g ?? ''}${tied && p != null ? ` <small>(${p})</small>` : ''}${tied && p == null && o && o.w === team ? ' <small title="Pasó por penales">(pen.)</small>' : ''}</b>`}</div>`;
+    return `<div class="bm">${row('a', s.la, s.a, r.ga, r.pa)}${row('b', s.lb, s.b, r.gb, r.pb)}</div>${tied ? `<div class="note" style="text-align:center">${o ? 'Empate: pasó por penales.' : 'Empate: define por penales (3 por equipo).'}</div>` : ''}`;
   }
   const bmc = (k, M, head) => `<div class="bh">${head}</div>${bmRows(k, M)}`;
   function vCruces() {
@@ -1608,7 +1611,7 @@
   let theme = store.get('theme', look.dtheme || 'light'); if (theme !== 'dark') theme = 'light'; applyTheme(theme);
   $('#themebtn').onclick = () => { theme = theme === 'light' ? 'dark' : 'light'; store.set('theme', theme); applyTheme(theme); if ($('#lookdrawer')) lookDrawer(true); };
   if (ENV === 'test') { $('#demobar').style.display = ''; $('#demobtn').style.display = 'none'; $('#demox').style.display = 'none'; document.title = 'PRUEBAS · ' + document.title; } else $('#demobar').style.display = 'none';
-  function hydrate() { S.extra = store.get('extraTeams', []); S.priv = store.get('regPriv', {}); S.sort = store.get('sorteo', null) || SD0(); S.prog = Object.assign(PROG0(), store.get('prog', {})); S.ko = store.get('ko', {}); look = store.get('look', {}); loadReal(); applyLook(); }
+  function hydrate() { S.extra = store.get('extraTeams', []); S.priv = store.get('regPriv', {}); S.sort = store.get('sorteo', null) || SD0(); S.prog = Object.assign(PROG0(), store.get('prog', {})); S.ko = HIST ? JSON.parse(JSON.stringify(D.ko || {})) : store.get('ko', {}); look = store.get('look', {}); loadReal(); applyLook(); }
   const layKeys = () => lkeys().filter(isLay).sort();
   const sig = () => SHARED.concat(PRIVK).map(k => rawGet(k)).join('|') + layKeys().map(k => k + rawGet(k)).join('|') + JSON.stringify(SRV.pron);
   setInterval(async () => {

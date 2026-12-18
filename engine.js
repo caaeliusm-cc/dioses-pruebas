@@ -47,8 +47,8 @@
     const s = {};
     matches.forEach(m => (m.eventos || []).forEach(e => {
       if (e.tipo !== 'gol' || !e.jugador) return;
-      const k = e.equipo + '|' + e.jugador;
-      (s[k] = s[k] || { jugador: e.jugador, equipo: e.equipo, grupo: teams[e.equipo] || '-', goles: 0 }).goles++;
+      const club = e.de || e.equipo, k = club + '|' + e.jugador;
+      (s[k] = s[k] || { jugador: e.jugador, equipo: club, grupo: teams[club] || '-', goles: 0 }).goles++;
     }));
     return Object.values(s).sort((a, b) => b.goles - a.goles || a.jugador.localeCompare(b.jugador)).map((x, i) => (x.pos = i + 1, x));
   }
