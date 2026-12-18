@@ -1341,7 +1341,7 @@
         ${repTxt ? `<p class="note" style="text-align:center">${repTxt}</p>` : ''}</div>
       <p class="note">Según las bases: los 2.º y 3.º de cada grupo juegan una eliminatoria (2.º cabeza de serie contra el 3.º del grupo opuesto). Los ganadores van a semifinales, donde esperan los 1.º. ${M.complete ? '' : 'Los cruces se ordenan solos con la tabla actual y quedan definitivos al terminar la fase de grupos.'} Emparejamiento de semifinales usado: el 1.º de cada grupo juega contra el ganador de la eliminatoria donde participó el 2.º del grupo opuesto (así no se repite un cruce de grupo). Semifinales y final: partido único.${can('encuentros') ? ' Como organización puedes anotar los resultados en cada cruce y el ganador avanza solo.' : ''}</p></div></section>`;
   }
-  function fitK() { document.querySelectorAll('.bkfit').forEach(f => { const st = f.firstElementChild; if (!st || !f.clientWidth) return; const top = f.getBoundingClientRect().top + window.scrollY, av = window.innerHeight - top - 16, sc = Math.max(.5, Math.min(1, f.clientWidth / 1284, av / 840)); st.style.transform = `scale(${sc})`; st.style.marginLeft = Math.max(0, (f.clientWidth - 1284 * sc) / 2) + 'px'; f.style.height = (840 * sc) + 'px'; }); }
+  function fitK() { document.querySelectorAll('.bkfit').forEach(f => { const st = f.firstElementChild; if (!st || !f.clientWidth) return; const sc = Math.min(1, f.clientWidth / 1284); st.style.transform = `scale(${sc})`; st.style.marginLeft = '0'; f.style.height = (840 * sc) + 'px'; }); }
   window.addEventListener('resize', fitK);
   function bindCruces() {
     fitK(); setTimeout(fitK, 400);
