@@ -331,6 +331,9 @@ html[data-theme=dark] .hero.sm .hsub{color:#c9d6e4}
 .hcard .hc-t{max-width:50%}
 .hcard p{max-width:100%}
 @media(max-width:900px){.hcard .hc-t{max-width:none}}
+.foot{line-height:1.6;border-top:1px solid rgba(20,35,59,.14);margin:30px auto 0;max-width:1180px}.foot b{color:var(--ink,#14233b)}
+html[data-theme=dark] .foot{border-color:rgba(255,255,255,.14)}html[data-theme=dark] .foot b{color:#fff}
+.mascot img{opacity:0;transition:opacity .25s}.mascot img.ok{opacity:1}
 </style></head><body>
 <div class="wrap"><header class="top"><img src="../portada/logo-caa.png" alt="CAA ELI"><div><h1>Intercarreras <em>USM 2026</em></h1><small>Ingeniería Eléctrica · Centro de Alumnos</small></div><a class="back" href="../portada/">← Deportes CAA ELI</a><button class="back" id="theme" type="button" aria-label="Cambiar tema"></button></header>
 <nav class="tabs" id="tabs"></nav><main id="view"></main><div class="foot" id="foot"></div></div>
@@ -587,9 +590,9 @@ function vInicio() {
   DB.sports.forEach(sp => { if (TEAM_SPORTS.includes(sp.id)) eliMatches(sp).forEach(m => { if (!info(m).played && !info(m).bye) eliNext.push({ m, id: sp.id }); }); });
   eliNext.sort((a, b) => cmpM(a.m, b.m));
   let list = eliNext, ttl = 'Partidos de ELI', sub = 'Lo que viene según la programación';
-  if (!eliNext.length) { list = []; DB.sports.forEach(sp => { if (TEAM_SPORTS.includes(sp.id)) pending(sp).forEach(m => list.push({ m, id: sp.id })); }); list.sort((a, b) => cmpM(a.m, b.m)); ttl = 'Lo que queda del torneo'; sub = 'ELI ya no tiene partidos por jugar'; }
+  if (!eliNext.length) { list = []; DB.sports.forEach(sp => { if (TEAM_SPORTS.includes(sp.id)) pending(sp).forEach(m => list.push({ m, id: sp.id })); }); list.sort((a, b) => cmpM(a.m, b.m)); ttl = 'Próximos encuentros'; sub = ''; }
   const pm = x => { const m = x.m, d = pd(m.f), st = mStatus(m, sp0(x.id)); return `<div class="pm"><div class="pd"><b>${m.h || '—'}</b><span>${DIAS[d.getUTCDay()].toUpperCase()} ${d.getUTCDate()} ${MESES[d.getUTCMonth()].toUpperCase()}</span></div><div class="pi"><small>${SPORT[x.id].name} · ${esc(pname(m))}${esc(grp(m))}</small><div class="pv">${teamHtml(m.a)} <b>vs</b> ${teamHtml(m.b)}</div><div class="pw">${esc(m.r)}</div></div>${st.k === 'ok' || st.k === 'pend' || st.k === 'sin' ? `<span class="pill s-${st.k}">${st.t}</span>` : ''}</div>`; };
-  const side = `<div class="hside"><div class="hs-h"><div><h3>${ttl}</h3><div class="mut sm">${sub}</div></div><button class="lnk" data-t="calendario">Ver calendario</button></div><div class="hs-l">${list.length ? list.slice(0, 12).map(pm).join('') : '<div class="card mut">No quedan partidos pendientes.</div>'}</div></div>`;
+  const side = `<div class="hside"><div class="hs-h"><div><h3>${ttl}</h3>${sub ? `<div class="mut sm">${sub}</div>` : ''}</div><button class="lnk" data-t="calendario">Ver calendario</button></div><div class="hs-l">${list.length ? list.slice(0, 12).map(pm).join('') : '<div class="card mut">No quedan partidos pendientes.</div>'}</div></div>`;
   const cr = cronicas().slice(0, 6);
   window.CR = cr.map(c => { const t = cronText(c), d = pd(c.m.f); return { k: `${SPORT[c.sp.id].name} · ${pname(c.m)}${grp(c.m)}`, h: t.head, b: t.body.replace(/^[^.]*\.\s*/, ''), sc: `${c.v.me}–${c.v.ot}`, r: c.v.res, d: `${d.getUTCDate()} ${MESES[d.getUTCMonth()]}.` }; });
   const dots = cr.map((_, i) => `<button type="button" class="dot ${i ? '' : 'on'}" data-ci="${i}" aria-label="Crónica ${i + 1}"></button>`).join('');
@@ -602,8 +605,7 @@ function vInicio() {
   const all = cronicas();
   const gruposDe = id => { const sp = sp0(id); if (!sp) return ''; return `<div class="sph"><h3>${BOLT}Grupos de ${SPORT[id].name}</h3><button class="lnk" data-t="${id}">Ver detalle →</button></div>${groupsOro(sp)}`; };
   return compose('inicio', [['top', top, 1], ['cro', `<details class="card dt"><summary>Todas las crónicas de ELI (${all.length})</summary><div style="margin-top:10px">${all.map(cronCard).join('')}</div></details>`, 1],
-    ...TEAM_SPORTS.map(id => ['g' + id, gruposDe(id), 1]),
-    ['nota', '<p class="mut sm" style="margin-top:14px">Los datos salen del Excel de programación; si cambian, el sitio se actualiza solo. Atletismo, natación y ajedrez tienen su propia pestaña.</p>', 1]]);
+    ...TEAM_SPORTS.map(id => ['g' + id, gruposDe(id), 1])]);
 }
 function groupsOro(sp) { return groupsOf(sp, mini).map(b => `<div class="phl">${b.k === 'oro' ? 'Segunda fase · Grupos Oro' : 'Fase de grupos'}</div><div class="grid g3 stk">${b.html}</div>`).join(''); }
 
@@ -643,10 +645,16 @@ function bm(m) {
   return `<div class="card bm">${side(m.a, sa, i.win === 'a')}${i.bye ? '<div class="tm"><span class="mut">Pasa directo</span></div>' : side(m.b, sb, i.win === 'b')}<div class="mt">${fmtD(m.f)} · ${m.h || 'por definir'} · ${esc(m.r)}</div></div>`;
 }
 /* espacio para la mascota de cada deporte: si existe mascotas/<ID>.png se usa; si no, el escudo */
-window.trimImg = el => { try { if (el.dataset.t || !el.naturalWidth) return; el.dataset.t = '1'; const w = el.naturalWidth, h = el.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(el, 0, 0); const d = x.getImageData(0, 0, w, h).data; let x0 = w, y0 = h, x1 = -1, y1 = -1;
-  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (d[(j * w + i) * 4 + 3] > 10) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; }
-  if (x1 < 0 || (x0 === 0 && y0 === 0 && x1 === w - 1 && y1 === h - 1)) return; const cw = x1 - x0 + 1, ch = y1 - y0 + 1, o = document.createElement('canvas'); o.width = cw; o.height = ch; o.getContext('2d').drawImage(c, x0, y0, cw, ch, 0, 0, cw, ch); el.src = o.toDataURL('image/png'); } catch (e) { } };
-window.mfb = el => { const p = el.parentNode; p.innerHTML = '<img class="fullemb" src="../portada/intercarrera.png" alt="Escudo Intercarreras">'; };
+window.TC = window.TC || {};
+window.trimData = img => { /* recorta el padding transparente y reduce a <=640px de alto; devuelve dataURL */
+  const w = img.naturalWidth, h = img.naturalHeight, k = Math.min(1, 360 / h), sw = Math.max(1, Math.round(w * k)), sh = Math.max(1, Math.round(h * k)), c = document.createElement('canvas'); c.width = sw; c.height = sh;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, sw, sh); const d = x.getImageData(0, 0, sw, sh).data; let x0 = sw, y0 = sh, x1 = -1, y1 = -1;
+  for (let j = 0; j < sh; j++) for (let i = 0; i < sw; i++) if (d[(j * sw + i) * 4 + 3] > 10) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; }
+  if (x1 < 0) return null; const sx = x0 / k, sy = y0 / k, cw = (x1 - x0 + 1) / k, ch = (y1 - y0 + 1) / k, f = Math.min(1, 640 / ch), o = document.createElement('canvas'); o.width = Math.round(cw * f); o.height = Math.round(ch * f);
+  o.getContext('2d').drawImage(img, sx, sy, Math.min(cw, w - sx), Math.min(ch, h - sy), 0, 0, o.width, o.height); return o.toDataURL('image/png'); };
+window.trimImg = el => { const done = () => el.classList.add('ok'); try { if (el.dataset.t || !el.naturalWidth) { done(); return; } el.dataset.t = '1'; const key = el.currentSrc || el.src; if (window.TC[key]) { el.src = window.TC[key]; done(); return; } const u = trimData(el); if (u) { window.TC[key] = u; el.src = u; } } catch (e) { } done(); };
+window.preMascots = () => ['BM', 'BB', 'FS', 'VB', 'AT', 'NA', 'AJ'].forEach(id => { const i = new Image(); i.onload = () => { try { const key = i.src, u = trimData(i); if (u) window.TC[key] = u; } catch (e) { } }; i.src = `mascotas/${id}.png`; });
+window.mfb = el => { const p = el.parentNode; p.innerHTML = '<img class="fullemb" src="../portada/intercarrera.png" alt="Escudo Intercarreras" onload="trimImg(this)">'; };
 const mascotH = id => `<div class="mascot"><img src="mascotas/${id}.png" alt="" onload="trimImg(this)" onerror="mfb(this)"></div>`;
 function vInd(id) {
   const s = (DB.ind || []).find(x => x.id === id), D = SPORT[id];
@@ -923,10 +931,11 @@ function edBar() {
     : `<div class="edtop"><button class="btn sec" id="edon">✎ Editar diseño</button></div>`;
 }
 function render() {
+  if (!window._pm) { window._pm = 1; setTimeout(preMascots, 600); }
   const v = $('#view'); if (!v) return;
   const f = TEAM_SPORTS.includes(S.tab) ? () => vSport(S.tab) : (S.tab === 'AT' || S.tab === 'NA') ? () => vInd(S.tab) : S.tab === 'AJ' ? vAjedrez : ({ inicio: vInicio, calendario: vCalendario, difusion: () => compose('difusion', [['flyers', vFlyers(), 1], ['actualizar', vAct(), 1]]) }[S.tab] || vInicio);
   v.innerHTML = edBar() + f(); $('#tabs').innerHTML = TABS.map(([k, n]) => `<button class="tab ${S.tab === k ? 'on' : ''}" data-t="${k}">${n}</button>`).join('');
-  $('#foot').textContent = `Datos: ${DB.src || 'Excel de programación'} · actualizado ${DB.upd ? new Date(DB.upd).toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}`;
+  $('#foot').innerHTML = '<b>Intercarreras ELI 2026</b><br>Creado por <b>Pedro Valenzuela</b> · Parte de la propiedad intelectual del Centro de Alumnos de Ingeniería Eléctrica (CAA ELI), UTFSM · 2026';
   bind();
 }
 function bindEdit() {
