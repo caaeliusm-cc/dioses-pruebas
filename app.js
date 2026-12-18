@@ -505,35 +505,42 @@
   const dayGroups = (list, fn) => { const g = {}; list.forEach(m => (g[m.fecha] = g[m.fecha] || []).push(m)); return Object.keys(g).sort().map(ds => `<div class="wkday"><h4>${fdate(ds)}</h4>${g[ds].map(fn).join('')}</div>`).join(''); };
   function vCalendario() {
     const ed = can('encuentros'); if (!ed) S.cmode = 'cal'; if (ed && S.cmode === 'sorteo') return vSorteo(); if (ed && S.cmode === 'prog') return vProg();
-    const _ = null, teams = Object.keys(D.teams).sort(), ym = calMonth(), [Y, Mo] = ym.split('-').map(Number), start = (new Date(Y, Mo - 1, 1).getDay() + 6) % 7, nd = new Date(Y, Mo, 0).getDate(), todayS = todayISO();
-    const total = (start + nd) <= 35 ? 35 : 42, cells = []; for (let i = 0; i < total; i++) { const dn = i - start + 1; cells.push({ dn, inM: dn >= 1 && dn <= nd }); }
+    const teams = Object.keys(D.teams).sort(), ym = calMonth(), [Y, Mo] = ym.split('-').map(Number), start = (new Date(Y, Mo - 1, 1).getDay() + 6) % 7, nd = new Date(Y, Mo, 0).getDate(), todayS = todayISO();
+    const rows = Math.ceil((start + nd) / 7), cells = []; for (let i = 0; i < rows * 7; i++) { const dn = i - start + 1; cells.push({ dn, inM: dn >= 1 && dn <= nd }); }
+    const pend = S.matches.filter(m => !m.fecha), inM = S.matches.filter(m => m.fecha && m.fecha.slice(0, 7) === ym).sort(byTime), seen = [...new Set(inM.map(m => m.fecha))];
+    let sel = S.calsel; if (sel !== 'pend' && !(sel && sel.slice(0, 7) === ym)) sel = seen.includes(todayS) ? todayS : (seen.find(f => f >= todayS) || seen[seen.length - 1] || `${ym}-01`); S.calsel = sel;
     const day = c => {
       if (!c.inM) return '<div class="day out"></div>';
       const ds = `${ym}-${pad2(c.dn)}`, evs = S.matches.filter(m => m.fecha === ds).sort(byTime);
-      return `<div class="day ${S.calsel === ds ? 'sel' : ''} ${ds === todayS ? 'today' : ''}"><button class="dn" type="button" data-day="${ds}" aria-label="${c.dn} de ${MESES_L[Mo - 1]}">${c.dn}</button>${evs.slice(0, 3).map(m => `<button class="ev g${m.grupo} ${E.isLive(m) ? 'lv' : ''} ${E.isPlayed(m) ? 'pd' : ''}" type="button" data-ev="${m.id}" title="${esc(m.local)} vs ${esc(m.visita)}">${lg(m.local, 'xs')}${lg(m.visita, 'xs')}<span class="hr">${hora(m) || ''}</span></button>`).join('')}${evs.length > 3 ? `<span class="more">+${evs.length - 3} más</span>` : ''}</div>`;
+      return `<div class="day ${sel === ds ? 'sel' : ''} ${ds === todayS ? 'today' : ''}" data-day="${ds}" tabindex="0" role="button" aria-label="${c.dn} de ${MESES_L[Mo - 1]}${evs.length ? ', ' + evs.length + ' partidos' : ''}"><span class="dn">${c.dn}</span><div class="evl">${evs.map(m => `<button class="ev g${m.grupo} ${E.isLive(m) ? 'lv' : ''} ${E.isPlayed(m) ? 'pd' : ''}" type="button" data-ev="${m.id}" title="${esc(m.local)} vs ${esc(m.visita)}">${lg(m.local, 'xs')}${lg(m.visita, 'xs')}<span class="hr">${hora(m) || ''}</span></button>`).join('')}</div><div class="ddots">${evs.map(m => `<i class="g${m.grupo}"></i>`).join('')}</div></div>`;
     };
-    const row = m => ed ? editRow(m, teams) : wkRow(m), pend = S.matches.filter(m => !m.fecha), w = S.cwk || weekDefault();
-    const list = S.calsel ? S.matches.filter(m => m.fecha === S.calsel).sort(byTime) : weekMatches(w);
-    const title = S.calsel ? `Partidos del ${fdate(S.calsel)}` : 'Partidos de la semana';
-    const nav = S.calsel ? '<button class="btn" type="button" data-clear="1">Volver a la semana</button>' : `<div class="wknav"><button type="button" data-wk="-1" aria-label="Semana anterior">◀</button><b>${wkLabel(w)}</b><button type="button" data-wk="1" aria-label="Semana siguiente">▶</button>${w !== weekDefault() ? '<button class="btn" type="button" data-wk="0">Ir a la semana actual</button>' : ''}</div>`;
-    return `${ed ? modeBar() : ''}<div class="enc"><section class="panel"><div class="panel-h"><span>Calendario</span></div><div class="body">
-      <div class="cal-h"><button type="button" data-cal="-1" aria-label="Mes anterior">◀</button><h3>${MESES_L[Mo - 1]} ${Y}</h3><button type="button" data-cal="1" aria-label="Mes siguiente">▶</button></div>
-      <div class="cal">${['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(d => `<div class="wd">${d}</div>`).join('')}${cells.map(day).join('')}</div>
-      <div class="calleg"><span><i style="background:var(--bar)"></i>Grupo A</span><span><i style="background:var(--accent)"></i>Grupo B</span><span><i style="background:var(--live)"></i>En vivo</span><span>Toca un día para ver sus partidos${ed ? ' y editarlos' : ''}.</span></div></div></section>
-      <section class="panel"><div class="panel-h"><span>${title}</span></div><div class="body">${nav}
-      ${ed ? '<p class="note" style="margin-top:8px">Como organización puedes cambiar fecha, bloque y árbitro de cada partido. Lo que guardes lo ve todo el mundo en este calendario.</p>' : ''}
-      ${list.length ? dayGroups(list, row) : `<div class="empty">No hay partidos ${S.calsel ? 'ese día' : 'en esta semana'}.</div>`}
-      ${pend.length ? `<p class="note"><b>Por reprogramar</b> (se avisará la nueva fecha aquí)</p>${pend.map(row).join('')}` : ''}</div></section></div>`;
+    const dk = m => { const [a, b] = E.goalsOf(m), live = E.isLive(m), done = E.isPlayed(m), hr = hora(m), st = live ? liveTxt(m) : done ? 'Final' : m.estado === 'por reprogramar' ? 'Por reprogramar' : (m.bloque ? 'Bloque ' + m.bloque : 'Por definir');
+      return `<a class="dk g${m.grupo} ${live ? 'lv' : ''} ${done ? 'pd' : ''}" href="#partido-${m.id}"><div class="dkh"><b>${hr || '—'}</b><span>Grupo ${m.grupo} · ${st}</span></div><div class="dkr">${lg(m.local, 's')}<span>${esc(m.local)}</span><i>${live || done ? (a ?? 0) : ''}</i></div><div class="dkr">${lg(m.visita, 's')}<span>${esc(m.visita)}</span><i>${live || done ? (b ?? 0) : ''}</i></div>${m.arbitro ? `<small class="dka">Árbitro: ${esc(m.arbitro)}</small>` : ''}</a>`; };
+    const row = m => ed ? editRow(m, teams) : dk(m);
+    const list = sel === 'pend' ? pend : S.matches.filter(m => m.fecha === sel).sort(byTime);
+    const title = sel === 'pend' ? 'Por reprogramar' : fdate(sel), cnt = list.length ? `${list.length} ${sel === 'pend' ? 'pendiente' : 'partido'}${list.length === 1 ? '' : 's'}${sel === 'pend' ? '' : ''}` : '';
+    return `${ed ? modeBar() : ''}<div class="enc2" id="enc2"><section class="panel c34" data-span="9"><h3 class="vh">Calendario</h3><div class="cal-h2"><div class="cmt"><button type="button" data-cal="-1" aria-label="Mes anterior">◀</button><h3>${MESES_L[Mo - 1]} ${Y}</h3><button type="button" data-cal="1" aria-label="Mes siguiente">▶</button></div>
+      <div class="cleg"><span><i style="background:var(--bar)"></i>Grupo A</span><span><i style="background:var(--accent)"></i>Grupo B</span><span><i style="background:var(--live)"></i>En vivo</span>${pend.length ? `<button type="button" class="pchip ${sel === 'pend' ? 'on' : ''}" data-pend="1">Por reprogramar (${pend.length})</button>` : ''}</div></div>
+      <div class="dcal" style="grid-template-rows:auto repeat(${rows},minmax(0,1fr))">${['LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB', 'DOM'].map(d => `<div class="wd">${d}</div>`).join('')}${cells.map(day).join('')}</div></section>
+      <section class="panel c14" data-span="3"><h3 class="vh">Detalle del día</h3><div class="panel-h"><span>${title}</span>${cnt ? `<small class="pcnt">${cnt}</small>` : ''}</div><div class="body dkl">
+      ${ed ? '<p class="note" style="margin:4px 0 6px">Puedes cambiar fecha, bloque y árbitro. Lo que guardes lo ve todo el mundo.</p>' : ''}
+      ${list.length ? list.map(row).join('') : `<div class="empty">No hay partidos ${sel === 'pend' ? 'por reprogramar' : 'ese día'}.</div>`}</div></section></div>`;
   }
+  const fitEnc = () => { const e = $('.bgrid[data-page="calendario"]'); if (!e) return; if (window.innerWidth <= 1000) { e.style.height = ''; return; } const t = e.getBoundingClientRect().top + window.scrollY; e.style.height = Math.max(430, window.innerHeight - t - 16) + 'px'; };
+  const fitCal = () => { if (window.innerWidth <= 1000) return; document.querySelectorAll('.dcal .day:not(.out)').forEach(c => { const l = c.querySelector('.evl'); if (!l) return; const ps = [...l.querySelectorAll('.ev')]; ps.forEach(p => p.style.display = ''); const o = c.querySelector('.more'); if (o) o.remove(); if (!ps.length) return; const ph = ps[0].offsetHeight || 22, avail = c.clientHeight - l.offsetTop - 3, fit = Math.floor((avail + 3) / (ph + 3)); if (fit >= ps.length) return; const k = Math.max(1, fit); ps.slice(k).forEach(p => p.style.display = 'none'); const m = document.createElement('span'); m.className = 'more'; m.textContent = '+' + (ps.length - k) + ' más'; c.appendChild(m); }); };
+  const fitDk = () => { const l = $('.dkl'); if (!l) return; l.classList.remove('tight'); if (window.innerWidth > 1000 && l.scrollHeight > l.clientHeight + 1) l.classList.add('tight'); };
+  const fitAll = () => { fitEnc(); fitCal(); fitDk(); };
+  window.addEventListener('resize', () => { clearTimeout(window._fe); window._fe = setTimeout(fitAll, 120); });
   function bindCalendario() {
     document.querySelectorAll('[data-cm]').forEach(b => b.onclick = () => { S.cmode = b.dataset.cm; render(); });
     if (can('encuentros') && S.cmode === 'sorteo') { bindSorteo(); return; }
     if (can('encuentros') && S.cmode === 'prog') { bindProg(); return; }
     document.querySelectorAll('[data-cal]').forEach(b => b.onclick = () => { const [Y, M] = calMonth().split('-').map(Number), d = new Date(Y, M - 1 + +b.dataset.cal, 1); S.cal = d.getFullYear() + '-' + pad2(d.getMonth() + 1); S.calsel = null; render(); });
-    document.querySelectorAll('[data-wk]').forEach(b => b.onclick = () => { const n = +b.dataset.wk; S.cwk = n === 0 ? null : addDays(S.cwk || weekDefault(), 7 * n); S.calsel = null; S.cal = (S.cwk || weekDefault()).slice(0, 7); render(); });
-    document.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { S.calsel = S.calsel === b.dataset.day ? null : b.dataset.day; if (S.calsel) S.cwk = mondayOf(S.calsel); render(); });
+    document.querySelectorAll('[data-pend]').forEach(b => b.onclick = () => { S.calsel = 'pend'; render(); });
+    document.querySelectorAll('.dcal .day[data-day]').forEach(c => { c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); S.calsel = c.dataset.day; render(); } }; });
+    document.querySelectorAll('.dcal .day[data-day]').forEach(b => b.onclick = e => { if (e.target.closest('[data-ev]')) return; S.calsel = b.dataset.day; render(); });
     document.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => { const m = S.matches.find(x => x.id === +b.dataset.ev); S.calsel = m.fecha; S.cwk = mondayOf(m.fecha); render(); });
-    const cl = $('[data-clear]'); if (cl) cl.onclick = () => { S.calsel = null; render(); };
+    fitAll();
     document.querySelectorAll('[data-save]').forEach(b => b.onclick = () => {
       if (!can('encuentros')) return;
       const m = S.matches.find(x => x.id === +b.dataset.save), id = m.id;

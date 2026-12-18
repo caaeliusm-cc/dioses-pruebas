@@ -593,6 +593,35 @@ table.ft td{font-size:16px;padding:8px 4px}table.ft td.pts{font-size:22px}table.
 .ph .ldz{margin-left:0}
 }
 @media print{#lookfab,#lookdrawer{display:none!important}}
+
+/* ===== calendario: 3/4 calendario + 1/4 detalle, sin scroll ===== */
+.bgrid[data-page=calendario]{align-items:stretch;grid-template-rows:minmax(0,1fr);gap:14px;height:calc(100vh - 260px);min-height:430px}
+.bgrid[data-page=calendario]>.blk{min-height:0;min-width:0}
+.panel.c34,.panel.c14{display:flex;flex-direction:column;min-height:0;min-width:0}
+.cal-h2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line)}
+.cal-h2 .cmt{display:flex;align-items:center;gap:10px}.cal-h2 .cmt h3{font:600 clamp(22px,2.6vw,30px) var(--font-d);letter-spacing:.08em;text-transform:uppercase;min-width:9ch;text-align:center}
+.cal-h2 .cmt button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--hl);color:var(--ink);font-size:15px;cursor:pointer}
+.cleg{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute)}.cleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pchip{border:1px solid var(--gold);background:var(--goldbg);color:var(--ink);border-radius:999px;padding:4px 12px;font:600 12px var(--font-b);cursor:pointer}.pchip.on{background:var(--gold);color:#101c2e}
+.dcal{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--surf2)}
+.dcal .wd{font:600 12px var(--font-d);letter-spacing:.14em;text-align:center;padding:7px 0;color:var(--gold);border-bottom:1px solid var(--line);background:var(--goldbg)}
+.dcal .day{position:relative;min-width:0;min-height:0;overflow:hidden;padding:4px 5px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);display:flex;flex-direction:column;gap:3px;cursor:pointer}
+.dcal .day:nth-child(7n){border-right:0}.dcal .day.out{opacity:.38;cursor:default}
+.dcal .day.sel{outline:3px solid var(--bar);outline-offset:-3px;background:var(--goldbg);z-index:1}
+.dcal .day .dn{align-self:flex-start;font:600 13px var(--font-b);color:var(--ink);padding:1px 7px;min-width:26px}.dcal .day.today .dn{background:var(--accent);color:#fff;border-radius:99px}
+.dcal .evl{display:flex;flex-direction:column;gap:3px;min-height:0;overflow:hidden}
+.dcal .ev{width:100%}
+.dcal .more{position:absolute;top:3px;right:5px;font:700 11px var(--font-b);color:var(--ink);background:var(--goldbg);border:1px solid var(--gold);border-radius:999px;padding:0 7px}
+.ddots{display:none}
+.dkl{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px}
+.panel-h .pcnt{font:500 12px var(--font-b);letter-spacing:.04em;text-transform:none;opacity:.9;white-space:nowrap}
+.dk{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--bar);border-radius:12px;background:var(--hl);padding:8px 10px}
+.dk.gB{border-left-color:var(--accent)}.dk.lv{border-color:var(--live);background:rgba(255,90,90,.13)}.dk.pd{opacity:.9}
+.dkh{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}.dkh b{font:700 20px var(--font-d);color:var(--gold)}.dkh span{font:600 11px var(--font-d);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.dkr{display:flex;align-items:center;gap:8px;font:600 15px var(--font-d);letter-spacing:.03em;text-transform:uppercase;padding:1px 0}.dkr span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.dkr i{font:700 20px var(--font-d);font-style:normal;margin-left:auto}
+.dka{display:block;font-size:11px;color:var(--mute);margin-top:3px}
+.dkl.tight{gap:5px;padding:7px}.dkl.tight .dk{padding:5px 8px}.dkl.tight .dkh{margin-bottom:1px}.dkl.tight .dkh b{font-size:16px}.dkl.tight .dkr{font-size:13px}.dkl.tight .dkr i{font-size:16px}.dkl.tight .dka{display:none}.dkl.tight .lg.s{width:20px;height:20px}
+@media(max-width:1000px){.bgrid[data-page=calendario]{height:auto!important;min-height:0}.dcal{grid-auto-rows:60px;grid-template-rows:auto!important}.dcal .ev,.dcal .more{display:none}.ddots{display:flex;gap:3px;flex-wrap:wrap}.ddots i{width:8px;height:8px;border-radius:50%;background:var(--bar);display:block}.ddots i.gB{background:var(--accent)}.dkl{overflow:visible}.dcal .day{padding:3px}}
 </style>
 <main id="view" aria-live="polite"><div class="boot"><i></i>Cargando Dioses del Olimpo…</div></main>
 <footer class="credits"><b>Dioses del Olimpo · Edición 2026</b><br>Creado por <b>Pedro Valenzuela</b> · Parte de la propiedad intelectual del Centro de Alumnos de Ingeniería Eléctrica (CAA ELI), UTFSM · 2026</footer>
