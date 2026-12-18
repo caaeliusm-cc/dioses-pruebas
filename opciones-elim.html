@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opciones · Eliminatorias · Dioses del Olimpo</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2b55;--ink:#14233b;--gold:#e5b94a;--gold2:#f6d66b;--mute:#5b6b85;--line:#d5deec;--bg:#eaf0f9;--d:'Oswald',Impact,sans-serif;--b:'Source Sans 3',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 var(--b)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+h1{font:700 30px var(--d);letter-spacing:.05em;text-transform:uppercase;margin:6px 0}
+.intro{color:var(--mute);margin:0 0 18px}
+.opt{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(15,43,85,.12);padding:22px;margin:0 0 34px}
+.otag{display:inline-block;font:700 12px var(--b);letter-spacing:.18em;text-transform:uppercase;background:var(--navy);color:var(--gold2);padding:5px 12px;border-radius:99px}
+.opt h2{font:700 26px var(--d);letter-spacing:.05em;text-transform:uppercase;margin:8px 0 2px}.opt .sub{color:var(--mute);margin:0 0 18px}
+.lg{width:44px;height:44px;object-fit:contain;flex:none}.lg.s{width:30px;height:30px}.lg.l{width:76px;height:76px}.lg.xl{width:96px;height:96px}
+.gold{color:#9a7010}
+.copa{width:70px;height:90px}.copa svg{width:100%;height:100%}
+/* tarjeta de partido grande */
+.mc{background:linear-gradient(180deg,#fff,#f3f7fd);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 6px 18px rgba(15,43,85,.1)}
+.mc .mh{display:flex;justify-content:space-between;font:600 12px var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.mc .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.mc .tm{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;font:600 16px var(--d);letter-spacing:.04em;text-transform:uppercase}
+.mc .tm.lose{opacity:.55}
+.mc .sc{font:700 40px var(--d);color:var(--navy);text-align:center;line-height:1}
+.mc .sc small{display:block;font:700 11px var(--b);letter-spacing:.14em;color:#9a7010;margin-top:4px}
+.mc .gl{font-size:13px;color:var(--mute);text-align:center;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.mc.fin{background:linear-gradient(180deg,#fff8e0,#fff);border:2px solid var(--gold);box-shadow:0 10px 30px rgba(229,185,74,.35)}
+.mc.fin .sc{font-size:56px}
+.win{box-shadow:inset 0 -3px 0 var(--gold)}
+/* A: vertical */
+.va .rnd{display:flex;align-items:center;gap:14px;margin:26px 0 14px}.va .rnd:first-child{margin-top:0}
+.va .rnd span{font:700 14px var(--d);letter-spacing:.3em;text-transform:uppercase;color:var(--navy)}.va .rnd::before,.va .rnd::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.va .cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));justify-items:center}.va .cards .mc{width:100%;max-width:480px}
+.va .arrow{text-align:center;color:var(--gold);font-size:22px;line-height:1;margin:10px 0 -8px}
+.va .trophy{display:flex;flex-direction:column;align-items:center;margin:6px 0}
+/* B: cuadro horizontal */
+.hb{display:grid;grid-template-columns:1fr 36px 1fr 36px 1.1fr;grid-template-areas:"h1 . h2 . h3" "q1 l1 s1 jn fi" "q2 l2 s2 jn fi";align-items:stretch}
+.hb .h{font:700 12px var(--d);letter-spacing:.3em;text-transform:uppercase;color:#9a7010;text-align:center;padding-bottom:6px;border-bottom:2px solid var(--gold);margin-bottom:6px}
+.hb .cell{padding:12px 0;display:flex;flex-direction:column;justify-content:center}
+.node{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 10px;box-shadow:0 3px 10px rgba(15,43,85,.08)}
+.node+.node{margin-top:6px}
+.node .n{flex:1;font:600 15px var(--d);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node .s{font:700 20px var(--d);min-width:34px;text-align:center;background:#eef3fb;border-radius:8px;padding:1px 8px}
+.node.gp{border:2px solid var(--gold);background:linear-gradient(90deg,#fff6d6,#fff);box-shadow:0 4px 14px rgba(229,185,74,.4)}.node.gp .s{background:var(--gold);color:#0b1626}
+.node.out{opacity:.5;filter:grayscale(.6)}
+.hb .ln{position:relative}.hb .ln::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px solid #c9d5ea}.hb .ln.g::before{border-color:var(--gold)}
+.hb .jn{position:relative;grid-area:jn}.hb .jn i{position:absolute;border:0 solid var(--gold)}
+.hb .jn .t{left:0;width:50%;top:25%;border-top-width:3px}.hb .jn .b{left:0;width:50%;top:75%;border-top-width:3px;border-color:#c9d5ea}.hb .jn .v{left:50%;top:25%;height:50%;border-left-width:3px;border-image:linear-gradient(180deg,var(--gold) 50%,#c9d5ea 50%) 1}.hb .jn .m{left:50%;right:0;top:50%;border-top-width:3px}
+.podio{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:12px;align-items:end;max-width:640px;margin:26px auto 0}
+.pod{border-radius:16px 16px 0 0;text-align:center;padding:12px 8px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pod b{font:700 16px var(--d);letter-spacing:.05em;text-transform:uppercase}.pod small{font:700 11px var(--b);letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+.pod.p1{background:linear-gradient(180deg,#e5b94a,#b8860b);height:190px}.pod.p2{background:linear-gradient(180deg,#9aa8bd,#6b7a92);height:150px}.pod.p3{background:linear-gradient(180deg,#c98a56,#8f5a2c);height:120px}
+.pod .lg{background:#ffffff33;border-radius:50%;padding:4px}
+/* C/D */
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:760px;margin:0 auto 18px;text-align:center}
+.mini .col{display:flex;flex-direction:column;gap:10px;justify-content:center}.mini .ch{font:700 11px var(--d);letter-spacing:.28em;text-transform:uppercase;color:#9a7010}
+.pair{display:flex;align-items:center;justify-content:center;gap:6px;background:#f3f7fd;border:1px solid var(--line);border-radius:14px;padding:6px 8px}
+.pair .lg{width:34px;height:34px}.pair b{font:700 18px var(--d);color:var(--navy)}.pair .w{box-shadow:0 0 0 2px var(--gold);border-radius:50%}
+.pair .dash{color:var(--mute)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 16px}
+.tabs button{font:700 13px var(--d);letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 16px;border-radius:99px;cursor:pointer}
+.tabs button.on{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
+.tabp{display:none;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));justify-items:center}.tabp.on{display:grid}.tabp .mc{width:100%;max-width:520px}
+.dgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.drnd{font:700 14px var(--d);letter-spacing:.3em;text-transform:uppercase;color:var(--navy);margin:20px 0 10px;display:flex;align-items:center;gap:12px}.drnd::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+@media(max-width:820px){.hb{grid-template-columns:1fr;grid-template-areas:"h1" "q1" "q2" "h2" "s1" "s2" "h3" "fi"}.hb .ln,.hb .jn{display:none}.mini{grid-template-columns:1fr}.podio{grid-template-columns:1fr 1fr 1fr}}
+</style></head><body><div class="wrap">
+<h1>Eliminatorias · 4 opciones</h1>
+<p class="intro">Propuestas con los datos reales de la edición 2026. Dime con cuál nos quedamos (o qué mezclar) y la llevo al sitio.</p>
+<div id="out"></div>
+</div>
+<script src="data.js"></script><script src="assets.js"></script><script src="engine.js"></script>
+<script>
+const D=DATA,E=window.Engine||window.E||{};
+const L=t=>ASSETS.logos[t]?`<img class="lg" src="${ASSETS.logos[t]}" alt="">`:'';
+const Ls=(t,c)=>ASSETS.logos[t]?`<img class="lg ${c||''}" src="${ASSETS.logos[t]}" alt="">`:'';
+const COPA='<svg viewBox="0 0 100 130"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#f6d66b"/><stop offset=".5" stop-color="#e5b94a"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs><path d="M25 8h50v30c0 20-12 32-25 34-13-2-25-14-25-34z" fill="url(#gg)"/><path d="M25 14H10c0 18 6 28 18 32M75 14h15c0 18-6 28-18 32" fill="none" stroke="url(#gg)" stroke-width="6" stroke-linecap="round"/><rect x="44" y="70" width="12" height="22" fill="url(#gg)"/><path d="M30 100h40l-6-10H36z" fill="url(#gg)"/><rect x="26" y="100" width="48" height="12" rx="3" fill="url(#gg)"/><rect x="32" y="112" width="36" height="10" rx="3" fill="#8a5d00"/></svg>';
+const MS=id=>D.matches.find(m=>m.id===id);
+const fd=s=>{const d=new Date(s+'T12:00:00');return d.toLocaleDateString('es-CL',{weekday:'short',day:'numeric',month:'short'}).replace('.','')};
+const goals=(m,t)=>{const c={};(m.eventos||[]).filter(e=>e.equipo===t&&e.tipo==='gol').forEach(e=>{const n=e.jugador||'Sin identificar';c[n]=(c[n]||0)+1});return Object.entries(c).map(([n,k])=>k>1?`${n} (${k})`:n).join(', ')};
+// partidos
+const R={rep:MS(17),e1:MS(18),e2:MS(19),s1:MS(20),s2:MS(21),fin:MS(22)};
+const pen={21:'a'};
+const win=m=>m.gl>m.gv?m.local:m.gl<m.gv?m.visita:(pen[m.id]==='a'?m.local:m.visita);
+const lose=m=>win(m)===m.local?m.visita:m.local;
+const CH=win(R.fin);
+const ter={local:'BLACKOUT',visita:'BOKASEKA'};
+const phase={rep:'Repechaje',e1:'Eliminatoria 1',e2:'Eliminatoria 2',s1:'Semifinal 1',s2:'Semifinal 2',fin:'Gran final'};
+const meta=m=>`${fd(m.fecha)} · ${m.bloque} h`;
+function card(k,fin){const m=R[k],w=win(m),tie=m.gl===m.gv;
+ return `<div class="mc ${fin?'fin':''}"><div class="mh"><span>${phase[k]}</span><span>${meta(m)}</span></div>
+ <div class="row"><div class="tm ${w!==m.local?'lose':''}">${Ls(m.local,fin?'xl':'l')}${m.local}</div><div class="sc">${m.gl} - ${m.gv}${tie?'<small>Penales</small>':''}</div><div class="tm ${w!==m.visita?'lose':''}">${Ls(m.visita,fin?'xl':'l')}${m.visita}</div></div>
+ <div class="gl">${[goals(m,m.local),goals(m,m.visita)].filter(Boolean).join(' · ')||(tie?'Sin goles · pasó '+w+' por penales':'')}</div></div>`}
+const cardTer=()=>`<div class="mc"><div class="mh"><span>Tercer lugar</span><span>Por confirmar</span></div><div class="row"><div class="tm">${Ls('BLACKOUT','l')}BLACKOUT</div><div class="sc" style="font-size:22px;color:#5b6b85">vs</div><div class="tm">${Ls('BOKASEKA','l')}BOKASEKA</div></div><div class="gl">Resultado por cargar</div></div>`;
+function node(m,k,path){const w=win(m);return [m.local,m.visita].map((t,i)=>{const g=i?m.gv:m.gl,on=path&&t===CH,out=path&&t!==w&&true;return `<div class="node ${on?'gp':''} ${path&&t!==CH&&t!==w?'out':''}">${L(t)}<span class="n">${t}</span><span class="s">${g}</span></div>`}).join('')}
+function pair(m){const w=win(m);return `<div class="pair">${[m.local].map(t=>`<span class="${w===t?'w':''}">${L(t)}</span>`)}<b>${m.gl}</b><span class="dash">–</span><b>${m.gv}</b><span class="${w===m.visita?'w':''}">${L(m.visita)}</span></div>`}
+const mini=()=>`<div class="mini"><div class="col"><div class="ch">Eliminatorias</div>${pair(R.e2)}${pair(R.e1)}</div><div class="col"><div class="ch">Semifinales</div>${pair(R.s1)}${pair(R.s2)}</div><div class="col"><div class="ch">Gran final</div>${pair(R.fin)}</div></div>`;
+const podio=()=>`<div class="podio"><div class="pod p2">${Ls(lose(R.fin),'')}<b>${lose(R.fin)}</b><small>Subcampeón</small></div><div class="pod p1"><div class="copa" style="width:44px;height:56px">${COPA}</div>${Ls(CH,'')}<b>${CH}</b><small>Campeón</small></div><div class="pod p3">${Ls('BOKASEKA','')}<b>BOKASEKA</b><small>3.º lugar</small></div></div>`;
+// ---- A
+const A=`<div class="va">
+<div class="rnd"><span>Repechaje</span></div><div class="cards"><div class="mc"><div class="mh"><span>3.º A vs 4.º B</span><span>${meta(R.rep)}</span></div><div class="row"><div class="tm">${Ls(R.rep.local,'l')}${R.rep.local}</div><div class="sc">${R.rep.gl} - ${R.rep.gv}</div><div class="tm lose">${Ls(R.rep.visita,'l')}${R.rep.visita}</div></div></div></div>
+<div class="arrow">▼</div><div class="rnd"><span>Eliminatorias</span></div><div class="cards">${card('e1')}${card('e2')}</div>
+<div class="arrow">▼</div><div class="rnd"><span>Semifinales</span></div><div class="cards">${card('s1')}${card('s2')}</div>
+<div class="arrow">▼</div><div class="rnd"><span>Gran final</span></div><div class="trophy"><div class="copa">${COPA}</div></div><div class="cards">${card('fin',1)}</div>
+<div class="rnd"><span>Tercer lugar</span></div><div class="cards">${cardTer()}</div></div>`;
+// ---- B
+const B=`<div class="hb"><div class="h" style="grid-area:h1">Eliminatorias</div><div class="h" style="grid-area:h2">Semifinales</div><div class="h" style="grid-area:h3">Gran final</div>
+<div class="cell" style="grid-area:q1">${node(R.e2,'e2',1)}</div><div class="ln" style="grid-area:l1"></div><div class="cell" style="grid-area:s1">${node(R.s1,'s1',1)}</div>
+<div class="cell" style="grid-area:q2">${node(R.e1,'e1',1)}</div><div class="ln" style="grid-area:l2"></div><div class="cell" style="grid-area:s2">${node(R.s2,'s2',1)}</div>
+<div class="jn"><i class="t"></i><i class="b"></i><i class="v"></i><i class="m"></i></div>
+<div class="cell" style="grid-area:fi">${node(R.fin,'fin',1)}</div></div>
+<p class="sub" style="text-align:center;margin:10px 0 0">Línea y recuadros dorados: el camino del campeón. Los equipos eliminados quedan apagados.</p>${podio()}`;
+// ---- C
+const tabs=[['rep','Repechaje'],['elim','Eliminatorias'],['semi','Semifinales'],['fin','Final'],['ter','3.º lugar']];
+const repCard=`<div class="mc"><div class="mh"><span>Repechaje 3.º A vs 4.º B</span><span>${meta(R.rep)}</span></div><div class="row"><div class="tm">${Ls(R.rep.local,'l')}${R.rep.local}</div><div class="sc">${R.rep.gl} - ${R.rep.gv}</div><div class="tm lose">${Ls(R.rep.visita,'l')}${R.rep.visita}</div></div><div class="gl">${goals(R.rep,R.rep.local)}</div></div>`;
+const panes={rep:repCard,elim:card('e1')+card('e2'),semi:card('s1')+card('s2'),fin:card('fin',1),ter:cardTer()};
+const C=`${mini()}<div class="tabs" id="tabsC">${tabs.map((t,i)=>`<button data-t="${t[0]}" class="${i===3?'on':''}">${t[1]}</button>`).join('')}</div>${tabs.map((t,i)=>`<div class="tabp ${i===3?'on':''}" data-p="${t[0]}">${panes[t[0]]}</div>`).join('')}`;
+// ---- D
+const Dm=`${mini()}<div class="drnd">Repechaje</div><div class="dgrid">${repCard}</div><div class="drnd">Eliminatorias</div><div class="dgrid">${card('e1')}${card('e2')}</div><div class="drnd">Semifinales</div><div class="dgrid">${card('s1')}${card('s2')}</div><div class="drnd">Gran final y tercer lugar</div><div class="dgrid">${card('fin',1)}${cardTer()}</div>${podio()}`;
+const blk=(tag,t,s,h)=>`<section class="opt"><span class="otag">${tag}</span><h2>${t}</h2><p class="sub">${s}</p>${h}</section>`;
+document.getElementById('out').innerHTML=
+ blk('Opción 1','Camino a la gloria','Vertical, por rondas. Partidos grandes con goleadores; la final al fondo con la copa.',A)+
+ blk('Opción 2','Cuadro de escudos','Cuadro horizontal limpio con el camino del campeón en dorado y podio.',B)+
+ blk('Opción 3','Pestañas por ronda','Mini-cuadro arriba y una pestaña por ronda con las tarjetas de detalle.',C)+
+ blk('Opción 4','Mixto','Mini-cuadro arriba y todas las rondas con detalle debajo, más podio.',Dm);
+document.querySelectorAll('#tabsC button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabsC button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.tabp').forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.t))});
+</script></body></html>
