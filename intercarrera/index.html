@@ -260,6 +260,10 @@ html[data-theme=dark] .pts span{color:#cfd8e6}html[data-theme=dark] .pts b{color
 .hero.sm .mascot{height:auto;min-width:0}
 .hero.sm .mascot .fullemb{height:260px;width:auto;max-width:none;margin:-62px -45px;filter:drop-shadow(0 4px 8px rgba(20,35,59,.22));pointer-events:none}
 @media(max-width:820px){.hero.sm .mascot .fullemb{height:170px;margin:-40px -30px}}
+
+.hero .fullemb.big{height:578px;width:auto;max-width:none;flex:none;margin:-165px -125px -168px -125px;pointer-events:none;filter:drop-shadow(0 8px 16px rgba(20,35,59,.28))}
+@media(max-width:820px){.hero .fullemb.big{height:296px;margin:-85px -63px -86px -63px}}
+.hero{overflow:visible}
 </style></head><body>
 <div class="wrap"><header class="top"><img src="../portada/logo-caa.png" alt="CAA ELI"><div><h1>Intercarreras <em>USM 2026</em></h1><small>Ingeniería Eléctrica · Centro de Alumnos</small></div><a class="back" href="../portada/">← Deportes CAA ELI</a><button class="back" id="theme" type="button" aria-label="Cambiar tema"></button></header>
 <nav class="tabs" id="tabs"></nav><main id="view"></main><div class="foot" id="foot"></div></div>
@@ -526,7 +530,7 @@ function vInicio() {
   const gruposDe = id => { const sp = sp0(id); if (!sp) return ''; return `<div class="sph"><h3>${BOLT}Grupos de ${SPORT[id].name}</h3><button class="lnk" data-t="${id}">Ver detalle →</button></div>${groupsOro(sp)}`; };
   const hero = `<section class="hero"><div><div class="kick">Intercarreras USM 2026</div><h2>ELI en la <em>cancha</em></h2><p>Próximos partidos, crónicas y tablas de todos los deportes colectivos.</p>
   <div class="rec"><div><b>${r.pj}</b><span>Jugados</span></div><div><b>${r.g}</b><span>Ganados</span></div><div><b>${r.e}</b><span>Empates</span></div><div><b>${r.p}</b><span>Perdidos</span></div></div></div>
-  <div class="emblem" role="img" aria-label="Escudo Intercarreras USM 2026"></div></section>`;
+  <img class="fullemb big" src="../portada/intercarrera.png" alt="Escudo Intercarreras USM 2026"></section>`;
   return compose('inicio', [['hero', hero, 1], ['prox', `<h3>${BOLT}Próximos partidos de ELI</h3>${prox}`, 1], ['cro', `<h3>${BOLT}Crónicas de ELI</h3>${crH}`, 1],
     ...TEAM_SPORTS.map(id => ['g' + id, gruposDe(id), 1]),
     ['nota', '<p class="mut sm" style="margin-top:14px">Los datos salen del Excel de programación; si cambian, el sitio se actualiza solo. Atletismo y natación están en la pestaña Calendario.</p>', 1]]);
