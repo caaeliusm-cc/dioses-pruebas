@@ -5,7 +5,7 @@
   const draw = list => {
     const bar = document.querySelector('.brand > div:last-child'); if (!bar) return; let w = document.getElementById('edsel'); if (w) w.remove();
     w = document.createElement('div'); w.id = 'edsel'; w.className = 'edsel';
-    w.innerHTML = '<button type="button" class="acc" id="edbtn" aria-haspopup="true" aria-expanded="false">Edición ' + CUR + ' <span class="car">▾</span></button><div class="edmenu" id="edmenu" hidden><div class="edh">Ediciones</div>' +
+    w.innerHTML = '<button type="button" class="acc" id="edbtn" aria-haspopup="true" aria-expanded="false">Edición ' + CUR + ' <span class="edcar">▾</span></button><div class="edmenu" id="edmenu" hidden><div class="edh">Ediciones</div>' +
       list.slice().sort((a, b) => b.anio - a.anio).map(e => '<a class="edi' + (e.anio === CUR ? ' on' : '') + '" href="' + BASE + e.ruta + '"><b>' + e.anio + '</b><small>' + (e.estado || '') + '</small></a>').join('') + '</div>';
     bar.insertBefore(w, bar.firstChild);
     const btn = w.querySelector('#edbtn'), m = w.querySelector('#edmenu');

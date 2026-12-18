@@ -242,7 +242,9 @@
     const sl = items.length ? items.map(i => {
       if (i.tipo === 'vivo') return { k: 'En vivo · ahora', vis: smatch(i.local, i.visita, i.marcador), h: i.texto, p: 'Sigue el marcador y los goles minuto a minuto desde la sección Partidos.' };
       if (i.tipo === 'aviso') return { k: 'Reprogramación', vis: smatch(i.local, i.visita), h: 'Partido por reprogramar', p: i.texto };
-      return { k: 'Crónica' + (i.fecha ? ' · ' + fdate(i.fecha) : ''), vis: i.ganador ? `<div class="swin">${lg(i.ganador, 'xl')}<span>Ganó ${esc(i.ganador)} ${esc(i.marcador)}</span></div>` : smatch(i.local, i.visita, i.marcador), h: i.ganador ? 'Victoria de ' + i.ganador : 'Empate en el Grupo ' + i.grupo, p: i.texto };
+      const champ = i.grupo === 'KO' && /campeón del torneo/.test(i.texto || '');
+      if (champ) return { k: 'Campeón del torneo', vis: `<div class="swin">${lg(i.ganador, 'xl')}<span>Campeón ${esc(i.ganador)} ${esc(i.marcador)}</span></div>`, h: '¡' + i.ganador + ', campeón!', p: i.texto };
+      return { k: 'Crónica' + (i.fecha ? ' · ' + fdate(i.fecha) : ''), vis: i.ganador ? `<div class="swin">${lg(i.ganador, 'xl')}<span>Ganó ${esc(i.ganador)} ${esc(i.marcador)}</span></div>` : smatch(i.local, i.visita, i.marcador), h: i.ganador ? 'Victoria de ' + i.ganador : (i.grupo === 'KO' ? 'Definición por penales' : 'Empate en el Grupo ' + i.grupo), p: i.texto };
     }) : [{ k: 'Dioses del Olimpo · Fútbol 7', vis: '', h: 'Arranca el campeonato', p: 'Sigue los partidos, las tablas y los goleadores del campeonato de fútbol 7 del departamento, todo en un solo lugar.' }];
     return `<section class="hero" data-car="${sl.length}"><div class="tx"><div class="kick2">Resumen del campeonato</div>
       <div class="slides" aria-live="polite">${sl.map((s, n) => `<div class="slide ${n === 0 ? 'on' : ''}"><div class="kick">${esc(s.k)}</div>${s.vis}<h2>${esc(s.h)}</h2><p>${esc(s.p)}</p></div>`).join('')}</div>
@@ -252,7 +254,7 @@
   function wkRow(m) {
     const [a, b] = E.goalsOf(m), live = E.isLive(m), done = E.isPlayed(m), hr = hora(m);
     const mid = live || done ? `<b class="wsc">${a ?? 0}<i>-</i>${b ?? 0}</b><span class="wst ${live ? 'lv' : 'ok'}">${live ? liveTxt(m) : 'Final'}</span>` : m.estado === 'por reprogramar' ? '<b class="wsc small">vs</b><span class="wst warn">Por reprogramar</span>' : `<b class="wsc small">${hr ? hr + ' h' : 'vs'}</b><span class="wst">${m.bloque ? 'Bloque ' + m.bloque : 'Por definir'}</span>`;
-    return `<a class="wk" href="#partido-${m.id}"><div class="wkt">${lg(m.local, 'l')}<span>${esc(m.local)}</span></div><div class="wkm">${mid}</div><div class="wkt">${lg(m.visita, 'l')}<span>${esc(m.visita)}</span></div><div class="wkx"><span>Grupo ${m.grupo}</span>${hr && (live || done) ? `<span>${hr} h</span>` : ''}${m.arbitro ? `<span>Árbitro: ${esc(m.arbitro)}</span>` : ''}</div></a>`;
+    return `<a class="wk" href="#partido-${m.id}"><div class="wkt">${lg(m.local, 'l')}<span>${esc(m.local)}</span></div><div class="wkm">${mid}</div><div class="wkt">${lg(m.visita, 'l')}<span>${esc(m.visita)}</span></div><div class="wkx"><span>${ph(m)}</span>${hr && (live || done) ? `<span>${hr} h</span>` : ''}${m.arbitro ? `<span>Árbitro: ${esc(m.arbitro)}</span>` : ''}</div></a>`;
   }
   function partidoBlock() {
     const lv = S.matches.find(E.isLive);
