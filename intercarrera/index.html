@@ -264,6 +264,39 @@ html[data-theme=dark] .pts span{color:#cfd8e6}html[data-theme=dark] .pts b{color
 .hero .fullemb.big{height:578px;width:auto;max-width:none;flex:none;margin:-165px -125px -168px -125px;pointer-events:none;filter:drop-shadow(0 8px 16px rgba(20,35,59,.28))}
 @media(max-width:820px){.hero .fullemb.big{height:296px;margin:-85px -63px -86px -63px}}
 .hero{overflow:visible}
+
+/* inicio estilo Dioses: tarjeta de crónicas con mascota + partidos al lado */
+.htop{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:stretch;margin:6px 0 4px}
+.hcard{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:28px 30px;border-radius:26px;border:1px solid rgba(229,185,74,.7);background:linear-gradient(135deg,#ffffff 0%,#faf1d8 100%);box-shadow:0 10px 30px rgba(20,35,59,.12);min-height:380px;overflow:hidden}
+.hc-t{flex:1;min-width:0;z-index:1}
+.hcard .kick{font:600 13px Oswald;letter-spacing:3px;text-transform:uppercase;color:#8a6409}
+.hcard .kick2{font:600 13px Oswald;letter-spacing:2.5px;text-transform:uppercase;color:#0f2748;margin-top:8px}
+.hcard h2{font:700 clamp(30px,3.6vw,46px)/1.02 Oswald;color:#0f2748;margin:10px 0 8px;text-transform:none}
+.hcard h2 em{color:#a8780a}
+.hcs{display:inline-block;font:700 28px Oswald;padding:2px 14px;border-radius:12px;border:2px solid #8b97a8;color:#55657b;margin-bottom:8px}
+.hcs.G{background:#e5b94a;border-color:#e5b94a;color:#0f2748}.hcs.E{border-color:#e5b94a;color:#8a6409}
+.hcard p{color:#3c4d63;font-size:17px;line-height:1.5;max-width:460px}
+.hnav{display:flex;align-items:center;gap:12px;margin:16px 0 12px}
+.arr{width:40px;height:40px;border-radius:50%;border:1.5px solid #0f2748;background:#fff;color:#0f2748;font:700 20px Oswald;cursor:pointer}
+.dots{display:flex;gap:8px}.dot{width:10px;height:10px;border-radius:999px;border:0;background:#c9d1dd;cursor:pointer;padding:0}.dot.on{width:30px;background:#0f2748}
+.hbtn{display:flex;gap:10px;flex-wrap:wrap}
+.hcard .fullemb.hemb{height:470px;width:auto;max-width:none;flex:none;margin:-134px -101px -136px -102px;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(20,35,59,.28))}
+.hside{border-radius:26px;background:#fff;border:1px solid rgba(20,35,59,.12);box-shadow:0 10px 30px rgba(20,35,59,.10);padding:20px;display:flex;flex-direction:column;max-height:430px}
+.hs-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:2px solid #e5b94a;padding-bottom:10px;margin-bottom:10px}
+.hs-h h3{margin:0;font:700 24px Oswald;letter-spacing:1px;text-transform:uppercase;color:#0f2748}
+.hs-l{overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.pm{display:grid;grid-template-columns:78px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:#f3f1ea;border:1px solid rgba(20,35,59,.10)}
+.pm .pd b{display:block;font:700 22px/1 Oswald;color:#8a6409}.pm .pd span{font:600 11px Oswald;letter-spacing:1px;color:#55657b}
+.pm small{font:600 11px Oswald;letter-spacing:1.5px;text-transform:uppercase;color:#55657b}
+.pm .pv{font:600 17px Oswald;color:#0f2748}.pm .pv b{color:#8a6409}.pm .pv .eli{background:#fbe7a0;padding:0 5px;border-radius:5px}
+.pm .pw{font-size:13px;color:#55657b}
+html[data-theme=dark] .hcard{background:linear-gradient(135deg,#10233f,#0b1a30);border-color:rgba(229,185,74,.6)}
+html[data-theme=dark] .hcard h2,html[data-theme=dark] .hcard .kick2{color:#fff}html[data-theme=dark] .hcard p{color:#c9d6e4}
+html[data-theme=dark] .hside{background:#0f2036;border-color:rgba(255,255,255,.12)}html[data-theme=dark] .hs-h h3,html[data-theme=dark] .pm .pv{color:#fff}
+html[data-theme=dark] .pm{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+html[data-theme=dark] .arr{background:transparent;color:#fff;border-color:#fff}html[data-theme=dark] .dot.on{background:#e5b94a}
+@media(max-width:900px){.htop{grid-template-columns:1fr}.hcard{flex-direction:column-reverse;align-items:flex-start;padding:22px 20px;min-height:0}.hcard .fullemb.hemb{height:300px;margin:-86px -64px -87px -65px;align-self:center}.hside{max-height:none}.hs-l{overflow:visible}.pm{grid-template-columns:70px 1fr}.pm .pill{grid-column:1/-1;justify-self:start}}
+.hs-h .lnk{white-space:nowrap}.hs-h h3{font-size:22px}@media(max-width:900px){.hs-h{flex-wrap:wrap}.hs-h .lnk{order:3}}
 </style></head><body>
 <div class="wrap"><header class="top"><img src="../portada/logo-caa.png" alt="CAA ELI"><div><h1>Intercarreras <em>USM 2026</em></h1><small>Ingeniería Eléctrica · Centro de Alumnos</small></div><a class="back" href="../portada/">← Deportes CAA ELI</a><button class="back" id="theme" type="button" aria-label="Cambiar tema"></button></header>
 <nav class="tabs" id="tabs"></nav><main id="view"></main><div class="foot" id="foot"></div></div>
@@ -516,24 +549,27 @@ const groupsOf = (sp, fn) => ['grupos', 'oro'].map(k => { const st = standings(s
 
 /* ---------- inicio ---------- */
 function vInicio() {
-  const r = eliRecord(DB);
   const eliNext = [];
   DB.sports.forEach(sp => { if (TEAM_SPORTS.includes(sp.id)) eliMatches(sp).forEach(m => { if (!info(m).played && !info(m).bye) eliNext.push({ m, id: sp.id }); }); });
   eliNext.sort((a, b) => cmpM(a.m, b.m));
-  let prox;
-  if (eliNext.length) prox = eliNext.slice(0, 6).map(x => matchRow(x.m, x.id)).join('');
-  else {
-    const rest = []; DB.sports.forEach(sp => { if (TEAM_SPORTS.includes(sp.id)) pending(sp).forEach(m => rest.push({ m, id: sp.id })); }); rest.sort((a, b) => cmpM(a.m, b.m));
-    prox = `<div class="note" style="margin-bottom:10px">ELI ya no tiene partidos por jugar en el Intercarreras. Esto es lo que queda del torneo:</div>${rest.length ? rest.slice(0, 6).map(x => matchRow(x.m, x.id)).join('') : '<div class="card mut">No quedan partidos pendientes.</div>'}`;
-  }
-  const cr = cronicas(), crH = cr.length ? cr.slice(0, 6).map(cronCard).join('') : '<div class="card mut">Aquí aparecerán las crónicas a medida que ELI juegue.</div>';
+  let list = eliNext, ttl = 'Partidos de ELI', sub = 'Lo que viene según la programación';
+  if (!eliNext.length) { list = []; DB.sports.forEach(sp => { if (TEAM_SPORTS.includes(sp.id)) pending(sp).forEach(m => list.push({ m, id: sp.id })); }); list.sort((a, b) => cmpM(a.m, b.m)); ttl = 'Lo que queda del torneo'; sub = 'ELI ya no tiene partidos por jugar'; }
+  const pm = x => { const m = x.m, d = pd(m.f), st = mStatus(m, sp0(x.id)); return `<div class="pm"><div class="pd"><b>${m.h || '—'}</b><span>${DIAS[d.getUTCDay()].toUpperCase()} ${d.getUTCDate()} ${MESES[d.getUTCMonth()].toUpperCase()}</span></div><div class="pi"><small>${SPORT[x.id].name} · ${esc(pname(m))}${esc(grp(m))}</small><div class="pv">${teamHtml(m.a)} <b>vs</b> ${teamHtml(m.b)}</div><div class="pw">${esc(m.r)}</div></div>${st.k === 'ok' || st.k === 'pend' || st.k === 'sin' ? `<span class="pill s-${st.k}">${st.t}</span>` : ''}</div>`; };
+  const side = `<div class="hside"><div class="hs-h"><div><h3>${ttl}</h3><div class="mut sm">${sub}</div></div><button class="lnk" data-t="calendario">Ver calendario</button></div><div class="hs-l">${list.length ? list.slice(0, 12).map(pm).join('') : '<div class="card mut">No quedan partidos pendientes.</div>'}</div></div>`;
+  const cr = cronicas().slice(0, 6);
+  window.CR = cr.map(c => { const t = cronText(c), d = pd(c.m.f); return { k: `${SPORT[c.sp.id].name} · ${pname(c.m)}${grp(c.m)}`, h: t.head, b: t.body.replace(/^[^.]*\.\s*/, ''), sc: `${c.v.me}–${c.v.ot}`, r: c.v.res, d: `${d.getUTCDate()} ${MESES[d.getUTCMonth()]}.` }; });
+  const dots = cr.map((_, i) => `<button type="button" class="dot ${i ? '' : 'on'}" data-ci="${i}" aria-label="Crónica ${i + 1}"></button>`).join('');
+  const c0 = window.CR[0];
+  const big = `<div class="hcard"><div class="hc-t"><div class="kick">Crónicas de ELI</div>${c0 ? `<div class="kick2" id="hck">${esc(c0.k)} · ${c0.d}</div><h2 id="hch">${esc(c0.h)}</h2><div class="hcs ${c0.r}" id="hcs">${c0.sc}</div><p id="hcb">${esc(c0.b)}</p>
+  <div class="hnav"><button type="button" class="arr" data-cn="-1">‹</button><div class="dots">${dots}</div><button type="button" class="arr" data-cn="1">›</button></div>` : '<h2>ELI en la <em>cancha</em></h2><p>Aquí aparecerán las crónicas a medida que ELI juegue.</p>'}
+  <div class="hbtn"><button type="button" class="btn" data-t="calendario">Ver calendario</button><button type="button" class="btn sec" data-t="difusion">Difusión</button></div></div>
+  <img class="fullemb hemb" src="../portada/intercarrera.png" alt="Escudo Intercarreras USM 2026"></div>`;
+  const top = `<section class="htop">${big}${side}</section>`;
+  const all = cronicas();
   const gruposDe = id => { const sp = sp0(id); if (!sp) return ''; return `<div class="sph"><h3>${BOLT}Grupos de ${SPORT[id].name}</h3><button class="lnk" data-t="${id}">Ver detalle →</button></div>${groupsOro(sp)}`; };
-  const hero = `<section class="hero"><div><div class="kick">Intercarreras USM 2026</div><h2>ELI en la <em>cancha</em></h2><p>Próximos partidos, crónicas y tablas de todos los deportes colectivos.</p>
-  <div class="rec"><div><b>${r.pj}</b><span>Jugados</span></div><div><b>${r.g}</b><span>Ganados</span></div><div><b>${r.e}</b><span>Empates</span></div><div><b>${r.p}</b><span>Perdidos</span></div></div></div>
-  <img class="fullemb big" src="../portada/intercarrera.png" alt="Escudo Intercarreras USM 2026"></section>`;
-  return compose('inicio', [['hero', hero, 1], ['prox', `<h3>${BOLT}Próximos partidos de ELI</h3>${prox}`, 1], ['cro', `<h3>${BOLT}Crónicas de ELI</h3>${crH}`, 1],
+  return compose('inicio', [['top', top, 1], ['cro', `<details class="card dt"><summary>Todas las crónicas de ELI (${all.length})</summary><div style="margin-top:10px">${all.map(cronCard).join('')}</div></details>`, 1],
     ...TEAM_SPORTS.map(id => ['g' + id, gruposDe(id), 1]),
-    ['nota', '<p class="mut sm" style="margin-top:14px">Los datos salen del Excel de programación; si cambian, el sitio se actualiza solo. Atletismo y natación están en la pestaña Calendario.</p>', 1]]);
+    ['nota', '<p class="mut sm" style="margin-top:14px">Los datos salen del Excel de programación; si cambian, el sitio se actualiza solo. Atletismo, natación y ajedrez tienen su propia pestaña.</p>', 1]]);
 }
 function groupsOro(sp) { return groupsOf(sp, mini).map(b => `<div class="phl">${b.k === 'oro' ? 'Segunda fase · Grupos Oro' : 'Fase de grupos'}</div><div class="grid g3 stk">${b.html}</div>`).join(''); }
 
@@ -883,6 +919,8 @@ function bind() {
   bindEdit();
   document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.tab = b.dataset.t; history.replaceState(null, '', '#' + S.tab); render(); window.scrollTo(0, 0); });
   document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const t = document.querySelector('.blk[data-b="' + b.dataset.go + '"]'); if (!t) return; const d = t.querySelector('details'); if (d) d.open = true; const y = t.getBoundingClientRect().top + window.scrollY - 14; window.scrollTo({ top: y, behavior: 'smooth' }); });
+  if ($('#hch') && window.CR && window.CR.length) { let ci = 0; const go = i => { const n = window.CR.length; ci = (i + n) % n; const c = window.CR[ci]; $('#hck').textContent = c.k + ' · ' + c.d; $('#hch').textContent = c.h; $('#hcb').textContent = c.b; const sc = $('#hcs'); sc.textContent = c.sc; sc.className = 'hcs ' + c.r; document.querySelectorAll('.dot').forEach((d, k) => d.classList.toggle('on', k === ci)); };
+    document.querySelectorAll('[data-cn]').forEach(b => b.onclick = () => go(ci + (+b.dataset.cn))); document.querySelectorAll('[data-ci]').forEach(b => b.onclick = () => go(+b.dataset.ci)); }
   document.querySelectorAll('[data-only]').forEach(b => b.onclick = () => { S.only = b.dataset.only === '1'; S.week = null; render(); });
   document.querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { S.sport = b.dataset.sp; render(); });
     document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const ws = weeksOf(DB, S.only), k = ws.indexOf(S.week) + (+b.dataset.w); if (ws[k]) { S.week = ws[k]; render(); } });
