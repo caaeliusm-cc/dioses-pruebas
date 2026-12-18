@@ -338,20 +338,48 @@
     'SAN MARINO': 'linear-gradient(90deg,#4d8fd0,#9ccbf0)',
     'PELACABLES FC': 'linear-gradient(90deg,#0b3560 0%,#1f6fb0 55%,#a9d3f2 100%)'
   };
-  function vEquipos() {
-    const bg = t => { if (TEAM_BG[t]) return TEAM_BG[t]; const c = D.colors[t] || []; return c.length > 1 ? `linear-gradient(90deg,${c.join(',')})` : (c[0] || '#1f3a5f'); };
-    return `<div class="teams tm2">${Object.keys(D.teams).sort().map(t => { const r = E.standings(S.matches, D.teams, D.teams[t]).find(x => x.equipo === t); return `<a class="tcard tc2" href="${teamHref(t)}" style="background:${bg(t)}">${lg(t, 'xl')}<div class="tx"><div class="nm">${esc(t)}</div><small>${gtxt(D.teams[t])} · ${r.pos}.º · ${r.pts} pts</small></div></a>`; }).join('')}</div>`;
+  const nzp = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const initials = n => { const w = String(n).trim().split(/\s+/); return ((w[0] || '')[0] || '') + ((w.length > 1 ? w[1] : '')[0] || ''); };
+  function teamInfo(t) {
+    const r = E.standings(S.matches, D.teams, D.teams[t]).find(x => x.equipo === t);
+    const all = S.matches.filter(m => (m.local === t || m.visita === t) && E.isPlayed(m)).sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''));
+    const form = all.map(m => { const [a, b] = E.goalsOf(m), me = m.local === t ? a : b, ot = m.local === t ? b : a; return me > ot ? 'G' : me < ot ? 'P' : 'E'; });
+    const M = koModel(), champ = M.outcome('FIN'), ko = all.filter(m => m.grupo === 'KO');
+    let fin = null, rk = 5;
+    if (champ && champ.w === t) { fin = 'Campeón'; rk = 0; }
+    else if (champ && champ.l === t) { fin = 'Subcampeón'; rk = 1; }
+    else if (ko.length) { const f = ko.map(m => m.fase || '').join('|'); if (/Semifinal/.test(f)) { fin = 'Semifinalista'; rk = 2; } else if (/Cuartos/.test(f)) { fin = 'Cuartos de final'; rk = 3; } else { fin = 'Repechaje'; rk = 4; } }
+    else if (champ || S.matches.some(m => m.grupo === 'KO' && E.isPlayed(m))) { fin = 'Fase de grupos'; rk = 5; }
+    return { r, form, fin, rk };
   }
+  function vEquipos() {
+    const bg = t => TEAM_BG[t] || 'linear-gradient(90deg,#1f3a5f,#2b5a96)';
+    const list = Object.keys(D.teams).map(t => ({ t, ...teamInfo(t) }));
+    const hasFin = list.some(x => x.fin);
+    list.sort((a, b) => hasFin ? (a.rk - b.rk || b.r.pts - a.r.pts || b.r.dif - a.r.dif || a.t.localeCompare(b.t)) : a.t.localeCompare(b.t));
+    return `<div class="tkgrid">${list.map(({ t, r, form, fin, rk }) => `<a class="tk ${rk === 0 ? 'champ' : ''}" href="${teamHref(t)}" style="--bg:${bg(t)}">
+      <div class="tkband"></div>${rk === 0 ? '<span class="tkcrown" title="Campeón">🏆</span>' : ''}
+      <div class="tkcrest">${lg(t, 'xl')}</div>
+      <h3 class="tknm">${esc(t)}</h3>
+      <div class="tkchips"><span class="tkc">${gtxt(D.teams[t])}</span>${fin ? `<span class="tkc ${rk <= 1 ? 'gold' : ''}">${fin}</span>` : ''}</div>
+      <div class="tkst"><div><b>${r.pts}</b><small>Pts</small></div><div><b>${r.gf}-${r.gc}</b><small>Goles</small></div><div><b>${r.dif > 0 ? '+' : ''}${r.dif}</b><small>Dif</small></div></div>
+      <div class="tkform" title="Resultados en orden">${form.map(f => `<i class="${f}">${f}</i>`).join('')}</div>
+      <span class="tkgo">Ver equipo →</span></a>`).join('')}</div>`;
+  }
+
 
 
   function vEquipo(t) {
     const g = D.teams[t], r = E.standings(S.matches, D.teams, g).find(x => x.equipo === t);
     const ms = S.matches.filter(m => m.local === t || m.visita === t).sort((a, b) => (a.fecha || '9').localeCompare(b.fecha || '9'));
-    const gl = E.scorers(S.matches, D.teams).filter(s => s.equipo === t);
+    const gl = E.scorers(S.matches, D.teams).filter(s => s.equipo === t), ti = teamInfo(t);
+    const gOf = n => { const w = nzp(n).split(/\s+/); const hit = gl.filter(x => nzp(x.jugador).split(/\s+/).every(k => w.includes(k))); return hit.reduce((q, x) => q + x.goles, 0); };
+    const roster = (S.players[t] || []).slice().sort((p, q) => (q.capitan - p.capitan) || (q.delegado - p.delegado));
     return `<a class="back" href="#equipos">← Equipos</a><div class="grid two"><div class="grid">
-      <section class="card"><div class="ez">${lg(t, 'l')}<h2 style="margin:0">${esc(t)}</h2></div><p class="note" style="margin:8px 0">${gtxt(g)} · ${r.pos}° lugar</p><div class="scroll"><table class="ft"><thead><tr><th>PJ</th><th>PG</th><th>PE</th><th>PP</th><th>GF</th><th>GC</th><th>DIF</th><th>PTS</th></tr></thead><tbody><tr><td>${r.pj}</td><td>${r.pg}</td><td>${r.pe}</td><td>${r.pp}</td><td>${r.gf}</td><td>${r.gc}</td><td>${r.dif}</td><td class="pts">${r.pts}</td></tr></tbody></table></div></section>
+      <section class="thero" style="--bg:${TEAM_BG[t] || 'linear-gradient(90deg,#1f3a5f,#2b5a96)'}"><div class="thtop">${lg(t, 'xl')}<div class="thid"><small>${gtxt(g)} · ${r.pos}.º lugar${ti.fin ? ' · ' + ti.fin : ''}</small><h2>${esc(t)}</h2><div class="tkform">${ti.form.map(f => `<i class="${f}">${f}</i>`).join('')}</div></div></div>
+      <div class="thst">${[['PJ', r.pj], ['PG', r.pg], ['PE', r.pe], ['PP', r.pp], ['GF', r.gf], ['GC', r.gc], ['DIF', r.dif], ['PTS', r.pts]].map(([k, v]) => `<div class="${k === 'PTS' ? 'pt' : ''}"><b>${v}</b><small>${k}</small></div>`).join('')}</div></section>
       <section class="fgroup"><h2 class="gh">Partidos</h2><div class="tiles one">${ms.map(matchTile).join('')}</div></section></div>
-      <div class="grid"><section class="card"><h2>Plantel</h2>${S.players[t].length ? `<ul class="champs">${S.players[t].map(p => `<li><span>${esc(p.nombre)}</span><span>${p.capitan ? '<span class="tag">Capitán</span> ' : ''}${p.delegado ? '<span class="tag ok">Delegado</span>' : ''}</span></li>`).join('')}</ul>` : '<div class="empty">Este equipo aún no tiene plantel cargado.</div>'}<p class="note">Solo se muestran nombres. RUT, correo y teléfono quedan fuera de la página pública.</p></section>
+      <div class="grid"><section class="card"><h2>Plantel <small class="note" style="font-weight:400">· ${roster.length} jugadores</small></h2>${roster.length ? `<div class="roster" style="--bg:${TEAM_BG[t] || '#1f3a5f'}">${roster.map(p => { const k = gOf(p.nombre); return `<div class="pc"><span class="av">${esc(initials(p.nombre))}</span><span class="pn">${esc(p.nombre)}</span><span class="pb">${p.capitan ? '<span class="tag gold">Capitán</span>' : ''}${p.delegado ? '<span class="tag ok">Delegado</span>' : ''}${k ? `<span class="pg">⚽ ${k}</span>` : ''}</span></div>`; }).join('')}</div>` : '<div class="empty">Este equipo aún no tiene plantel cargado.</div>'}<p class="note">Solo se muestran nombres. RUT, correo y teléfono quedan fuera de la página pública.</p></section>
       <section class="card"><h2>Goleadores del equipo</h2>${gl.length ? `<ul class="champs">${gl.map(s => `<li><span>${esc(s.jugador)}</span><b>${s.goles}</b></li>`).join('')}</ul>` : '<div class="empty">Sin goles todavía.</div>'}</section></div></div>`;
   }
 
@@ -1256,24 +1284,35 @@
     return { slots, res, outcome, complete };
   }
   const COPA_SVG = '<svg viewBox="0 0 100 130" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#f6d66b"/><stop offset=".5" stop-color="#e5b94a"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs><path d="M25 8h50v30c0 20-12 32-25 34-13-2-25-14-25-34z" fill="url(#gg)"/><path d="M25 14H10c0 18 6 28 18 32M75 14h15c0 18-6 28-18 32" fill="none" stroke="url(#gg)" stroke-width="6" stroke-linecap="round"/><rect x="44" y="70" width="12" height="22" fill="url(#gg)"/><path d="M30 100h40l-6-10H36z" fill="url(#gg)"/><rect x="26" y="100" width="48" height="12" rx="3" fill="url(#gg)"/><rect x="32" y="112" width="36" height="10" rx="3" fill="#8a5d00"/></svg>';
-  function bmRows(k, M) {
+  function kCard(k, M, big) {
     const s = M.slots[k], r = M.res(k), o = M.outcome(k), ed = can('encuentros'), tied = r.ga != null && r.ga !== '' && r.ga === r.gb;
-    const row = (side, lbl, team, g, p) => `<div class="br ${o && o.w === team ? 'win' : ''}">${team ? lg(team, 's') : '<span class="bq">?</span>'}<span class="bn">${team ? esc(team) : `<em>${lbl}</em>`}</span>${ed && s.a && s.b ? `<input class="ki" type="number" min="0" data-k="${k}" data-f="g${side}" value="${g ?? ''}" aria-label="Goles ${esc(team || lbl)}">${tied ? `<input class="ki pen" type="number" min="0" data-k="${k}" data-f="p${side}" value="${p ?? ''}" aria-label="Penales ${esc(team || lbl)}" title="Penales">` : ''}` : `<b class="bs">${g ?? ''}${tied && p != null ? ` <small>(${p})</small>` : ''}${tied && p == null && o && o.w === team ? ' <small title="Pasó por penales">(pen.)</small>' : ''}</b>`}</div>`;
-    return `<div class="bm">${row('a', s.la, s.a, r.ga, r.pa)}${row('b', s.lb, s.b, r.gb, r.pb)}</div>${tied ? `<div class="note" style="text-align:center">${o ? 'Empate: pasó por penales.' : 'Empate: define por penales (3 por equipo).'}</div>` : ''}`;
+    const mm = s.a && s.b ? S.matches.find(m => m.grupo === 'KO' && ((m.local === s.a && m.visita === s.b) || (m.local === s.b && m.visita === s.a))) : null;
+    const meta = mm && mm.fecha ? `${fdate(mm.fecha)}${mm.bloque ? ' · ' + mm.bloque + ' h' : ''}` : '';
+    const row = (side, lbl, team, g, p) => {
+      const win = o && o.w === team, lose = o && o.l === team;
+      const sc = ed && s.a && s.b ? `<input class="ki" type="number" min="0" data-k="${k}" data-f="g${side}" value="${g ?? ''}" aria-label="Goles ${esc(team || lbl)}">${tied ? `<input class="ki pen" type="number" min="0" data-k="${k}" data-f="p${side}" value="${p ?? ''}" aria-label="Penales ${esc(team || lbl)}" title="Penales">` : ''}` : `<b class="ks">${g ?? ''}${tied && p != null ? `<small>(${p})</small>` : ''}${tied && p == null && win ? '<small title="Pasó por penales">pen.</small>' : ''}</b>`;
+      return `<div class="kr ${win ? 'win' : ''} ${lose ? 'lose' : ''}">${team ? lg(team, 'm') : '<span class="kq">?</span>'}<span class="kn">${team ? esc(team) : `<em>${lbl}</em>`}</span>${win ? '<i class="kw" aria-hidden="true">▶</i>' : ''}${sc}</div>`;
+    };
+    return `<div class="kc ${big ? 'big' : ''}">${meta ? `<div class="kmeta">${meta}</div>` : ''}${row('a', s.la, s.a, r.ga, r.pa)}${row('b', s.lb, s.b, r.gb, r.pb)}${tied ? `<div class="knote">${o ? 'Empate: pasó por penales' : 'Empate: define por penales (3 por equipo)'}</div>` : ''}</div>`;
   }
-  const bmc = (k, M, head) => `<div class="bh">${head}</div>${bmRows(k, M)}`;
   function vCruces() {
-    const M = koModel(), champ = M.outcome('FIN'), copa = ASSETS.copa ? `<img src="${blobOf(ASSETS.copa)}" alt="Copa">` : COPA_SVG;
+    const M = koModel(), champ = M.outcome('FIN'), copa = ASSETS.copa ? `<img src="${blobOf(ASSETS.copa)}" alt="Copa">` : COPA_SVG, anio = (D.edicion && D.edicion.anio) || '';
+    const rep = S.matches.find(m => m.grupo === 'KO' && /^Repechaje/.test(m.fase || '') && E.isPlayed(m));
+    const hero = champ
+      ? `<div class="khero"><div class="kcopa">${copa}</div><div class="kct"><small>Campeón${anio ? ' · Edición ' + anio : ''}</small><b>${esc(champ.w)}</b></div>${lg(champ.w, 'xl')}</div>`
+      : `<div class="khero"><div class="kcopa">${copa}</div><div class="kct"><small>Camino a la gran final</small><b>Fase eliminatoria</b></div></div>`;
     return `<section class="panel"><div class="panel-h"><span>Fase eliminatoria</span><span class="tag ${M.complete ? 'ok' : ''}">${M.complete ? 'Fase de grupos terminada' : 'Provisorio'}</span></div><div class="body">
-      <p class="note" style="margin-top:0">Según las bases: los 2.º y 3.º de cada grupo juegan una eliminatoria (2.º cabeza de serie contra el 3.º del grupo opuesto). Los ganadores van a semifinales, donde esperan los 1.º. ${M.complete ? '' : 'Los cruces se ordenan solos con la tabla actual y quedan definitivos al terminar la fase de grupos.'}</p>
-      <div class="bracket">
-        <div class="bcol qf">${bmc('QF2', M, 'Eliminatoria 2')}</div><div class="bln"><span>ELIM.</span></div>
-        <div class="bcol sf">${bmc('SF1', M, 'Semifinal 1')}</div><div class="bln"><span>SEMI</span></div>
-        <div class="bcenter"><div class="copa">${copa}</div>${champ ? `<div class="champ2">${lg(champ.w, 'm')}<div><small>CAMPEÓN</small><b>${esc(champ.w)}</b></div></div>` : ''}${bmc('FIN', M, 'Gran final')}${bmc('TER', M, 'Tercer lugar')}</div>
-        <div class="bln"><span>SEMI</span></div><div class="bcol sf">${bmc('SF2', M, 'Semifinal 2')}</div>
-        <div class="bln"><span>ELIM.</span></div><div class="bcol qf">${bmc('QF1', M, 'Eliminatoria 1')}</div>
+      <div class="kstage">${hero}
+      <div class="kb">
+        <div class="kh" style="grid-area:h1">Eliminatorias</div><div class="kh" style="grid-area:h2">Semifinales</div><div class="kh" style="grid-area:h3">Gran final</div>
+        <div class="kcell" style="grid-area:q1">${kCard('QF2', M)}</div><div class="kln" style="grid-area:l1"></div><div class="kcell" style="grid-area:s1">${kCard('SF1', M)}</div>
+        <div class="kcell" style="grid-area:q2">${kCard('QF1', M)}</div><div class="kln" style="grid-area:l2"></div><div class="kcell" style="grid-area:s2">${kCard('SF2', M)}</div>
+        <div class="kjoin" style="grid-area:jn"><i class="t"></i><i class="b"></i><i class="v"></i><i class="m"></i></div>
+        <div class="kcell kfin" style="grid-area:fi">${kCard('FIN', M, true)}</div>
+        <div class="kcell kter" style="grid-area:te"><div class="kh gold">Tercer lugar</div>${kCard('TER', M)}</div>
       </div>
-      <p class="note">Emparejamiento de semifinales usado: el 1.º de cada grupo juega contra el ganador de la eliminatoria donde participó el 2.º del grupo opuesto (así no se repite un cruce de grupo). Las bases no lo detallan; se puede ajustar. Semifinales y final: partido único (ida y vuelta se define antes del torneo).${can('encuentros') ? ' Como organización puedes anotar los resultados en cada cruce y el ganador avanza solo.' : ''}</p></div></section>`;
+      ${rep ? `<p class="krep">Repechaje: <b>${esc(rep.local)}</b> ${E.goalsOf(rep).join(' - ')} <b>${esc(rep.visita)}</b>${rep.fecha ? ' · ' + fdate(rep.fecha) : ''}</p>` : ''}</div>
+      <p class="note">Según las bases: los 2.º y 3.º de cada grupo juegan una eliminatoria (2.º cabeza de serie contra el 3.º del grupo opuesto). Los ganadores van a semifinales, donde esperan los 1.º. ${M.complete ? '' : 'Los cruces se ordenan solos con la tabla actual y quedan definitivos al terminar la fase de grupos.'} Emparejamiento de semifinales usado: el 1.º de cada grupo juega contra el ganador de la eliminatoria donde participó el 2.º del grupo opuesto (así no se repite un cruce de grupo). Semifinales y final: partido único.${can('encuentros') ? ' Como organización puedes anotar los resultados en cada cruce y el ganador avanza solo.' : ''}</p></div></section>`;
   }
   function bindCruces() {
     document.querySelectorAll('.ki').forEach(i => i.onchange = () => { const k = i.dataset.k, f = i.dataset.f; S.ko[k] = S.ko[k] || {}; S.ko[k][f] = i.value === '' ? null : +i.value; store.set('ko', S.ko); render(); });
