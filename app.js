@@ -521,8 +521,9 @@
 
   /* ---------- encuentros (organización) ---------- */
   S.cal = null; S.calsel = null;
+  function calRange() { if (!HIST) return null; const ms = S.matches.filter(x => x.fecha).map(x => x.fecha.slice(0, 7)).sort(); return ms.length ? [ms[0], ms[ms.length - 1]] : null; }
   function calMonth() {
-    if (S.cal) return S.cal;
+    const rg = calRange(); if (S.cal) return rg ? (S.cal < rg[0] ? rg[0] : S.cal > rg[1] ? rg[1] : S.cal) : S.cal;
     const m = S.matches.find(E.isLive) || S.matches.filter(x => x.fecha && !E.isPlayed(x)).sort((a, b) => a.fecha.localeCompare(b.fecha))[0] || S.matches.filter(x => x.fecha).sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
     return (m ? m.fecha : new Date().toISOString().slice(0, 10)).slice(0, 7);
   }
@@ -553,7 +554,7 @@
   const dayGroups = (list, fn) => { const g = {}; list.forEach(m => (g[m.fecha] = g[m.fecha] || []).push(m)); return Object.keys(g).sort().map(ds => `<div class="wkday"><h4>${fdate(ds)}</h4>${g[ds].map(fn).join('')}</div>`).join(''); };
   function vCalendario() {
     const ed = can('encuentros'); if (!ed) S.cmode = 'cal'; if (ed && S.cmode === 'sorteo') return vSorteo(); if (ed && S.cmode === 'prog') return vProg();
-    const teams = Object.keys(D.teams).sort(), ym = calMonth(), [Y, Mo] = ym.split('-').map(Number), start = (new Date(Y, Mo - 1, 1).getDay() + 6) % 7, nd = new Date(Y, Mo, 0).getDate(), todayS = todayISO();
+    const teams = Object.keys(D.teams).sort(), rg = calRange(), ym = calMonth(), [Y, Mo] = ym.split('-').map(Number), start = (new Date(Y, Mo - 1, 1).getDay() + 6) % 7, nd = new Date(Y, Mo, 0).getDate(), todayS = todayISO();
     const rows = Math.ceil((start + nd) / 7), cells = []; for (let i = 0; i < rows * 7; i++) { const dn = i - start + 1; cells.push({ dn, inM: dn >= 1 && dn <= nd }); }
     const pend = S.matches.filter(m => !m.fecha), inM = S.matches.filter(m => m.fecha && m.fecha.slice(0, 7) === ym).sort(byTime), seen = [...new Set(inM.map(m => m.fecha))];
     let sel = S.calsel; if (sel !== 'pend' && !(sel && sel.slice(0, 7) === ym)) sel = seen.includes(todayS) ? todayS : (seen.find(f => f >= todayS) || seen[seen.length - 1] || `${ym}-01`); S.calsel = sel;
@@ -567,7 +568,7 @@
     const row = m => ed ? editRow(m, teams) : dk(m);
     const list = sel === 'pend' ? pend : S.matches.filter(m => m.fecha === sel).sort(byTime);
     const title = sel === 'pend' ? 'Por reprogramar' : fdate(sel), cnt = list.length ? `${list.length} ${sel === 'pend' ? 'pendiente' : 'partido'}${list.length === 1 ? '' : 's'}${sel === 'pend' ? '' : ''}` : '';
-    return `${ed ? modeBar() : ''}<div class="enc2" id="enc2"><section class="panel c34" data-span="9"><h3 class="vh">Calendario</h3><div class="cal-h2"><div class="cmt"><button type="button" data-cal="-1" aria-label="Mes anterior">◀</button><h3>${MESES_L[Mo - 1]} ${Y}</h3><button type="button" data-cal="1" aria-label="Mes siguiente">▶</button></div>
+    return `${ed ? modeBar() : ''}<div class="enc2" id="enc2"><section class="panel c34" data-span="9"><h3 class="vh">Calendario</h3><div class="cal-h2"><div class="cmt"><button type="button" data-cal="-1" aria-label="Mes anterior" ${rg && ym <= rg[0] ? 'disabled style="opacity:.3;cursor:default"' : ''}>◀</button><h3>${MESES_L[Mo - 1]} ${Y}</h3><button type="button" data-cal="1" aria-label="Mes siguiente" ${rg && ym >= rg[1] ? 'disabled style="opacity:.3;cursor:default"' : ''}>▶</button></div>
       <div class="cleg"><span><i style="background:var(--bar)"></i>Grupo A</span><span><i style="background:var(--accent)"></i>Grupo B</span><span><i style="background:var(--gold)"></i>Eliminatoria</span><span><i style="background:var(--live)"></i>En vivo</span>${pend.length ? `<button type="button" class="pchip ${sel === 'pend' ? 'on' : ''}" data-pend="1">Por reprogramar (${pend.length})</button>` : ''}</div></div>
       <div class="dcal" style="grid-template-rows:auto repeat(${rows},minmax(0,1fr))">${['LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB', 'DOM'].map(d => `<div class="wd">${d}</div>`).join('')}${cells.map(day).join('')}</div></section>
       <section class="panel c14" data-span="3"><h3 class="vh">Detalle del día</h3><div class="panel-h"><span>${title}</span>${cnt ? `<small class="pcnt">${cnt}</small>` : ''}</div><div class="body dkl">
