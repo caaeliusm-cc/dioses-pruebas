@@ -334,6 +334,17 @@ html[data-theme=dark] .hero.sm .hsub{color:#c9d6e4}
 .foot{line-height:1.6;border-top:1px solid rgba(20,35,59,.14);margin:30px auto 0;max-width:1180px}.foot b{color:var(--ink,#14233b)}
 html[data-theme=dark] .foot{border-color:rgba(255,255,255,.14)}html[data-theme=dark] .foot b{color:#fff}
 .mascot img{opacity:0;transition:opacity .25s}.mascot img.ok{opacity:1}
+/* selector de edición */
+.edsel{margin-left:auto;position:relative}.edsel .back{margin-left:0;cursor:pointer}.edsel+.back{margin-left:0}
+.edsel .car{font-size:12px;opacity:.7}
+.edmenu{position:absolute;right:0;top:calc(100% + 8px);min-width:210px;z-index:60;background:#fff;border:1px solid rgba(20,35,59,.16);border-radius:18px;box-shadow:0 14px 34px rgba(20,35,59,.22);padding:8px}
+.edmenu[hidden]{display:none}
+.edh{font:600 12px Oswald;letter-spacing:2.5px;text-transform:uppercase;color:#8a6409;padding:6px 12px 4px}
+.edi{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 12px;border-radius:12px;text-decoration:none;color:#14233b}
+.edi b{font:700 20px Oswald;letter-spacing:.5px}.edi small{font:600 12px Oswald;letter-spacing:1.2px;text-transform:uppercase;color:#55657b}
+.edi:hover{background:rgba(229,185,74,.2)}.edi.on{background:#14233b;color:#fff}.edi.on small{color:#e5b94a}
+html[data-theme=dark] .edmenu{background:#0f2036;border-color:rgba(255,255,255,.16)}html[data-theme=dark] .edi{color:#fff}html[data-theme=dark] .edi small{color:#c9d6e4}html[data-theme=dark] .edi.on{background:#e5b94a;color:#0b1626}html[data-theme=dark] .edi.on small{color:#0b1626}
+@media(max-width:820px){.edsel{margin-left:0}.edmenu{right:auto;left:0}}
 </style></head><body>
 <div class="wrap"><header class="top"><img src="../portada/logo-caa.png" alt="CAA ELI"><div><h1>Intercarreras <em>USM 2026</em></h1><small>Ingeniería Eléctrica · Centro de Alumnos</small></div><a class="back" href="../portada/">← Deportes CAA ELI</a><button class="back" id="theme" type="button" aria-label="Cambiar tema"></button></header>
 <nav class="tabs" id="tabs"></nav><main id="view"></main><div class="foot" id="foot"></div></div>
@@ -1005,4 +1016,23 @@ if (Q.get('_o')) ME.rol = 'owner';
   if (r && r.ok) { ME = { rol: r.rol, email: r.email }; try { const ls = r.datos && r.datos.inter_layout; if (ls) { const o = JSON.parse(ls); if (o.v > LY.v) { LY = o; lsSet(LK, ls); } } } catch (e) { } try { const s = r.datos && r.datos.inter; if (s) { const o = JSON.parse(s); if (o.v > DB.v) { DB = o; lsSet(CK, s); } } } catch (e) { } render(); } else if (S.tab === 'difusion') render();
 })();
 
+</script><script>window.ED_BASE='';window.ED_CUR=2026;
+/* Selector de edición: lee ediciones.json (si no está, usa la lista por defecto) */
+(function () {
+  const BASE = window.ED_BASE || '', CUR = window.ED_CUR || 2026;
+  const DEF = [{ anio: 2027, ruta: '2027/', estado: 'Próximamente' }, { anio: 2026, ruta: '', estado: 'Finalizada' }];
+  const draw = list => {
+    const top = document.querySelector('header.top'); if (!top) return; let w = document.getElementById('edsel'); if (w) w.remove();
+    w = document.createElement('div'); w.id = 'edsel'; w.className = 'edsel';
+    w.innerHTML = '<button type="button" class="back" id="edbtn" aria-haspopup="true" aria-expanded="false">Edición ' + CUR + ' <span class="car">▾</span></button><div class="edmenu" id="edmenu" hidden>' +
+      '<div class="edh">Ediciones</div>' + list.slice().sort((a, b) => b.anio - a.anio).map(e => '<a class="edi' + (e.anio === CUR ? ' on' : '') + '" href="' + BASE + e.ruta + '"><b>' + e.anio + '</b><small>' + (e.estado || '') + '</small></a>').join('') + '</div>';
+    const back = top.querySelector('a.back'); top.insertBefore(w, back || top.lastElementChild);
+    const btn = w.querySelector('#edbtn'), m = w.querySelector('#edmenu');
+    btn.onclick = ev => { ev.stopPropagation(); m.hidden = !m.hidden; btn.setAttribute('aria-expanded', String(!m.hidden)); };
+  };
+  document.addEventListener('click', ev => { const m = document.getElementById('edmenu'); if (m && !m.hidden && !ev.target.closest('#edsel')) { m.hidden = true; } });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { const m = document.getElementById('edmenu'); if (m) m.hidden = true; } });
+  draw(DEF);
+  try { fetch(BASE + 'ediciones.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (Array.isArray(j) && j.length) draw(j); }).catch(() => { }); } catch (e) { }
+})();
 </script></body></html>
