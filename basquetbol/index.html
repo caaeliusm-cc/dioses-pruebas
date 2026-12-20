@@ -533,7 +533,7 @@ function vResumen() {
   const pod = final ? `<h3>Podio</h3><div class="pod">${pd(final.s, 'p2', 2)}${pd(final.c, 'p1', 1)}${pd(final.t, 'p3', 3)}</div><p class="mut sm" style="text-align:center">4.º lugar: ${esc(final.q)} · 5.º lugar: ${esc(TB[4].n)}</p>` : '';
   const fin = FIN ? `<h3>Final</h3>${mcard(FIN)}<h3>Tercer lugar</h3>${mcard(TER)}` : '';
   const top = `<h3>Mejor ataque y defensa</h3><div class="grid g2"><div class="card"><div class="mut sm">Más puntos anotados (todos contra todos)</div><div class="big">${esc(TB.slice().sort((a, b) => b.pf - a.pf)[0].n)} · ${TB.slice().sort((a, b) => b.pf - a.pf)[0].pf}</div></div><div class="card"><div class="mut sm">Menos puntos recibidos</div><div class="big">${esc(TB.slice().sort((a, b) => a.pc - b.pc)[0].n)} · ${TB.slice().sort((a, b) => a.pc - b.pc)[0].pc}</div></div></div>`;
-  return hero + st + pod + fin + top;
+  return hero + pod + fin + top;
 }
 function mcard(p) {
   const w = wn(p), cls = p.f === 'fin' ? 'fin' : p.f === 'ter' ? 'ter' : '', tag = p.f === 'fin' ? 'Gran final' : p.f === 'ter' ? 'Tercer lugar' : '';
