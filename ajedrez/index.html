@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Torneo de Ajedrez 2026 · Deportes CAA ELI</title>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("inter_theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script><link rel="icon" href="../favicon-48.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("aj_theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script><link rel="icon" href="../favicon-48.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><style>:root{--navy:#0f2748;--gold:#e5b94a;--ink:#eaf1fb;--mut:#9fb3c8;--card:rgba(13,30,54,.74);--line:rgba(255,255,255,.14);--ok:#e5b94a;--bad:#8392a8}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -522,7 +522,7 @@ const BALL = '<svg viewBox="0 0 100 100" width="110" height="110" role="img" ari
 const mascot = id => id === 'BB' ? `<div class="mascot">${BALL}</div>` : id === 'AJ' ? `<div class="mascot"><img class="edtes ok" src="${CFG.rel ? '../portada/' : CFG.abs + 'portada/'}ajedrez.jpg" alt="Edison y Tesla frente al tablero" onerror="this.parentNode.innerHTML=''"></div>` : '';
 window.mfb = (el, id) => { if (!el.dataset.f && CFG.rel) { el.dataset.f = 1; el.src = CFG.abs + 'intercarrera/mascotas/' + id + '.png'; } else { el.parentNode.innerHTML = '<img class="fullemb" src="' + (CFG.rel ? '../portada/' : CFG.abs + 'portada/') + 'logo-caa.png" alt="CAA ELI" style="height:110px;width:auto">'; } };
 function setTabs(tabs, cur) { $('#tabs').innerHTML = tabs.map(([k, t]) => `<button type="button" class="tab ${k === cur ? 'on' : ''}" data-t="${k}">${t}</button>`).join(''); document.querySelectorAll('.tab').forEach(b => b.onclick = () => { location.hash = b.dataset.t; }); }
-function theme() { const b = $('#theme'); const set = t => { document.documentElement.dataset.theme = t; try { localStorage.setItem('inter_theme', t); } catch (e) { } b.textContent = t === 'dark' ? '☀ Tema claro' : '☾ Tema oscuro'; }; set(document.documentElement.dataset.theme || 'light'); b.onclick = () => set(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); }
+function theme() { const b = $('#theme'); const set = t => { document.documentElement.dataset.theme = t; try { localStorage.setItem('aj_theme', t); } catch (e) { } b.textContent = t === 'dark' ? '☀ Tema claro' : '☾ Tema oscuro'; }; set(document.documentElement.dataset.theme || 'dark'); b.onclick = () => set(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); }
 
 window.TC = window.TC || {};
 window.trimData = img => { /* recorta el padding transparente y reduce a <=640px de alto; devuelve dataURL */
