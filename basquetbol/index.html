@@ -586,4 +586,26 @@ window.addEventListener('hashchange', render); render(); theme();
   draw(DEF);
   try { fetch(BASE + 'ediciones.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (Array.isArray(j) && j.length) draw(j); }).catch(() => { }); } catch (e) { }
 })();
-</script></body></html>
+</script><script src="../asistente.js?v=a1"></script>
+<script>(function ADAPT(){
+  var FASE={rr:'Todos contra todos',ter:'Tercer lugar',fin:'Final'};
+  Asistente.init({
+    name:'Balón',role:'Guía del torneo Corto Circuito 3x3',colors:['#8a3f0a','#d9772b'],
+    face:function(el){el.innerHTML=BALL;},
+    hello:'¡Hola! Soy Balón, el guía del torneo Corto Circuito 3x3. Te cuento cuándo juega tu equipo, cómo va la tabla y cómo van la final y el tercer lugar. ¿Qué buscas?',
+    chips:['Partidos','Tabla','La final'],
+    suggest:['¿Cuándo juega BLACKOUT?','¿Cómo va la tabla?','¿Quién es el campeón?','¿Cómo se juega?'],
+    where:'El torneo se juega en un solo día, el lunes 5 de octubre desde las 17:45 h, con turnos de 8 minutos.',
+    about:'Corto Circuito 3x3 del CAA ELI: 5 equipos, 1 aro y 1 árbitro, en un solo día.',
+    rules:['Todos contra todos: cada equipo juega 4 partidos (10 en total).','Después se juega el partido por el 3.er lugar (3.º vs 4.º de la tabla) y la final (1.º vs 2.º).','Los resultados del 3.er lugar y de la final no suman en la tabla.','Se juega el lunes 5 de octubre desde las 17:45 h, con turnos de 8 minutos.','Reloj de lanzamiento de 12 segundos: el balón tiene que tocar el aro para reiniciarlo.','Desempate en la tabla según el reglamento FIBA 3x3 (art. 14): más victorias, luego el resultado entre empatados y luego el mayor promedio de puntos.'],
+    model:function(){
+      var ms=D.partidos.map(function(p){var pl=p.pa!=null&&p.pb!=null;return {id:p.n,fecha:D.fecha,hora:p.h,fase:FASE[p.f]||p.f,ko:p.f!=='rr',final:p.f==='fin',a:p.a,b:p.b,played:pl,sa:p.pa,sb:p.pb};});
+      var info={};D.equipos.forEach(function(t){info[t.n]='Capitán: '+t.cap+'. Titulares: '+t.tit.join(', ')+(t.res&&t.res.length?'. Reserva: '+t.res.join(', '):'')+'.';});
+      var rows=table().map(function(r){return {n:r.n,pj:r.pj,pg:r.pg,pp:r.pp,dif:(r.dif>0?'+':'')+r.dif,pts:null};});
+      function res(f){var p=D.partidos.filter(function(x){return x.f===f&&x.pa!=null&&x.pb!=null;})[0];return p?(p.pa>p.pb?{w:p.a,l:p.b}:{w:p.b,l:p.a}):null;}
+      var fin=res('fin'),ter=res('ter');
+      return {teams:D.equipos.map(function(t){return t.n;}),teamInfo:info,matches:ms,tables:[{title:'Todos contra todos',cols:[['PJ','pj'],['G','pg'],['P','pp'],['DIF','dif']],rows:rows}],champions:[{title:'Corto Circuito 3x3',champ:fin?fin.w:null,sub:fin?fin.l:null,ter:ter?ter.w:null}],note:'Los datos de este torneo todavía se están cargando.'};
+    }
+  });
+})();</script>
+</body></html>
