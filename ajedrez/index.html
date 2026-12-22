@@ -637,4 +637,30 @@ window.addEventListener('hashchange', render); render(); theme();
   try { fetch(BASE + 'ediciones.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (Array.isArray(j) && j.length) draw(j); }).catch(() => { }); } catch (e) { }
 })();
 </script><script>(function(){function f(){var s=document.querySelector(".aj-stage");if(!s)return;var top=s.getBoundingClientRect().top+window.scrollY;s.style.setProperty("--ajh",Math.max(400,window.innerHeight-top-18)+"px")}window.addEventListener("resize",f);window.addEventListener("hashchange",function(){setTimeout(f,50)});setInterval(f,500);f()})();</script>
+<script src="../asistente.js?v=a1"></script>
+<script>(function ADAPT(){
+  var base=CFG.rel?'../portada/':CFG.abs+'portada/';
+  var FASE={QF:'Cuartos de final',SF:'Semifinal',TER:'Tercer lugar',FIN:'Final'};
+  var nm=function(x){return typeof x==='string'&&x?x:null;};
+  Asistente.init({
+    name:'Tesla',role:'Guía del torneo de ajedrez',colors:['#14233b','#35598f'],
+    face:function(el){el.innerHTML='<img alt="" src="'+base+'ajedrez.jpg" style="position:absolute;width:520%;max-width:none;height:auto;left:-390%;top:-27%">';},
+    hello:'¡Hola! Soy Tesla, el guía del torneo de ajedrez. Te cuento cuándo juegas, cómo va la tabla de clasificación y cómo avanzan las llaves. ¿Qué buscas?',
+    chips:['Partidos','Tabla','Llaves'],
+    suggest:['¿Quiénes juegan en cuartos?','¿Cómo va la tabla?','¿Quién es el campeón?','¿Cómo se juega?'],
+    where:'Los partidos se juegan en '+D.lugar+'.',
+    about:'Torneo de Ajedrez 2026 del CAA ELI: 8 clasificados pasan a llaves de eliminación directa.',
+    rules:['Fase de clasificación: cada participante juega 3 partidos y pasan los 8 mejores por puntos.','Victoria 3 puntos, empate 1 y derrota 0.','Fases finales: cuartos de final, semifinales y final, más un partido por el 3.er lugar.','Cada cruce de las fases finales se juega al mejor de 3 partidas.','Cada jugador tiene 10 minutos por partida (máximo 20 minutos por partido).','Se aplica el reglamento oficial de torneo de ajedrez vigente.'],
+    model:function(){
+      var ms=[],info={},teams=D.clasif.map(function(r){return r[0];}).concat(D.fuera);
+      D.clasif.forEach(function(r){info[r[0]]='Clasificado a cuartos de final (cabeza de serie '+r[1]+').';});
+      D.fuera.forEach(function(n){info[n]='No clasificó a las fases finales.';});
+      D.fase1.forEach(function(r,i){var res=r[5];ms.push({id:i+1,fecha:r[0],hora:'bloque '+r[1],lugar:D.lugar,fase:'Clasificación · mesa '+r[2],a:r[3],b:r[4],played:res!=null,sa:res==='a'?'1':res==='e'?'½':'0',sb:res==='a'?'0':res==='e'?'½':'1'});});
+      var M=model();
+      ['QF1','QF2','QF3','QF4','SF1','SF2','TER','FIN'].forEach(function(k,i){var m=M[k];ms.push({id:100+i,fecha:m.fecha,hora:m.bloque?'bloque '+m.bloque:'',when:k==='SF2'?'semana siguiente':null,lugar:D.lugar,fase:FASE[k.replace(/\d/,'')],ko:true,final:k==='FIN',a:m.a||m.la,b:m.b||m.lb,played:win(m)!=null,sa:m.ga,sb:m.gb});});
+      var T=standings(),rows=Object.keys(T).map(function(k){return T[k];}).sort(function(x,y){return y.pts-x.pts||y.pg-x.pg;});
+      return {teams:teams,teamInfo:info,matches:ms,tables:[{title:'Fase de clasificación',cols:[['PJ','pj'],['G','pg'],['E','pe'],['P','pp'],['PTS','pts']],rows:rows.map(function(r){return {n:r.n,pj:r.pj,pg:r.pg,pe:r.pe,pp:r.pp,pts:r.pts};})}],champions:[{title:'Torneo de ajedrez',champ:nm(M.champ),sub:nm(M.sub),ter:nm(M.ter)}]};
+    }
+  });
+})();</script>
 </body></html>
