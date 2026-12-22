@@ -1114,4 +1114,31 @@ if (Q.get('_o')) ME.rol = 'owner';
   draw(DEF);
   try { fetch(BASE + 'ediciones.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (Array.isArray(j) && j.length) draw(j); }).catch(() => { }); } catch (e) { }
 })();
-</script></body></html>
+</script><script src="../asistente.js?v=a1"></script>
+<script>(function ADAPT(){
+  var W={BM:['balonmano','handball'],BB:['basquetbol','basquet','basket','baloncesto'],FS:['futsal','futbol','futbolito'],VB:['voleibol','voley','volei']};
+  var sc=function(x){return x?(x.g+(x.p!=null?' ('+x.p+')':'')):'';};
+  Asistente.init({
+    name:'Pikachu',role:'Guía de Intercarreras USM 2026',colors:['#0f2748','#2a6fd1'],
+    face:function(el){var i=document.querySelector('img.hemb');el.innerHTML='';var im=document.createElement('img');im.alt='';im.src=i?i.src:'../portada/intercarrera.png';im.style.cssText='width:100%;height:100%;object-fit:cover;object-position:50% '+(i?'6%':'50%');el.appendChild(im);},
+    hello:'¡Hola! Soy Pikachu, el guía de las Intercarreras USM 2026. Te cuento cuándo juega tu carrera, cómo van las tablas y quién es campeón en cada deporte. ¿Qué buscas?',
+    chips:['Próximos partidos','Tablas','Resultados'],
+    suggest:['¿Cómo le fue a ELI?','¿Quién es el campeón?','Reglas del futsal','¿Cuándo es la final?'],
+    about:'Intercarreras USM 2026: balonmano, básquetbol, futsal y vóleibol mixtos entre carreras, organizados por el CAA de Ingeniería Eléctrica.',
+    model:function(){
+      var ms=[],ts={},secs=[],tabs=[],champs=[],rb={};
+      DB.sports.forEach(function(sp){var S=SPORT[sp.id];if(!S)return;
+        secs.push({id:sp.id,title:S.name,words:W[sp.id]||[S.name.toLowerCase()]});rb[sp.id]=S.rules||[];
+        var fin=null;
+        sp.matches.forEach(function(m){var i=info(m);if(i.bye)return;var a=cleanTeam(m.a),b=cleanTeam(m.b);if(a)ts[a]=1;if(b)ts[b]=1;var k=phaseKind(m.fa);
+          var o={id:m.n,sec:sp.id,secName:S.name,fecha:m.f,hora:m.h,lugar:m.r,fase:m.fa+(m.g&&m.g!==m.fa?' · '+m.g:''),a:a||m.a,b:b||m.b,played:!!i.played,sa:sc(i.a),sb:sc(i.b),ko:k!=='grupos',final:k==='final'};
+          ms.push(o);if(k==='final'&&i.played&&i.win)fin={w:i.win==='a'?o.a:o.b,l:i.win==='a'?o.b:o.a};});
+        champs.push({sec:sp.id,title:S.name,champ:fin?fin.w:null,sub:fin?fin.l:null});
+        ['grupos','oro'].forEach(function(kind){var st;try{st=standings(sp,kind);}catch(e){return;}Object.keys(st).forEach(function(g){var rows=st[g];if(!rows||!rows.length)return;tabs.push({sec:sp.id,title:S.name+' · '+(kind==='oro'?'Grupo oro '+g:'Grupo '+g),cols:[['PJ','pj'],['G','pg'],['E','pe'],['P','pp'],['DG','dg'],['PTS','pts']],rows:rows.map(function(r){return {n:r.team,pj:r.pj,pg:r.pg,pe:r.pe,pp:r.pp,dg:r.dg,pts:r.pts};})});});});
+      });
+      var teams=Object.keys(ts),al={};for(var q=0;q<teams.length;q++){try{if(isELI(teams[q])){al.eli=teams[q];break;}}catch(e){}}
+      return {teams:teams,alias:al,sections:secs,matches:ms,tables:tabs,champions:champs,rulesBy:rb};
+    }
+  });
+})();</script>
+</body></html>
