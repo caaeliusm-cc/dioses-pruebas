@@ -45,33 +45,34 @@
     function add(html,me,chips){var m=document.createElement('div');m.className='as-m'+(me?' me':'');m.innerHTML=html;if(chips&&chips.length){var w=document.createElement('div');w.className='as-chips';chips.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='as-chip';b.textContent=c;b.setAttribute('data-q',c);w.appendChild(b);});m.appendChild(w);}msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;}
     function mline(m){var s=m.played?'<b>'+esc(m.a||'Por definir')+'</b> '+esc(m.sa)+'–'+esc(m.sb)+' <b>'+esc(m.b||'Por definir')+'</b>':'<b>'+esc(m.a||'Por definir')+'</b> vs <b>'+esc(m.b||'Por definir')+'</b>';var meta=[];if(m.secName)meta.push(m.secName);if(m.fase)meta.push(m.fase);meta.push(m.when||(fdate(m.fecha)+(m.hora?' · '+m.hora:'')));if(m.lugar)meta.push(m.lugar);return '<div class="as-r">'+s+'<span class="as-sub">'+esc(meta.join(' · '))+'</span></div>';}
     function list(ms,max){return ms.slice(0,max).map(mline).join('');}
+    function tkey(s){return norm(s).replace(/^ing /,'');}
     function findSec(n,M){var r=null;(M.sections||[]).forEach(function(s){s.words.forEach(function(w){if((' '+n+' ').indexOf(' '+norm(w)+' ')>=0)r=s;});});return r;}
     function findTeams(n,M){var words=n.split(' '),best=0,out=[];var al=M.alias||{};Object.keys(al).forEach(function(k){if(words.indexOf(k)>=0&&M.teams.indexOf(al[k])>=0){out.push({t:al[k],s:2});best=2;}});
       M.teams.forEach(function(t){var nt=norm(t);if(!nt)return;var sc=0;if((' '+n+' ').indexOf(' '+nt+' ')>=0)sc=2;else{var tk=nt.split(' ').filter(function(w){return w.length>=3&&!STOP[w];});if(tk.length){var h=tk.filter(function(w){return words.indexOf(w)>=0;}).length;sc=h/tk.length;if(sc<.5)sc=0;}}
         if(sc>0){out.push({t:t,s:sc});if(sc>best)best=sc;}});
-      var seen={};return out.filter(function(o){if(o.s<best||seen[o.t])return false;seen[o.t]=1;return true;}).map(function(o){return o.t;});}
+      var seen={};return out.filter(function(o){if(o.s<best||seen[tkey(o.t)])return false;seen[tkey(o.t)]=1;return true;}).map(function(o){return o.t;});}
     function tbl(t){var h='<b>'+esc(t.title)+'</b><table><tr><th>#</th><th>Equipo</th>'+t.cols.map(function(c){return '<th>'+esc(c[0])+'</th>';}).join('')+'</tr>';t.rows.forEach(function(r,i){h+='<tr><td>'+(i+1)+'</td><td>'+esc(r.n)+'</td>'+t.cols.map(function(c){return '<td>'+esc(r[c[1]]==null?'':r[c[1]])+'</td>';}).join('')+'</tr>';});return h+'</table>';}
     function note(M){return M.note?'<span class="as-sub">'+esc(M.note)+'</span>':'';}
     function champs(M,sec){var cs=(M.champions||[]).filter(function(c){return !sec||c.sec===sec.id;});var got=cs.filter(function(c){return c.champ;});
-      if(got.length){return {html:got.map(function(c){return '<div class="as-r"><b>'+esc(c.title)+'</b>: campeón <b>'+esc(c.champ)+'</b>'+(c.sub?', subcampeón '+esc(c.sub):'')+(c.ter?', 3.º lugar '+esc(c.ter):'')+'</div>';}).join('')+note(M)};}
+      if(got.length){return {html:got.map(function(c){return '<div class="as-r"><b>'+esc(c.title)+'</b>: campeón <b>'+esc(c.champ)+'</b>'+(c.sub?', subcampeón '+esc(c.sub):'')+(c.ter?', 3.º lugar '+esc(c.ter):'')+'</div>';}).join('')+(cs.length>got.length?'<div class="as-r">Aún sin definir: '+esc(cs.filter(function(c){return !c.champ;}).map(function(c){return c.title;}).join(', '))+'.</div>':'')+note(M)};}
       var fin=(M.matches||[]).filter(function(m){return m.final&&!m.played&&(!sec||m.sec===sec.id);}).sort(ord);
       return {html:'Todavía no hay campeón definido.'+(fin.length?' La final es:'+list(fin,4):'')+note(M)};}
-    function teamAns(t,M,n){var tn=norm(t),mine=M.matches.filter(function(m){return norm(m.a)===tn||norm(m.b)===tn;}).sort(ord);var nx=mine.filter(function(m){return !m.played;}),ls=mine.filter(function(m){return m.played;}).reverse();
+    function teamAns(t,M,n){var tn=tkey(t),mine=M.matches.filter(function(m){return tkey(m.a)===tn||tkey(m.b)===tn;}).sort(ord);var nx=mine.filter(function(m){return !m.played;}),ls=mine.filter(function(m){return m.played;}).reverse();
       var wantRes=/resultado|ultimo|como le fue|marcador|gano|perdio|quedo/.test(n),wantNext=/cuando|hora|juega|proximo|siguiente|donde|cancha|que dia/.test(n);var h='<b>'+esc(t)+'</b>';
       if(M.teamInfo&&M.teamInfo[t])h+='<div class="as-r">'+esc(M.teamInfo[t])+'</div>';
-      var pos=[];(M.tables||[]).forEach(function(tb){tb.rows.forEach(function(r,i){if(norm(r.n)===tn)pos.push((i+1)+'.º en '+tb.title+' ('+(r.pts!=null?r.pts+' pts':r.pg+' victorias')+')');});});
+      var pos=[];(M.tables||[]).forEach(function(tb){tb.rows.forEach(function(r,i){if(tkey(r.n)===tn)pos.push((i+1)+'.º en '+tb.title+' ('+(r.pts!=null?r.pts+' pts':r.pg+' victorias')+')');});});
       if(pos.length&&!wantNext&&!wantRes)h+='<div class="as-r">Posición: '+esc(pos.join(' · '))+'</div>';
       if(!mine.length)return {html:h+'<div class="as-r">No encuentro partidos de este equipo.</div>'};
       if(!wantRes&&nx.length)h+='<div class="as-r"><b>'+(wantNext?'Próximos':'Próximo')+'</b></div>'+list(nx,wantNext?3:1);
-      if(!wantNext&&ls.length)h+='<div class="as-r"><b>'+(wantRes?'Últimos resultados':'Último resultado')+'</b></div>'+list(ls,wantRes?3:1);
+      if(wantNext&&!nx.length&&ls.length)h+='<div class="as-r">Ya jugó todos sus partidos. <b>Últimos resultados</b></div>'+list(ls,3);else if(!wantNext&&ls.length)h+='<div class="as-r"><b>'+(wantRes?'Últimos resultados':'Último resultado')+'</b></div>'+list(ls,wantRes?3:1);
       if(!nx.length&&!ls.length)h+='<div class="as-r">Aún no hay partidos programados.</div>';
       return {html:h+note(M)};}
     function reply(q){var n=norm(q),M=cfg.model(),sec=findSec(n,M);var ms=M.matches.filter(function(m){return !sec||m.sec===sec.id;});var has=function(re){return re.test(n);};
       var secChips=(M.sections||[]).map(function(s){return s.title;});
       if(!n||has(/^(hola|holi|buenas|buen dia|buenos dias|buenas tardes|hey|ayuda|quien eres|que haces)/))return {html:esc(cfg.hello),chips:cfg.chips};
-      if(has(/regla|bases|como se juega|reglamento|formato|cuantos jugadores|duracion|como funciona|de que trata|que es /)){var rl=M.rulesBy?(sec?M.rulesBy[sec.id]:null):M.rules;if(M.rulesBy&&!sec)return {html:'¿De qué deporte quieres saber las reglas?',chips:secChips};return {html:(cfg.about&&!sec?'<div class="as-r">'+esc(cfg.about)+'</div>':'')+'<ul>'+(rl||[]).map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>'};}
+      if(has(/regla|bases|como se juega|reglamento|formato|cuantos jugadores|duracion|como funciona|de que trata|que es /)){var rl=M.rulesBy?(sec?M.rulesBy[sec.id]:null):(M.rules||cfg.rules);if(M.rulesBy&&!sec)return {html:'¿De qué deporte quieres saber las reglas?',chips:secChips};return {html:(cfg.about&&!sec?'<div class="as-r">'+esc(cfg.about)+'</div>':'')+'<ul>'+(rl||[]).map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>'};}
       var teams=findTeams(n,M);
-      if(teams.length&&teams.length<=3&&!has(/campeon|podio/)){if(teams.length===2){var a=norm(teams[0]),b=norm(teams[1]);var vs=M.matches.filter(function(m){var x=norm(m.a),y=norm(m.b);return (x===a&&y===b)||(x===b&&y===a);}).sort(ord);if(vs.length)return {html:'<b>'+esc(teams[0])+' y '+esc(teams[1])+'</b>'+list(vs,3)+note(M)};}
+      if(teams.length&&teams.length<=3&&!has(/campeon|podio/)){if(teams.length===2){var a=tkey(teams[0]),b=tkey(teams[1]);var vs=M.matches.filter(function(m){var x=tkey(m.a),y=tkey(m.b);return (x===a&&y===b)||(x===b&&y===a);}).sort(ord);if(vs.length)return {html:'<b>'+esc(teams[0])+' y '+esc(teams[1])+'</b>'+list(vs,3)+note(M)};}
         return {html:teams.map(function(t){return teamAns(t,M,n).html;}).join('<hr>')};}
       if(has(/campeon|ganador del torneo|quien gano|podio|subcampeon|tercer lugar/))return champs(M,sec);
       if(has(/llave|cuartos|semifinal|semis|eliminatoria|playoff|fase final|final/)){var ko=ms.filter(function(m){return m.ko;}).sort(ord);if(!ko.length)return {html:'No hay fases finales cargadas'+(sec?' para '+esc(sec.title):'')+'.'};return {html:'<b>Fases finales</b>'+list(ko,8)+note(M)};}
