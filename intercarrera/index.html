@@ -1114,30 +1114,68 @@ if (Q.get('_o')) ME.rol = 'owner';
   draw(DEF);
   try { fetch(BASE + 'ediciones.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (Array.isArray(j) && j.length) draw(j); }).catch(() => { }); } catch (e) { }
 })();
-</script><script src="../asistente.js?v=a1"></script>
+</script><script src="../asistente.js?v=a2"></script>
 <script>(function ADAPT(){
   var W={BM:['balonmano','handball'],BB:['basquetbol','basquet','basket','baloncesto'],FS:['futsal','futbol','futbolito'],VB:['voleibol','voley','volei']};
+  var FAQ={
+   BM:{genero:'Modalidad mixta: un mismo género no puede superar el 60% de los jugadores en cancha. En balonmano, máximo 4 de un mismo género y 3 del otro (4 hombres y 3 mujeres, o 4 mujeres y 3 hombres).',
+    duracion:'2 tiempos de 10 minutos con 5 minutos de descanso. Cada equipo tiene un tiempo muerto por mitad.',
+    puntaje:'Ganador 2 puntos, empate 1 punto para cada equipo y perdedor 0. W.O.: 0 puntos y 15–0 para el rival.',
+    desempate:'Tabla, si empatan 2 equipos: resultado entre ambos, diferencia de goles, más goles convertidos, menos goles recibidos y sorteo público. Si empatan 3 o más: diferencia de goles entre los empatados, luego goles del campeonato y sorteo. En eliminación directa, un empate se define con 3 lanzamientos de 7 metros por equipo y luego uno a uno.',
+    wo:'W.O.: 0 puntos y 15–0 para el rival. Dos W.O. significan descalificación del torneo.',
+    sanciones:'La descalificación directa (tarjeta azul) suspende automáticamente por un partido, sujeto al Comité de Disciplina.',
+    jugadores:'Hasta 14 jugadores/as por partido (damas y varones), 7 en cancha. Cada carrera entrega su nómina oficial antes del torneo, con delegado/a y entrenador/a si lo hay, y hay que inscribirse en la página oficial.',
+    tiempomuerto:'Un tiempo muerto por mitad.'},
+   BB:{genero:'Modalidad mixta: un mismo género no puede superar el 60% de los jugadores en cancha. En básquetbol, máximo 3 de un mismo género y 2 del otro (3 hombres y 2 mujeres, o 3 mujeres y 2 hombres), durante todo el partido.',
+    duracion:'2 tiempos de 10 minutos corridos con 5 de descanso. El reloj se detiene en tiros libres, tiempos solicitados y cuando lo indique el árbitro. Un tiempo muerto por mitad. Si hay empate, tiempo extra de 5 minutos.',
+    puntaje:'Ganador 2 puntos y perdedor 0 (no hay empates). W.O.: 0 puntos y 20–0 para el rival.',
+    desempate:'Tabla, si empatan 2 equipos: ganador del partido entre ambos, diferencia de puntos, más puntos convertidos, menos puntos en contra y sorteo. Si empatan 3 o más: diferencia de puntos entre los empatados, luego puntos del campeonato y sorteo. Si el partido termina empatado: tiempo extra de 5 minutos y, si persiste, 3 tiros libres por equipo y luego uno a uno.',
+    wo:'W.O.: 0 puntos y 20–0 para el rival. Dos W.O. significan descalificación del torneo.',
+    sanciones:'La descalificación directa suspende automáticamente por un partido, sujeto al Comité de Disciplina.',
+    jugadores:'Hasta 14 jugadores/as por partido (damas y varones), 5 en cancha. Cada carrera entrega su nómina oficial antes del torneo y hay que inscribirse en la página oficial.',
+    tiempomuerto:'Un tiempo muerto por mitad.'},
+   FS:{genero:'Modalidad mixta: un mismo género no puede superar el 60% de los jugadores en cancha. En futsal, máximo 3 de un mismo género y 2 del otro (3 hombres y 2 mujeres, o 3 mujeres y 2 hombres).',
+    duracion:'2 tiempos de 15 minutos corridos con 5 de descanso. Sustituciones ilimitadas y quien sale puede volver a entrar.',
+    puntaje:'Ganador 3 puntos, empate 1 y perdedor 0. W.O.: 0 puntos y 3–0 para el rival.',
+    desempate:'Tabla, si empatan 2 equipos: resultado entre ambos, diferencia de goles, goles convertidos, goles recibidos, menos amonestaciones y sorteo público. Si empatan 3 o más: diferencia y goles entre los implicados, luego los del torneo completo y amonestaciones. En partidos que requieren ganador, el empate se define con 3 penales por equipo.',
+    wo:'Se espera a un equipo 10 minutos; después se da W.O. (0 puntos y 3–0 para el rival). Con 2 W.O. acumulados el equipo queda eliminado.',
+    sanciones:'Roja directa: suspensión de 1 partido, sujeta al Comité de Disciplina. Cada 3 amarillas acumuladas: 1 fecha de suspensión. Si un jugador suspendido juega, su equipo pierde los puntos en disputa, y los suspendidos no pueden estar en la banca.',
+    jugadores:'Nómina de hasta 14 jugadores/as. Por partido: 5 titulares, hasta 9 suplentes y cuerpo técnico de hasta 3. Se identifican con cédula o credencial universitaria vigente y hay que tener al menos 5 jugadores/as para iniciar.',
+    tiempomuerto:'Un tiempo muerto por tiempo.'},
+   VB:{genero:'Modalidad mixta: un mismo género no puede superar el 60% de los jugadores en cancha. En vóleibol, máximo 4 de un mismo género y 2 del otro (4 hombres y 2 mujeres, o 4 mujeres y 2 hombres); también vale 3 hombres y 3 mujeres.',
+    duracion:'Se juega al mejor de 3 sets: los dos primeros a 21 puntos y el tercero a 15. Cada equipo tiene un tiempo muerto por set.',
+    puntaje:'Ganador 3 puntos y perdedor 0. W.O.: 0 puntos y 2–0 para el rival.',
+    desempate:'Tabla, si empatan 2 equipos: ganador del partido entre ambos, diferencia de sets, sets ganados, sets perdidos, puntos ganados, puntos en contra y sorteo. Si empatan 3 o más: diferencia de sets entre los empatados, luego sets y puntos del campeonato y sorteo.',
+    wo:'W.O.: 0 puntos y 2–0 para el rival. Dos W.O. significan descalificación del torneo.',
+    sanciones:'La descalificación directa suspende por un partido, sujeto al Comité de Disciplina. Quien juega sin cumplir su suspensión hace perder los puntos en disputa a su equipo.',
+    jugadores:'Hasta 14 jugadores/as por partido (damas y varones), 6 en cancha. Cada carrera entrega su nómina oficial antes del torneo y hay que inscribirse en la página oficial.',
+    tiempomuerto:'Un tiempo muerto por set.'}
+  };
   var sc=function(x){return x?(x.g+(x.p!=null?' ('+x.p+')':'')):'';};
   Asistente.init({
     name:'Pikachu',role:'Guía de Intercarreras USM 2026',colors:['#0f2748','#2a6fd1'],
     face:function(el){var i=document.querySelector('img.hemb');el.innerHTML='';var im=document.createElement('img');im.alt='';im.src=i?i.src:'../portada/intercarrera.png';im.style.cssText='width:100%;height:100%;object-fit:cover;object-position:50% '+(i?'6%':'50%');el.appendChild(im);},
-    hello:'¡Hola! Soy Pikachu, el guía de las Intercarreras USM 2026. Te cuento cuándo juega tu carrera, cómo van las tablas y quién es campeón en cada deporte. ¿Qué buscas?',
-    chips:['Próximos partidos','Tablas','Resultados'],
-    suggest:['¿Cómo le fue a ELI?','¿Quién es el campeón?','Reglas del futsal','¿Cuándo es la final?'],
+    hello:'¡Hola! Soy Pikachu, el guía de las Intercarreras USM 2026. Pregúntame cuándo juega tu carrera en cada deporte, cómo van las tablas, cómo se juega cada deporte, cuántos de un mismo género van en cancha, los puntajes y más. ¿Qué buscas?',
+    chips:['Próximos partidos','Tablas','Reglas por deporte'],
+    suggest:['¿Cuándo juega ELI?','¿Cuántos del mismo género en cancha?','¿Cómo se juega el vóleibol?','¿Cuántos puntos da ganar?'],
     about:'Intercarreras USM 2026: balonmano, básquetbol, futsal y vóleibol mixtos entre carreras, organizados por el CAA de Ingeniería Eléctrica.',
     model:function(){
-      var ms=[],ts={},secs=[],tabs=[],champs=[],rb={};
+      var ms=[],ts={},secs=[],tabs=[],champs=[],rb={},faq={};
       DB.sports.forEach(function(sp){var S=SPORT[sp.id];if(!S)return;
         secs.push({id:sp.id,title:S.name,words:W[sp.id]||[S.name.toLowerCase()]});rb[sp.id]=S.rules||[];
-        var fin=null;
-        sp.matches.forEach(function(m){var i=info(m);if(i.bye)return;var a=cleanTeam(m.a),b=cleanTeam(m.b);if(a)ts[a]=1;if(b)ts[b]=1;var k=phaseKind(m.fa);
+        var fin=null,phases=[],groups={},gts={};
+        sp.matches.forEach(function(m){var i=info(m);if(m.fa&&phases.indexOf(m.fa)<0)phases.push(m.fa);if(m.fa==='Grupos'&&m.g){groups[m.g]=1;var x=cleanTeam(m.a),y=cleanTeam(m.b);if(x)gts[x]=1;if(y)gts[y]=1;}
+          if(i.bye)return;var a=cleanTeam(m.a),b=cleanTeam(m.b);if(a)ts[a]=1;if(b)ts[b]=1;var k=phaseKind(m.fa);
           var o={id:m.n,sec:sp.id,secName:S.name,fecha:m.f,hora:m.h,lugar:m.r,fase:m.fa+(m.g&&m.g!==m.fa?' · '+m.g:''),a:a||m.a,b:b||m.b,played:!!i.played,sa:sc(i.a),sb:sc(i.b),ko:k!=='grupos',final:k==='final'};
           ms.push(o);if(k==='final'&&i.played&&i.win)fin={w:i.win==='a'?o.a:o.b,l:i.win==='a'?o.b:o.a};});
+        var gk=Object.keys(groups),nt=Object.keys(gts).length;
+        var fmt='Participan '+nt+' carreras. Fases: '+phases.map(function(p){return p==='Grupos'&&gk.length?'Grupos ('+gk.join(', ')+')':p;}).join(' → ')+'. Modalidad mixta, partidos de '+(S.unit==='puntos'?'puntos':'goles/sets')+' según el deporte.';
+        faq[sp.id]=Object.assign({formato:fmt},FAQ[sp.id]||{});
         champs.push({sec:sp.id,title:S.name,champ:fin?fin.w:null,sub:fin?fin.l:null});
         ['grupos','oro'].forEach(function(kind){var st;try{st=standings(sp,kind);}catch(e){return;}Object.keys(st).forEach(function(g){var rows=st[g];if(!rows||!rows.length)return;tabs.push({sec:sp.id,title:S.name+' · '+(kind==='oro'?'Grupo oro '+g:'Grupo '+g),cols:[['PJ','pj'],['G','pg'],['E','pe'],['P','pp'],['DG','dg'],['PTS','pts']],rows:rows.map(function(r){return {n:r.team,pj:r.pj,pg:r.pg,pe:r.pe,pp:r.pp,dg:r.dg,pts:r.pts};})});});});
       });
       var teams=Object.keys(ts),al={};for(var q=0;q<teams.length;q++){try{if(isELI(teams[q])){al.eli=teams[q];break;}}catch(e){}}
-      return {teams:teams,alias:al,sections:secs,matches:ms,tables:tabs,champions:champs,rulesBy:rb};
+      return {teams:teams,alias:al,sections:secs,matches:ms,tables:tabs,champions:champs,rulesBy:rb,faq:faq};
     }
   });
 })();</script>
