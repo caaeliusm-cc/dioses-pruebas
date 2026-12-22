@@ -1631,7 +1631,7 @@
     const t = look.t || {}, h1 = $('.brand h1'), sm = $('.brand small'), ft = $('footer.credits');
     if (!lk0.defs) lk0.defs = { h1: h1.textContent, sm: sm.textContent, ft: ft.innerHTML };
     h1.textContent = t.title || lk0.defs.h1; sm.textContent = t.sub || lk0.defs.sm;
-    ft.innerHTML = (t.c1 || t.c2) ? `<b>${esc(t.c1 != null && t.c1 !== '' ? t.c1 : 'Dioses del Olimpo · Edición 2026')}</b><br>${esc(t.c2 != null && t.c2 !== '' ? t.c2 : 'Creado por Pedro Valenzuela · Parte de la propiedad intelectual del Centro de Alumnos de Ingeniería Eléctrica (CAA ELI), UTFSM · 2026')}` : lk0.defs.ft;
+    ft.innerHTML = (t.c1 || t.c2) ? `<b>${esc(t.c1 != null && t.c1 !== '' ? t.c1 : 'Dioses del Olimpo · Beta')}</b><br>${esc(t.c2 != null && t.c2 !== '' ? t.c2 : 'Creado por Pedro Valenzuela · Parte de la propiedad intelectual del Centro de Alumnos de Ingeniería Eléctrica (CAA ELI), UTFSM · 2026')}` : lk0.defs.ft;
     $('#brandlogo').src = lookImg.logo || ZEUS.caa;
     document.documentElement.style.setProperty('--stadium', 'url("' + (lookImg.bg || blobOf(ASSETS.stadium)) + '")');
   }
